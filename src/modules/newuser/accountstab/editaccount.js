@@ -525,13 +525,13 @@ const EditAccount = ({
                         "",
                 };
 
-                console.log(
-                    "========== UPDATE ACCOUNT =========="
-                );
+                // console.log(
+                //     "========== UPDATE ACCOUNT =========="
+                // );
 
-                console.log(
-                    newValues
-                );
+                // console.log(
+                //     newValues
+                // );
 
                 const response =
                     await fetch(

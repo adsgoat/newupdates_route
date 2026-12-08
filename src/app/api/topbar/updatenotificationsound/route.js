@@ -83,10 +83,10 @@ export async function PUT(request) {
             );
         }
 
-        console.log(
-            "Updating notification sound for:",
-            email
-        );
+        // console.log(
+        //     "Updating notification sound for:",
+        //     email
+        // );
 
         const data =
             await UpdateNotificationSound(

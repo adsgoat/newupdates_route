@@ -14,21 +14,21 @@ export default function usePermanentDelete({
         }
 
         try {
-            console.log(
-                "========== PERMANENT DELETE =========="
-            );
-            console.log("Items:", items);
+            // console.log(
+            //     "========== PERMANENT DELETE =========="
+            // );
+            // console.log("Items:", items);
 
             await Promise.all(
                 items.map(async (item) => {
-                    console.log(
-                        "Deleting permanently:",
-                        item
-                    );
-                    console.log(
-                        "UID:",
-                        item.uid
-                    );
+                    // console.log(
+                    //     "Deleting permanently:",
+                    //     item
+                    // );
+                    // console.log(
+                    //     "UID:",
+                    //     item.uid
+                    // );
 
                     const response = await fetch(
                         "/api/creatives/trashfiles",
@@ -63,9 +63,9 @@ export default function usePermanentDelete({
 
             // Refresh trash files
             if (fetchTrashFiles) {
-                console.log(
-                    "Refreshing trash files..."
-                );
+                // console.log(
+                //     "Refreshing trash files..."
+                // );
 
                 await fetchTrashFiles();
             }

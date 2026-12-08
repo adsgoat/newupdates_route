@@ -206,26 +206,26 @@ export default function useAccounts() {
                     newStatus
                 )}`;
 
-            console.log("PATCH URL:", url);
-            console.log("Account Number:", accountNumber);
-            console.log("New Status:", newStatus);
+            // console.log("PATCH URL:", url);
+            // console.log("Account Number:", accountNumber);
+            // console.log("New Status:", newStatus);
 
             const response = await fetch(url, {
                 method: "PATCH",
             });
 
-            console.log(
-                "PATCH status:",
-                response.status
-            );
+            // console.log(
+            //     "PATCH status:",
+            //     response.status
+            // );
 
             const responseText =
                 await response.text();
 
-            console.log(
-                "PATCH response:",
-                responseText
-            );
+            // console.log(
+            //     "PATCH response:",
+            //     responseText
+            // );
 
             if (!response.ok) {
                 throw new Error(

@@ -52,7 +52,7 @@ const ReusableAgGrid = ({
                     params.api,
                     "onRowDataUpdated"
                 );
-                console.log("test");
+                // console.log("test");
 
                 if (dataLoader) {
                     setLoading(false);

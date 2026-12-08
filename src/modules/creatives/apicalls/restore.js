@@ -50,24 +50,24 @@ export default function useRestore({
                     const originalKey =
                         `${selectedKey}/${selectedAccountNumber}/${relativePath}`;
 
-                    console.log("========== RESTORE ==========");
-                    console.log("trashKey:", trashKey);
-                    console.log(
-                        "selectedKey:",
-                        selectedKey
-                    );
-                    console.log(
-                        "selectedAccountNumber:",
-                        selectedAccountNumber
-                    );
-                    console.log(
-                        "relativePath:",
-                        relativePath
-                    );
-                    console.log(
-                        "originalKey:",
-                        originalKey
-                    );
+                    // console.log("========== RESTORE ==========");
+                    // console.log("trashKey:", trashKey);
+                    // console.log(
+                    //     "selectedKey:",
+                    //     selectedKey
+                    // );
+                    // console.log(
+                    //     "selectedAccountNumber:",
+                    //     selectedAccountNumber
+                    // );
+                    // console.log(
+                    //     "relativePath:",
+                    //     relativePath
+                    // );
+                    // console.log(
+                    //     "originalKey:",
+                    //     originalKey
+                    // );
 
                     const response = await fetch(
                         "/api/creatives/trashfiles",

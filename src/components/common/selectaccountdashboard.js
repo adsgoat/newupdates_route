@@ -15,7 +15,12 @@ export default function SelectAccountsDashboard({ handleSearchChange, renderInne
                 color: theme === "dark" ? "#fff" : "#333",
             }}
             className={`${theme === 'dark' ? 'dark-theme' : 'light-theme'} green-border-select margin-bottom-items`}
-            placeholder="Select Accounts"
+            // placeholder="Select Accounts"
+            placeholder={
+                <span style={{ color: theme === 'dark' ? 'rgba(255,255,255,0.5)' : undefined }}>
+                    Select Accounts
+                </span>
+            }
             // dropdownClassName={theme === 'dark' && 'custom-dropdown'}
             classNames={{
                 popup: {

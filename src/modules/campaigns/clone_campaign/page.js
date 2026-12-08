@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Modal, Collapse, Form, Button, Tooltip, Select, Switch, Spin, message, DatePicker } from "antd";
-import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
+import { PlusOutlined, DeleteOutlined, RightOutlined } from "@ant-design/icons";
 import { FaRegClone } from "react-icons/fa";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
@@ -1901,17 +1901,18 @@ const CloneCampaignDrawer = ({
     const campaignCollapseItems = [
         {
             key: "campaign-level",
-            label: <span style={{ fontSize: 12 }}>CAMPAIGN LEVEL</span>,
+            label: <span style={{ fontSize: 12, color: theme === "dark" ? "white" : null }}>CAMPAIGN LEVEL</span>,
             styles: {
                 header: {
                     minHeight: 30,
-                    backgroundColor: "rgba(237, 241, 238, 0.93)"
+                    backgroundColor: theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)"
                 },
                 body: {
                     padding: "10px 8px",
-                    marginTop: 10,
+                    // marginTop: 10,
                     border: "1px solid #e5e7eb",
-                    borderRadius: 10
+                    borderRadius: 10,
+                    backgroundColor: theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)"
                 }
             },
             children: (
@@ -1939,7 +1940,8 @@ const CloneCampaignDrawer = ({
                         alignItems: "center",
                         justifyContent: "space-between",
                         gap: 16,
-                        paddingRight: 18
+                        paddingRight: 18,
+                        color: theme === "dark" ? "white" : null
                     }}
                 >
                     <span>{selectedTemplate ? selectedTemplate.campaign_name : ""}</span>
@@ -1954,12 +1956,29 @@ const CloneCampaignDrawer = ({
             centered
             width="90%"
             styles={{
+                container: {
+                    backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                },
+                content: {
+                    backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    color: theme === 'dark' ? '#fff' : '#000',
+                },
+                header: {
+                    backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    color: theme === 'dark' ? '#fff' : '#000',
+                },
                 body: {
                     height: "80vh",
                     overflowY: "auto",
                     backgroundColor: theme === "dark" ? "#333" : "#fff",
                     color: theme === "dark" ? "#fff" : "#000"
-                }
+                },
+                footer: {
+                    backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                },
+                close: {
+                    color: theme === 'dark' ? '#fff' : '#000',
+                },
             }}
             style={{ borderRadius: 12 }}
         >
@@ -2039,6 +2058,13 @@ const CloneCampaignDrawer = ({
                                     fontWeight: 450,
                                     height: 24,
                                     flexShrink: 0,
+                                    background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333",
+                                }}
+                                className={`${theme === 'dark' ? 'dark-theme' : 'light-theme'} green-border-select margin-bottom-items`}
+                                classNames={{
+                                    popup: {
+                                        root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                                    }
                                 }}
                                 options={[
                                     { label: "Daily Budget", value: "daily" },
@@ -2061,6 +2087,13 @@ const CloneCampaignDrawer = ({
                         className="campaigns-collapse"
                         defaultActiveKey={["campaign-level"]}
                         items={campaignCollapseItems}
+                        expandIcon={({ isActive }) => (
+                            <RightOutlined
+                                rotate={isActive ? 90 : 0}
+                                style={{ color: theme === "dark" ? "#fff" : "rgba(0, 0, 0, 0.88)" }}
+                            />
+                        )}
+                        style={{ backgroundColor: theme === "dark" ? "#292828" : "rgba(237, 241, 238, 0.93)" }}
                     />
 
                     <div style={{ marginTop: 12 }}>
@@ -2073,7 +2106,8 @@ const CloneCampaignDrawer = ({
                                 minHeight: 38,
                                 border: "1px solid #d9d9d9",
                                 borderRadius: 6,
-                                backgroundColor: "rgba(237, 241, 238, 0.93)"
+                                backgroundColor: theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)",
+                                color: theme === "dark" ? "white" : null
                             }}
                         >
                             <span style={{ fontSize: 12 }}>ADSET LEVEL</span>
@@ -2082,7 +2116,7 @@ const CloneCampaignDrawer = ({
                                 <Button
                                     type="text"
                                     size="small"
-                                    icon={<PlusOutlined />}
+                                    icon={<PlusOutlined style={{ color: theme === "dark" ? "white" : null }} />}
                                     onClick={addAdset}
                                 />
                             </Tooltip>
@@ -2119,6 +2153,12 @@ const CloneCampaignDrawer = ({
                                                 key={adsetId}
                                                 className="campaigns-collapse campaigns-adset-collapse"
                                                 defaultActiveKey={[String(adsetId)]}
+                                                expandIcon={({ isActive }) => (
+                                                    <RightOutlined
+                                                        rotate={isActive ? 90 : 0}
+                                                        style={{ color: theme === "dark" ? "#fff" : "rgba(0, 0, 0, 0.88)" }}
+                                                    />
+                                                )}
                                                 items={[
                                                     {
                                                         key: String(adsetId),
@@ -2126,7 +2166,8 @@ const CloneCampaignDrawer = ({
                                                             <span
                                                                 style={{
                                                                     fontSize: 12,
-                                                                    fontWeight: 600
+                                                                    fontWeight: 600,
+                                                                    color: theme === "dark" ? "white" : null
                                                                 }}
                                                             >
                                                                 {`AD SET ${index + 1}`}
@@ -2146,7 +2187,7 @@ const CloneCampaignDrawer = ({
                                                                     event.stopPropagation()
                                                                 }
                                                             >
-                                                                <span>
+                                                                <span style={{ color: theme === "dark" ? "white" : null }}>
                                                                     Dynamic Creative:
                                                                 </span>
 
@@ -2170,7 +2211,7 @@ const CloneCampaignDrawer = ({
                                                                     <Button
                                                                         type="text"
                                                                         size="small"
-                                                                        icon={<FaRegClone />}
+                                                                        icon={<FaRegClone style={{ color: theme === "dark" ? "white" : null }} />}
                                                                         onClick={event => {
                                                                             event.stopPropagation();
                                                                             cloneAdset(adsetId);
@@ -2195,6 +2236,7 @@ const CloneCampaignDrawer = ({
                                                                             event.stopPropagation();
                                                                             deleteAdset(adsetId);
                                                                         }}
+                                                                        style={{ color: "#ff4d4f", opacity: 0.5 }}
                                                                     />
                                                                 </Tooltip>
                                                             </div>
@@ -2204,12 +2246,14 @@ const CloneCampaignDrawer = ({
                                                                 minHeight: 38,
                                                                 padding: "8px 12px",
                                                                 backgroundColor:
-                                                                    "rgba(237, 241, 238, 0.93)"
+                                                                    theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)"
                                                             },
                                                             body: {
                                                                 padding: "10px 12px",
                                                                 border: "1px solid #e5e7eb",
-                                                                borderRadius: 8
+                                                                borderRadius: 8,
+                                                                backgroundColor:
+                                                                    theme === "dark" ? "#333" : "rgba(251, 252, 252, 0.93)"
                                                             }
                                                         },
                                                         children: (
@@ -2278,8 +2322,8 @@ const CloneCampaignDrawer = ({
                         <Button type="primary" htmlType="submit" style={{ backgroundColor: "#91c25F" }}>
                             Create Campaign
                         </Button>
-                        <Button onClick={handleDrawerClose} style={{ border: "1px solid #ff4d4f", color: "#ff4d4f" }}>
-                            Cancel
+                        <Button onClick={handleDrawerClose} style={{ border: "1px solid #ff4d4f", color: "#ff4d4f", backgroundColor: "transparent" }}>
+                            Close
                         </Button>
                     </div>
                     {validationErrors.length > 0 && (

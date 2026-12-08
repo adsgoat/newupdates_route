@@ -2,7 +2,7 @@ import CampaignBudgetUpdate from "@/services/reports/budget/single/campaign";
 import getRedisClient from "@/lib/redis";
 import getSessionEmailByAuth from "@/lib/sessionemailbyauth";
 export async function POST(request) {
-    console.log("hey");
+    // console.log("hey");
     const client = await getRedisClient();
     const body = await request.json();
     const email = await getSessionEmailByAuth();

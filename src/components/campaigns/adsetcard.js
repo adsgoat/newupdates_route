@@ -82,7 +82,7 @@ export default function AdsetCard({ record, adset, theme, userdetails }) {
                 boxSizing: "border-box",
                 padding: 5,
                 borderRadius: 6,
-                background: theme === "dark" ? "#1d1d1d" : "#fafafa",
+                background: theme === "dark" ? "#292828" : "#fafafa",
                 border: `1px solid ${theme === "dark" ? "#303030" : "#e5e7eb"}`,
             }}
             styles={{ body: { padding: "7px 10px" } }}

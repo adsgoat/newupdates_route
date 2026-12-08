@@ -213,6 +213,7 @@ const AccountsTab = ({
                                             ? "#aaa"
                                             : "#777",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Search
@@ -222,7 +223,7 @@ const AccountsTab = ({
                                 type="text"
                                 placeholder="Search..."
                                 width="100%"
-                                height={27}
+                                height={24}
                                 theme={theme}
                                 autoFocus={
                                     isSearchingAccount
@@ -244,6 +245,7 @@ const AccountsTab = ({
                                             ? "#aaa"
                                             : "#777",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Network
@@ -258,6 +260,7 @@ const AccountsTab = ({
                                 theme={theme}
                                 width="100%"
                                 size="small"
+                                height="24px"
                                 placeholder="Select Network"
                             />
                         </Col>
@@ -271,6 +274,7 @@ const AccountsTab = ({
                                             ? "#aaa"
                                             : "#777",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Status
@@ -285,6 +289,7 @@ const AccountsTab = ({
                                 }
                                 theme={theme}
                                 size="small"
+                                height="24px"
                                 placeholder="Select Status"
                             />
                         </Col>
@@ -307,6 +312,7 @@ const AccountsTab = ({
                                             ? "#fff"
                                             : "#333",
                                     whiteSpace: "nowrap",
+                                    fontSize: 12
                                 }}
                             >
                                 Total Records:&nbsp;
@@ -350,6 +356,7 @@ const AccountsTab = ({
                             width={130}
                             height={25}
                             text="Add new Account"
+                            textSize={12}
                         />
                     </div>
                 </Col>

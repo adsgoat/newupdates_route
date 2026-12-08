@@ -30,10 +30,10 @@ export default function useEditFile({
                     correctedFileUrl
                 )}`;
 
-            console.log(
-                "Edit image:",
-                image
-            );
+            // console.log(
+            //     "Edit image:",
+            //     image
+            // );
 
             setSelectedImage({
                 ...image,

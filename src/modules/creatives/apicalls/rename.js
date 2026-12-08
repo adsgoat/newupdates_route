@@ -49,11 +49,11 @@ export default function useRenameFile({
             ? `${basePath}${newName}/`
             : `${basePath}${newName}${extension}`;
 
-        console.log("========== RENAME ==========");
-        console.log("Old key:", oldKey);
-        console.log("New name:", newName);
-        console.log("New key:", newKey);
-        console.log("Is folder:", image.isFolder);
+        // console.log("========== RENAME ==========");
+        // console.log("Old key:", oldKey);
+        // console.log("New name:", newName);
+        // console.log("New key:", newKey);
+        // console.log("Is folder:", image.isFolder);
 
         // Nothing changed
         if (newKey === oldKey) {

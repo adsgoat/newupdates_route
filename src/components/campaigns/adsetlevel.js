@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Form, Input, InputNumber, Select, TreeSelect, DatePicker, Switch, Tooltip, Popover, Button, Row, Col } from "antd";
-import { DownOutlined, RightOutlined, InfoCircleOutlined, ShareAltOutlined } from "@ant-design/icons";
+import { ConfigProvider, Form, Input, InputNumber, Select, TreeSelect, DatePicker, Switch, Tooltip, Popover, Button, Row, Col, theme as AntThene } from "antd";
+import { DownOutlined, RightOutlined, InfoCircleOutlined, ShareAltOutlined, UpOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import AdLevel, { createInitialAd } from "./adlevel";
 import { v4 as uuidv4 } from "uuid";
@@ -309,6 +309,8 @@ const AdSetLevel = ({
     const isCreate = mode === "create";
     const isView = mode === "view";
     const selectedAccounts = Form.useWatch("Account_Number", form) || [];
+    const isDark = theme === "dark";
+    const textColor = isDark ? "#ffffff" : "#333333";
 
     const {
         EU_AND_ASSOCIATED = [],
@@ -2177,7 +2179,7 @@ const AdSetLevel = ({
         ) {
             return;
         }
-        console.log("Hi Pixel", mode);
+        // console.log("Hi Pixel", mode);
 
         const currentAdsets = form.getFieldValue("adsets") || [];
         const selectedPixels = normalizeList(
@@ -3706,11 +3708,54 @@ const AdSetLevel = ({
                         ? handleAdsetNameChange
                         : undefined
                 }
+                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                style={{
+                    // width,
+                    // height,
+                    border: "1px solid",
+                    backgroundColor: theme === "dark"
+                        ? "#383535"
+                        : "#ffffff",
+                    color: theme === "dark"
+                        ? "#ffffff"
+                        : "#333333",
+                    fontSize: 12
+                }}
             />;
         }
 
         if (field.type === "number") {
-            return <InputNumber {...props} variant="outlined" />;
+            // return <InputNumber {...props} variant="outlined"
+            //     className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+            //     style={{
+            //         // width,
+            //         // height,
+            //         border: "1px solid #91C25F",
+            //         backgroundColor: theme === "dark"
+            //             ? "#383535"
+            //             : "#ffffff",
+            //         color: theme === "dark"
+            //             ? "#ffffff"
+            //             : "#333333",
+            //         fontSize: 12
+            //     }}
+            // />;
+            return <InputNumber
+                {...props}
+                variant="outlined"
+                className={[props.className, isDark ? "budget-input-dark" : ""].filter(Boolean).join(" ")}
+                style={{
+                    border: "1px solid",
+                    backgroundColor: isDark ? "#383535" : "#ffffff",
+                    color: isDark ? "#ffffff" : "#333333",
+                    fontSize: 12,
+                    ...props.style
+                }}
+                styles={{
+                    ...props.styles,
+                    input: { color: isDark ? "#ffffff" : "#333333", fontSize: 12 }
+                }}
+            />
         }
 
         if (field.type === "select") {
@@ -3757,9 +3802,16 @@ const AdSetLevel = ({
                                         }
                                         : undefined
                     }
+                    // classNames={{
+                    //     popup: { root: "campaigns-dropdown" }
+                    // }}
+                    className={`${theme === "dark" ? "bx-select-dark" : ""}`}
                     classNames={{
-                        popup: { root: "campaigns-dropdown" }
+                        popup: {
+                            root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                        }
                     }}
+                    style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333", }}
                 />
             );
         }
@@ -3775,7 +3827,22 @@ const AdSetLevel = ({
         }
 
         if (field.type === "date") {
-            return <DatePicker {...props} showTime variant="outlined" />;
+            // return <DatePicker {...props} showTime variant="outlined" className={`${isDark ? 'dp-dark-input' : ''}`}
+            //     popupClassName={`${isDark ? 'dp-dark-popup' : ''}`} />;
+            return (
+                <DatePicker
+                    {...props}
+                    showTime
+                    variant="outlined"
+                    className={isDark ? 'bx-dtp-dark-input' : ''}
+                    // popupClassName={isDark ? 'bx-dtp-dark-popup' : ''}
+                    classNames={{
+                        popup: {
+                            root: isDark ? 'bx-dtp-dark-popup' : ''
+                        }
+                    }}
+                />
+            );
         }
 
         return null;
@@ -3845,6 +3912,25 @@ const AdSetLevel = ({
                 <Input />
             </Form.Item>
             <style>{`
+                .budget-input-dark .ant-input-number-actions,
+                .budget-input-dark .ant-input-number-handler-wrap {
+                    background: #383535 !important;
+                    border-inline-start: 1px solid #4b4b4b !important;
+                }
+                .budget-input-dark .ant-input-number-action,
+                .budget-input-dark .ant-input-number-handler {
+                    background: transparent !important;
+                    border-color: #4b4b4b !important;
+                    color: #ffffff !important;
+                }
+                .budget-input-dark .ant-input-number-action:hover,
+                .budget-input-dark .ant-input-number-handler:hover {
+                    background: #4a4646 !important;
+                }
+                .budget-input-dark svg {
+                    color: #ffffff !important;
+                    fill: currentColor !important;
+                }
                 .campaigns-adset-level {
                     width: 100%;
                     min-width: 0;

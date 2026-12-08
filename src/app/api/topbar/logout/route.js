@@ -27,7 +27,7 @@ export async function DELETE() {
         for (const key of keys) {
             try {
                 await client.del(key);
-                console.log(`Deleted Redis key: ${key}`);
+                // console.log(`Deleted Redis key: ${key}`);
             } catch (error) {
                 console.error(
                     `Failed to delete Redis key: ${key}`,

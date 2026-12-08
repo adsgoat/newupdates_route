@@ -70,8 +70,8 @@ export default function CampaignTemplates({
     };
     const filteredAccounts = useMemo(() => { return transformedData[revenuePartner] }, [revenuePartner]);
 
-    console.log("transformedData", transformedData);
-    console.log("filteredAccounts", filteredAccounts);
+    // console.log("transformedData", transformedData);
+    // console.log("filteredAccounts", filteredAccounts);
 
     useEffect(() => {
         setToken(localStorage.getItem("token") || "");
@@ -588,27 +588,33 @@ export default function CampaignTemplates({
     };
 
     const modalTheme = {
+        container: {
+            background: isDark ? "#333" : "#ffffff",
+        },
         content: {
             display: "flex",
             flexDirection: "column",
             maxHeight: "90dvh",
             overflow: "hidden",
-            background: isDark ? "#1f1f1f" : "#ffffff",
+            background: isDark ? "#333" : "#ffffff",
             color: isDark ? "#f5f5f5" : "#222222",
         },
         header: {
             flex: "0 0 auto",
             marginBottom: 4,
             paddingInlineEnd: 32,
-            background: isDark ? "#1f1f1f" : "#ffffff",
+            background: isDark ? "#333" : "#ffffff",
             color: isDark ? "#f5f5f5" : "#222222",
         },
         body: {
             minHeight: 0,
             overflowY: "auto",
             paddingTop: 0,
-            background: isDark ? "#1f1f1f" : "#ffffff",
+            background: isDark ? "#333" : "#ffffff",
             color: isDark ? "#f5f5f5" : "#222222",
+        },
+        footer: {
+            background: isDark ? "#333" : "#ffffff",
         },
     };
 
@@ -620,7 +626,9 @@ export default function CampaignTemplates({
             {contextHolder}
             <Button onClick={openTemplates} style={{ height: 24, backgroundColor: "#91c25F", color: "white" }}>Templates</Button>
             <Modal
-                title="Campaign Templates"
+                title={
+                    <span style={{ color: theme === "dark" ? "white" : null }}>Campaign Templates</span>
+                }
                 open={open}
                 onCancel={() => setOpen(false)}
                 footer={null}
@@ -650,7 +658,13 @@ export default function CampaignTemplates({
                             value={accountFilter}
                             onChange={setAccountFilter}
                             options={accountOptions}
-                            style={{ width: "100%", height: 25 }}
+                            className={`${theme === "dark" ? "bx-select-dark" : ""}`}
+                            classNames={{
+                                popup: {
+                                    root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                                }
+                            }}
+                            style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333", height: 25 }}
                         />
                     </div>
 
@@ -659,7 +673,13 @@ export default function CampaignTemplates({
                             value={objectiveFilter}
                             onChange={setObjectiveFilter}
                             options={objectiveOptions}
-                            style={{ width: "100%", height: 25 }}
+                            className={`${theme === "dark" ? "bx-select-dark" : ""}`}
+                            classNames={{
+                                popup: {
+                                    root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                                }
+                            }}
+                            style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333", height: 25 }}
                         />
                     </div>
                 </div>
@@ -674,7 +694,7 @@ export default function CampaignTemplates({
                                 size="small"
                                 className="campaign-template-card"
                                 title={
-                                    <Text ellipsis style={{ fontSize: 12.5 }} >
+                                    <Text ellipsis style={{ fontSize: 12.5, color: theme === "dark" ? "white" : null }} >
                                         {draft.Draft_Name ||
                                             "Untitled template"}
                                     </Text>
@@ -684,14 +704,14 @@ export default function CampaignTemplates({
                                         <Button
                                             type="text"
                                             size="small"
-                                            icon={<FaShareFromSquare style={{ fontSize: 12 }} />}
+                                            icon={<FaShareFromSquare style={{ fontSize: 12, color: theme === "dark" ? "white" : null }} />}
                                             title="Share template"
                                             onClick={() => openShare(draft)}
                                         />
                                         <Button
                                             type="text"
                                             size="small"
-                                            icon={<FaPenToSquare style={{ fontSize: 12 }} />}
+                                            icon={<FaPenToSquare style={{ fontSize: 12, color: theme === "dark" ? "white" : null }} />}
                                             title="Edit template"
                                             onClick={() =>
                                                 selectTemplate(draft, "edit")
@@ -708,22 +728,23 @@ export default function CampaignTemplates({
                                         />
                                     </div>
                                 }
+                                style={{ backgroundColor: theme === "dark" ? "#292828" : null }}
                             >
                                 <div className="campaign-template-details">
-                                    <Text type="secondary" style={{ fontSize: 11 }}>Account</Text>
-                                    <Text className="campaign-template-value" style={{ fontSize: 11 }}>
+                                    <Text type="secondary" style={{ fontSize: 11, color: theme === "dark" ? "gray" : null }}>Account</Text>
+                                    <Text className="campaign-template-value" style={{ fontSize: 11, color: theme === "dark" ? "white" : null }}>
                                         {accountFilter !== "ALL"
                                             ? accountFilter
                                             : draft.accounts.join(", ") || "—"}
                                     </Text>
 
-                                    <Text type="secondary" style={{ fontSize: 11 }}>Objective</Text>
-                                    <Text className="campaign-template-value" style={{ fontSize: 11 }}>
+                                    <Text type="secondary" style={{ fontSize: 11, color: theme === "dark" ? "gray" : null }}>Objective</Text>
+                                    <Text className="campaign-template-value" style={{ fontSize: 11, color: theme === "dark" ? "white" : null }}>
                                         {draft.camapaignlevel?.Objectives || "—"}
                                     </Text>
 
-                                    <Text type="secondary" style={{ fontSize: 11 }}>Budget</Text>
-                                    <Text className="campaign-template-value" style={{ fontSize: 11 }}>
+                                    <Text type="secondary" style={{ fontSize: 11, color: theme === "dark" ? "gray" : null }}>Budget</Text>
+                                    <Text className="campaign-template-value" style={{ fontSize: 11, color: theme === "dark" ? "white" : null }}>
                                         {formatBudget(draft)}
                                     </Text>
                                 </div>
@@ -806,8 +827,33 @@ export default function CampaignTemplates({
                 okButtonProps={{ danger: true }}
                 confirmLoading={deleteLoading}
                 destroyOnHidden
-                className={modalClass}
-                styles={modalTheme}
+                // className={modalClass}
+                // styles={modalTheme}
+                styles={{
+                    container: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    },
+                    content: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                    header: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                    body: {
+                        height: "80vh",
+                        overflowY: "auto",
+                        backgroundColor: theme === "dark" ? "#333" : "#fff",
+                        color: theme === "dark" ? "#fff" : "#000"
+                    },
+                    footer: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    },
+                    close: {
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                }}
             >
                 <p>
                     Are you sure delete{" "}

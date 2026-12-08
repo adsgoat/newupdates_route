@@ -59,6 +59,7 @@ const CampaignLevel = ({
             : [];
 
     const hasSpecialCategory = normalizedCategories.some(value => value !== "NONE");
+    const isDark = theme === "dark";
 
     const geoTreeData = useMemo(() => {
         const source = Array.isArray(continents)
@@ -630,7 +631,20 @@ const CampaignLevel = ({
 
         switch (field.type) {
             case "input":
-                return <Input {...commonProps} variant="outlined" />;
+                return <Input {...commonProps} variant="outlined" className={isDark ? "search-input-dark" : "search-input-light"}
+                    style={{
+                        // width,
+                        // height,
+                        border: "1px solid",
+                        backgroundColor: isDark
+                            ? "#383535"
+                            : "#ffffff",
+                        color: isDark
+                            ? "#ffffff"
+                            : "#333333",
+                        fontSize: 12,
+
+                    }} />;
 
             case "number":
                 return (
@@ -651,6 +665,18 @@ const CampaignLevel = ({
                                 event.preventDefault();
                             }
                         }}
+                        className={[theme === "dark" ? "budget-input-dark" : ""].filter(Boolean).join(" ")}
+                        style={{
+                            border: "1px solid",
+                            backgroundColor: theme === "dark" ? "#383535" : "#ffffff",
+                            color: theme === "dark" ? "#ffffff" : "#333333",
+                            fontSize: 12,
+                            // ...props.style
+                        }}
+                        styles={{
+                            // ...props.styles,
+                            input: { color: theme === "dark" ? "#ffffff" : "#333333", fontSize: 12 }
+                        }}
                     />
                 );
 
@@ -665,9 +691,16 @@ const CampaignLevel = ({
                                 ? handleCategoryChange
                                 : undefined
                         }
+                        // classNames={{
+                        //     popup: { root: "campaigns-dropdown" }
+                        // }}
+                        className={`${theme === "dark" ? "bx-select-dark" : ""}`}
                         classNames={{
-                            popup: { root: "campaigns-dropdown" }
+                            popup: {
+                                root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                            }
                         }}
+                        style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333", }}
                     />
                 );
 
@@ -677,6 +710,7 @@ const CampaignLevel = ({
                         {...commonProps}
                         variant="outlined"
                         treeData={field.options}
+                    // className={theme === 'dark' ? 'tree-select-dark' : ''}
                     />
                 );
 
@@ -714,6 +748,25 @@ const CampaignLevel = ({
                 <Input />
             </Form.Item>
             <style>{`
+                .budget-input-dark .ant-input-number-actions,
+                .budget-input-dark .ant-input-number-handler-wrap {
+                    background: #383535 !important;
+                    border-inline-start: 1px solid #4b4b4b !important;
+                }
+                .budget-input-dark .ant-input-number-action,
+                .budget-input-dark .ant-input-number-handler {
+                    background: transparent !important;
+                    border-color: #4b4b4b !important;
+                    color: #ffffff !important;
+                }
+                .budget-input-dark .ant-input-number-action:hover,
+                .budget-input-dark .ant-input-number-handler:hover {
+                    background: #4a4646 !important;
+                }
+                .budget-input-dark svg {
+                    color: #ffffff !important;
+                    fill: currentColor !important;
+                }
                 .campaigns-campaign-level {
                     width: 100%;
                     min-width: 0;

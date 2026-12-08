@@ -2,7 +2,7 @@ import AdsetStatusUpdate from "@/services/reports/status/adset/multiple";
 import getRedisClient from "@/lib/redis";
 import getSessionEmailByAuth from "@/lib/sessionemailbyauth";
 export async function POST(request) {
-    console.log("hey");
+    // console.log("hey");
     const client = await getRedisClient();
     const body = await request.json();
     const email = await getSessionEmailByAuth();

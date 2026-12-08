@@ -267,7 +267,7 @@ const EditUrlBuilder = ({ editeddata, visible, onClose, theme }) => {
                 objects
             );
 
-            console.log("API PAYLOAD:", result);
+            // console.log("API PAYLOAD:", result);
 
             const response = await fetch(
                 "/api/newuser/updateurlbuilder",
@@ -282,7 +282,7 @@ const EditUrlBuilder = ({ editeddata, visible, onClose, theme }) => {
                 }
             );
 
-            console.log("API RESPONSE STATUS:", response.status);
+            // console.log("API RESPONSE STATUS:", response.status);
 
             const data = await response.json();
 
@@ -292,7 +292,7 @@ const EditUrlBuilder = ({ editeddata, visible, onClose, theme }) => {
                 );
             }
 
-            console.log("API SUCCESS:", data);
+            // console.log("API SUCCESS:", data);
 
             setIsSubmitModalOpen(false);
             onClose(result);
@@ -303,7 +303,7 @@ const EditUrlBuilder = ({ editeddata, visible, onClose, theme }) => {
     };
 
     const submitForm = async (values) => {
-        console.log("FORM SUBMITTED:", values);
+        // console.log("FORM SUBMITTED:", values);
         setIsSubmitModalOpen(true);
     };
 
@@ -939,7 +939,7 @@ const EditUrlBuilder = ({ editeddata, visible, onClose, theme }) => {
                     <SubmitButton
                         text="Submit"
                         onClick={() => {
-                            console.log("SUBMIT BUTTON CLICKED");
+                            // console.log("SUBMIT BUTTON CLICKED");
                             form.submit();
                         }}
                         style={{

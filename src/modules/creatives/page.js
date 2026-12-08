@@ -1,5 +1,5 @@
 "use client";
-
+import { useSelector } from "react-redux";
 import dynamic from "next/dynamic";
 import axios from "axios";
 import { Grid, Row, Col, Upload, message, Button, Badge } from "antd";
@@ -41,10 +41,10 @@ const FabricCanvas = dynamic(
   }
 );
 const { useBreakpoint } = Grid;
-export default function CreativesPage({ email, userData, userPermissions, auth, username, theme, route, onSubmitSelectedImages }) {
+export default function CreativesPage({ email, userData, userPermissions, auth, username, route, onSubmitSelectedImages }) {
 
   // theme states
-
+  const theme = useSelector((state) => state.theme.mode);
   const screens = useBreakpoint();
 
   // Project & Account Selection
@@ -59,7 +59,8 @@ export default function CreativesPage({ email, userData, userPermissions, auth, 
   const [isPickerOpen, setIsPickerOpen] = useState(false);
 
   //get networks with status state
-  const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  // const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  const networksWithStatus = useSelector((state) => state.networks.items);
 
   const [userFiles, setUserFiles] = useState([]);
   const [currentFolder, setCurrentFolder] = useState("");
@@ -201,7 +202,7 @@ export default function CreativesPage({ email, userData, userPermissions, auth, 
 
       const data = await response.json();
 
-      console.log(data, "userfiles");
+      // console.log(data, "userfiles");
 
       const allFiles = data.images || [];
 
@@ -572,12 +573,12 @@ export default function CreativesPage({ email, userData, userPermissions, auth, 
         img.uploadDate <= formattedEnd
     );
 
-    console.log("Date filter:", {
-      start: formattedStart,
-      end: formattedEnd,
-      total: images.length,
-      filtered: filtered.length,
-    });
+    // console.log("Date filter:", {
+    //   start: formattedStart,
+    //   end: formattedEnd,
+    //   total: images.length,
+    //   filtered: filtered.length,
+    // });
 
     // IMPORTANT: UI is using userFiles
     setUserFiles(filtered);
@@ -623,32 +624,32 @@ export default function CreativesPage({ email, userData, userPermissions, auth, 
   //   networksData();
   // }, [])
 
-  useEffect(() => {
-    const networksData = async () => {
-      const data = await getNetworks();
+  // useEffect(() => {
+  //   const networksData = async () => {
+  //     const data = await getNetworks();
 
-      console.log(data, "networksData");
+  //     console.log(data, "networksData");
 
-      setNetworksWithStatus(data);
+  //     setNetworksWithStatus(data);
 
-      // Select first network by default
-      const firstNetwork = Object.keys(transformedData)[0];
+  //     // Select first network by default
+  //     const firstNetwork = Object.keys(transformedData)[0];
 
-      if (firstNetwork) {
-        setFirstSelectValues(firstNetwork);
+  //     if (firstNetwork) {
+  //       setFirstSelectValues(firstNetwork);
 
-        const accounts = transformedData[firstNetwork] || [];
-        setFilteredAccounts(accounts);
+  //       const accounts = transformedData[firstNetwork] || [];
+  //       setFilteredAccounts(accounts);
 
-        // Select first account by default
-        if (accounts.length > 0) {
-          setSelectedAccount(accounts[0].accountNumber);
-        }
-      }
-    };
+  //       // Select first account by default
+  //       if (accounts.length > 0) {
+  //         setSelectedAccount(accounts[0].accountNumber);
+  //       }
+  //     }
+  //   };
 
-    networksData();
-  }, []);
+  //   networksData();
+  // }, []);
 
   useEffect(() => {
     if (!firstSelectValues) return;

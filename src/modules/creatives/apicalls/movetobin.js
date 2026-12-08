@@ -12,14 +12,14 @@ export default function useMoveToBin({
         }
 
         try {
-            console.log("========== MOVE TO BIN ==========");
-            console.log("Items:", items);
+            // console.log("========== MOVE TO BIN ==========");
+            // console.log("Items:", items);
 
             await Promise.all(
                 items.map(async (item) => {
-                    console.log("Moving:", item);
-                    console.log("Is folder:", item.isFolder);
-                    console.log("UID:", item.uid);
+                    // console.log("Moving:", item);
+                    // console.log("Is folder:", item.isFolder);
+                    // console.log("UID:", item.uid);
 
                     let response;
 

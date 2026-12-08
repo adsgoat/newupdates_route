@@ -860,7 +860,7 @@ export default function CampaignTable({ theme, userData, updatedRevenuePartner, 
                     }
                 };
                 const handleEditClick = () => {
-                    console.log("clicked")
+                    // console.log("clicked")
                     setIsModalVisibles(true);
                 };
                 const handleOks = async () => {

@@ -369,7 +369,7 @@ export default function Cards({ skeletonLoading, previousDataDates, theme, data,
                                 // bordered={false}
                                 variant="borderless"
                                 style={{
-                                    backgroundColor: theme === "dark" ? "#2F2F2F" : "white"
+                                    backgroundColor: theme === "dark" ? "#292928" : "white"
                                 }}>
                                 <div className="metric-title" style={{ color: m.color }}>
                                     <span className="dot" style={{ backgroundColor: m.color }}></span>

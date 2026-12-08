@@ -6,13 +6,24 @@ export default function ReusableTooltip({
     theme
 }) {
     return (
-        <Tooltip title={title} overlayInnerStyle={{
-            backgroundColor: theme === 'dark' ? '#111' : '#fff',
-            color: theme === 'dark' ? '#fff' : '#000',
-            border: '1px solid #ccc',
-            borderRadius: 6,
-            // fontWeight: 500,
-        }}>
+        <Tooltip title={title}
+            styles={{
+                container: {
+                    backgroundColor: theme === 'dark' ? '#111' : '#fff',
+                    color: theme === 'dark' ? '#fff' : '#000',
+                    border: '1px solid #ccc',
+                    borderRadius: 6,
+                    // fontWeight: 500,
+                }
+            }}
+        // overlayInnerStyle={{
+        //     backgroundColor: theme === 'dark' ? '#111' : '#fff',
+        //     color: theme === 'dark' ? '#fff' : '#000',
+        //     border: '1px solid #ccc',
+        //     borderRadius: 6,
+        //     // fontWeight: 500,
+        // }}
+        >
             {children}
         </Tooltip>
     );

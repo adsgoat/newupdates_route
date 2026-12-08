@@ -175,13 +175,13 @@
 ========================================= */
 
 .reusable-table-dark .ant-table {
-    background: #141414 !important;
+    background: #292828 !important;
     color: #ffffff !important;
 }
 
 /* Table container */
 .reusable-table-dark .ant-table-container {
-    background: #141414 !important;
+    background: #292828 !important;
 }
 
 /* Header */
@@ -193,7 +193,7 @@
 
 /* Body */
 .reusable-table-dark .ant-table-tbody>tr>td {
-    background: #141414 !important;
+    background: #292828 !important;
     color: #ffffff !important;
     border-bottom: 1px solid #303030 !important;
 }
@@ -218,7 +218,7 @@
 }
 
 .reusable-table-dark .ant-pagination-item {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border-color: #434343 !important;
 }
 
@@ -236,7 +236,7 @@
 
 .reusable-table-dark .ant-pagination-prev .ant-pagination-item-link,
 .reusable-table-dark .ant-pagination-next .ant-pagination-item-link {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border-color: #434343 !important;
     color: #ffffff !important;
 }
@@ -251,7 +251,7 @@
 
 /* Page numbers */
 .reusable-table-dark .ant-pagination-item {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border: 1px solid #434343 !important;
 }
 
@@ -261,7 +261,7 @@
 
 /* Active page */
 .reusable-table-dark .ant-pagination-item-active {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border-color: #91c25f !important;
 }
 
@@ -280,14 +280,14 @@
 /* Previous / Next */
 .reusable-table-dark .ant-pagination-prev .ant-pagination-item-link,
 .reusable-table-dark .ant-pagination-next .ant-pagination-item-link {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border: 1px solid #434343 !important;
     color: #ffffff !important;
 }
 
 /* Disabled Previous / Next */
 .reusable-table-dark .ant-pagination-disabled .ant-pagination-item-link {
-    background: #141414 !important;
+    background: #292828 !important;
     border-color: #303030 !important;
     color: #666666 !important;
 }
@@ -318,7 +318,7 @@
 
 /* Page size selector, if used */
 .reusable-table-dark .ant-select-selector {
-    background: #1f1f1f !important;
+    background: #292828 !important;
     border-color: #434343 !important;
     color: #ffffff !important;
 }
@@ -627,8 +627,14 @@ body.dark .upload-form-wrapper {
     opacity: 1 !important;
 }
 
+.search-input-dark.ant-input::placeholder,
+.search-input-dark input::placeholder {
+    color: #9ca3af !important;
+    opacity: 1; /* Firefox applies its own opacity to placeholders */
+}
+
 .reusable-table-dark.dark-mode-pagination .ant-pagination-options-quick-jumper .ant-input {
-    background-color: #1f1f1f !important;
+    background-color: #292828 !important;
     color: #ffffff !important;
     border-color: #91c25f !important;
 }

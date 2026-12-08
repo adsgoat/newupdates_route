@@ -42,12 +42,12 @@ export async function POST(request) {
             originalKey,
         } = await request.json();
 
-        console.log("========== RESTORE API ==========");
-        console.log("email:", email);
-        console.log("username:", username);
-        console.log("token exists:", !!token);
-        console.log("trashKey:", trashKey);
-        console.log("originalKey:", originalKey);
+        // console.log("========== RESTORE API ==========");
+        // console.log("email:", email);
+        // console.log("username:", username);
+        // console.log("token exists:", !!token);
+        // console.log("trashKey:", trashKey);
+        // console.log("originalKey:", originalKey);
 
         if (!username || !trashKey || !originalKey) {
             return Response.json(
@@ -111,11 +111,11 @@ export async function DELETE(request) {
         const username = request.headers.get("username");
         const fileKey = request.headers.get("x-file");
 
-        console.log("========== PERMANENT DELETE API ==========");
-        console.log("email:", email);
-        console.log("username:", username);
-        console.log("fileKey:", fileKey);
-        console.log("token exists:", !!token);
+        // console.log("========== PERMANENT DELETE API ==========");
+        // console.log("email:", email);
+        // console.log("username:", username);
+        // console.log("fileKey:", fileKey);
+        // console.log("token exists:", !!token);
 
         if (!username || !fileKey) {
             return Response.json(
@@ -136,7 +136,7 @@ export async function DELETE(request) {
             token
         );
 
-        console.log("Permanent delete response:", data);
+        // console.log("Permanent delete response:", data);
 
         return Response.json(data);
     } catch (error) {

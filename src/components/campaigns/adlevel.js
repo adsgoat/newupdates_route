@@ -2332,7 +2332,7 @@ const AdLevel = ({
             showUploadList={false}
             onChange={handleUploadChange}
         >
-            <Button icon={<UploadOutlined />} disabled={disabled || isView}>
+            <Button icon={<UploadOutlined />} disabled={disabled || isView} style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" ? "1px solid" : null }}>
                 Add images / videos
             </Button>
         </Upload>
@@ -2542,8 +2542,13 @@ const AdLevel = ({
                     <Empty
                         className="no-files-selected-empty"
                         image={Empty.PRESENTED_IMAGE_SIMPLE}
+                        // description={
+                        //     <span style={{ fontSize: 12 }}>No files selected</span>
+                        // }
                         description={
-                            <span style={{ fontSize: 12 }}>No files selected</span>
+                            <span style={{ color: theme === "dark" ? "#fff" : undefined }}>
+                                No files selected
+                            </span>
                         }
                         styles={{ image: { height: 30 } }}
                     />
@@ -2579,6 +2584,7 @@ const AdLevel = ({
                                         selectAd(item);
                                     }
                                 }}
+                                style={{ backgroundColor: theme === "dark" ? "#292828" : null }}
                             >
                                 <div className="ad-creative-source-thumbnail">
                                     {url ? (
@@ -2601,11 +2607,11 @@ const AdLevel = ({
                                     <Text
                                         strong
                                         ellipsis
-                                        style={{ display: "block", fontSize: 13 }}
+                                        style={{ display: "block", fontSize: 13, color: theme === "dark" ? "white" : null }}
                                     >
                                         {name}
                                     </Text>
-                                    <Text type="secondary" style={{ fontSize: 11 }}>
+                                    <Text type="secondary" style={{ fontSize: 11, color: theme === "dark" ? "white" : null }}>
                                         {isVideo(media) ? "Video" : "Image"}
                                     </Text>
                                 </div>
@@ -2659,13 +2665,14 @@ const AdLevel = ({
                 size="small"
                 title={
                     <Space size={8} wrap>
-                        <PictureOutlined />
-                        <span>Creatives</span>
-                        <Tag>{currentAds.length} ads</Tag>
-                        <Tag>{totalFiles} files</Tag>
+                        <PictureOutlined style={{ color: theme === "dark" ? "white" : null }} />
+                        <span style={{ color: theme === "dark" ? "white" : null }}>Creatives</span>
+                        <Tag style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" ? "1px solid" : null }}>{currentAds.length} ads</Tag>
+                        <Tag style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" ? "1px solid" : null }}>{totalFiles} files</Tag>
                     </Space>
                 }
                 styles={{ body: { padding: 16 } }}
+                style={{ backgroundColor: theme === "dark" ? "#333" : null }}
             >
                 <style>
                     {`
@@ -2780,28 +2787,29 @@ const AdLevel = ({
                     <section className="ad-creative-source-panel">
                         <div>
                             <div className="ad-creative-source-heading">
-                                <PictureOutlined />
-                                <span>Choose from Creatives</span>
+                                <PictureOutlined style={{ color: theme === "dark" ? "white" : null }} />
+                                <span style={{ color: theme === "dark" ? "white" : null }}>Choose from Creatives</span>
                             </div>
-                            <Text className="ad-creative-source-description">
+                            <Text className="ad-creative-source-description" style={{ color: theme === "dark" ? "white" : null }}>
                                 Select existing images or videos from your library.
                             </Text>
                         </div>
 
                         <div>
                             <Button
-                                icon={<PictureOutlined />}
+                                icon={<PictureOutlined style={{ color: theme === "dark" ? "white" : null }} />}
                                 disabled={disabled || isView}
                                 onClick={() => {
                                     setReplaceCreativeTargetId(null);
                                     setCreativesDrawerOpen(true);
                                 }}
+                                style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" ? "1px solid" : null }}
                             >
                                 Browse Creatives
                             </Button>
                         </div>
 
-                        <Divider style={{ margin: "2px 0" }} />
+                        <Divider style={{ margin: "2px 0", backgroundColor: theme === "dark" ? "white" : null }} />
                         {renderFileCards(libraryCards)}
                     </section>
 
@@ -2810,16 +2818,16 @@ const AdLevel = ({
                     <section className="ad-creative-source-panel">
                         <div>
                             <div className="ad-creative-source-heading">
-                                <UploadOutlined />
-                                <span>Upload from device</span>
+                                <UploadOutlined style={{ color: theme === "dark" ? "white" : null }} />
+                                <span style={{ color: theme === "dark" ? "white" : null }}>Upload from device</span>
                             </div>
-                            <Text className="ad-creative-source-description">
+                            <Text className="ad-creative-source-description" style={{ color: theme === "dark" ? "white" : null }}>
                                 Select images or videos from your computer.
                             </Text>
                         </div>
 
                         {renderUpload()}
-                        <Divider style={{ margin: "2px 0" }} />
+                        <Divider style={{ margin: "2px 0", backgroundColor: theme === "dark" ? "white" : null }} />
                         {renderFileCards(localCards)}
                     </section>
                 </div>
@@ -2875,23 +2883,24 @@ const AdLevel = ({
                                 overflow: "hidden",
                                 borderRadius: 8,
                                 border: "1px solid var(--ant-color-border)",
+                                backgroundColor: theme === "dark" ? "#282828" : null
                             }}
                         >
                             <div style={{ padding: 12 }}>
                                 <Row align="middle" gutter={8} wrap={false}>
                                     <Col>
-                                        <Avatar size={38} icon={<UserOutlined />} />
+                                        <Avatar size={38} icon={<UserOutlined style={{ color: theme === "dark" ? "white" : null }} />} />
                                     </Col>
                                     <Col flex="auto" style={{ minWidth: 0 }}>
-                                        <Text strong style={{ display: "block" }} ellipsis>
+                                        <Text strong style={{ display: "block", color: theme === "dark" ? "white" : null }} ellipsis>
                                             {pageName}
                                         </Text>
-                                        <Text type="secondary" style={{ fontSize: 12 }}>
+                                        <Text type="secondary" style={{ fontSize: 12, color: theme === "dark" ? "white" : null }}>
                                             Sponsored
                                         </Text>
                                     </Col>
                                     <Col>
-                                        <Text type="secondary">•••</Text>
+                                        <Text type="secondary" style={{ color: theme === "dark" ? "white" : null }}>•••</Text>
                                     </Col>
                                 </Row>
 
@@ -2899,6 +2908,7 @@ const AdLevel = ({
                                     marginTop: 10,
                                     whiteSpace: "pre-wrap",
                                     overflowWrap: "anywhere",
+                                    color: theme === "dark" ? "white" : null
                                 }}>
                                     {itemPrimaryText || "Your primary text will appear here."}
                                 </div>
@@ -2936,12 +2946,12 @@ const AdLevel = ({
                                     minHeight: 190,
                                     display: "grid",
                                     placeItems: "center",
-                                    background: "var(--ant-color-bg-layout)",
+                                    background: theme === "dark" ? "#676e69" : "var(--ant-color-bg-layout)",
                                     padding: 20,
                                 }}>
                                     <Space orientation="vertical" align="center">
-                                        <PictureOutlined style={{ fontSize: 34 }} />
-                                        <Text type="secondary">
+                                        <PictureOutlined style={{ fontSize: 34, color: theme === "dark" ? "white" : null }} />
+                                        <Text type="secondary" style={{ color: theme === "dark" ? "white" : null }}>
                                             Upload an image or video
                                         </Text>
                                     </Space>
@@ -2951,12 +2961,14 @@ const AdLevel = ({
                             <div style={{
                                 padding: 12,
                                 background: "var(--ant-color-bg-layout)",
+                                backgroundColor: theme === "dark" ? "#292828" : null
                             }}>
                                 <Text type="secondary" style={{
                                     display: "block",
                                     fontSize: 11,
                                     textTransform: "uppercase",
                                     overflowWrap: "anywhere",
+                                    color: theme === "dark" ? "white" : null
                                 }}>
                                     {previewLink || "Your website"}
                                 </Text>
@@ -2966,6 +2978,7 @@ const AdLevel = ({
                                         <Text strong style={{
                                             display: "block",
                                             overflowWrap: "anywhere",
+                                            color: theme === "dark" ? "white" : null
                                         }}>
                                             {itemHeadline || adName || "Your ad headline"}
                                         </Text>
@@ -2975,6 +2988,7 @@ const AdLevel = ({
                                                 display: "block",
                                                 overflowWrap: "anywhere",
                                                 marginTop: 4,
+                                                color: theme === "dark" ? "white" : null
                                             }}>
                                                 {itemDescription}
                                             </Text>
@@ -2987,6 +3001,8 @@ const AdLevel = ({
                                             whiteSpace: "normal",
                                             height: "auto",
                                             minHeight: 28,
+                                            color: theme === "dark" ? "white" : null,
+                                            backgroundColor: theme === "dark" ? "#292828" : null
                                         }}>
                                             {CTA_LABELS[ad.callToAction] || "Learn More"}
                                         </Button>
@@ -2996,9 +3012,9 @@ const AdLevel = ({
 
                             <Divider style={{ margin: 0 }} />
                             <Row justify="space-around" style={{ padding: 12 }}>
-                                <Text><LikeOutlined /> Like</Text>
-                                <Text><MessageOutlined /> Comment</Text>
-                                <Text><ShareAltOutlined /> Share</Text>
+                                <Text style={{ color: theme === "dark" ? "white" : null }}><LikeOutlined style={{ color: theme === "dark" ? "white" : null }} /> Like</Text>
+                                <Text style={{ color: theme === "dark" ? "white" : null }}><MessageOutlined style={{ color: theme === "dark" ? "white" : null }} /> Comment</Text>
+                                <Text style={{ color: theme === "dark" ? "white" : null }}><ShareAltOutlined style={{ color: theme === "dark" ? "white" : null }} /> Share</Text>
                             </Row>
                         </div>
                     );
@@ -3339,15 +3355,33 @@ const AdLevel = ({
 
                 <Form.Item
                     name={fieldPath("AdName")}
-                    label="Ad name"
+                    label={
+                        <span style={{ color: theme === "dark" ? "lightgray" : null }}>Ad name</span>
+                    }
                     rules={requiredRule("Ad name")}
                 >
-                    <Input disabled={disabled || isView} placeholder="Enter ad name" />
+                    <Input
+                        disabled={disabled || isView}
+                        placeholder="Enter ad name"
+                        className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                        style={{
+                            border: "1px solid",
+                            backgroundColor: theme === "dark"
+                                ? "#383535"
+                                : "#ffffff",
+                            color: theme === "dark"
+                                ? "#ffffff"
+                                : "#333333",
+                            fontSize: 12
+                        }}
+                    />
                 </Form.Item>
 
                 <Form.Item
                     name={fieldPath("page_id")}
-                    label="Facebook Page"
+                    label={
+                        <span style={{ color: theme === "dark" ? "lightgray" : null }}>Facebook Page</span>
+                    }
                     rules={[
                         {
                             validator: async (_, value) => {
@@ -3384,14 +3418,16 @@ const AdLevel = ({
                     ]}
                 >
                     <Select
-                        className="ad-page-select"
+                        // className="ad-page-select"
                         mode="multiple"
                         maxTagCount={1}
                         disabled={disabled || isView}
                         showSearch
                         optionFilterProp="label"
                         allowClear
-                        placeholder="Select Facebook Pages"
+                        placeholder={
+                            <span style={{ color: theme === "dark" ? "white" : null }}>Select Facebook Pages</span>
+                        }
                         options={(page_id_list || []).map((option) => {
                             const optionValue = String(option.value);
                             const accountKey = optionValue.split(" - ")[0].trim();
@@ -3459,10 +3495,17 @@ const AdLevel = ({
 
                             form.setFieldValue("adsets", updatedAdsets);
                         }}
+                        // classNames={{
+                        //     popup: {
+                        //         root: "campaigns-dropdown",
+                        //     },
+                        // }}
+                        style={{ background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333" }}
+                        className={`${theme === 'dark' ? 'dark-theme' : 'light-theme'} green-border-select margin-bottom-items`}
                         classNames={{
                             popup: {
-                                root: "campaigns-dropdown",
-                            },
+                                root: `${theme === 'dark' ? 'custom-dropdown' : ''} compact-dropdown`
+                            }
                         }}
                     />
                 </Form.Item>
@@ -3492,7 +3535,9 @@ const AdLevel = ({
                     <>
                         <Form.Item
                             name={fieldPath("primaryText")}
-                            label="Primary text"
+                            label={
+                                <span style={{ color: theme === "dark" ? "lightgray" : null }}>Primary text</span>
+                            }
                             rules={requiredRule("Primary text")}
                             getValueFromEvent={(event) => {
                                 const value = event?.target?.value ?? "";
@@ -3504,12 +3549,25 @@ const AdLevel = ({
                                 disabled={disabled || isView}
                                 placeholder="Write primary text"
                                 autoSize={{ minRows: 2, maxRows: 5 }}
+                                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                                style={{
+                                    border: "1px solid",
+                                    backgroundColor: theme === "dark"
+                                        ? "#383535"
+                                        : "#ffffff",
+                                    color: theme === "dark"
+                                        ? "#ffffff"
+                                        : "#333333",
+                                    fontSize: 12
+                                }}
                             />
                         </Form.Item>
 
                         <Form.Item
                             name={fieldPath("headline")}
-                            label="Headline"
+                            label={
+                                <span style={{ color: theme === "dark" ? "lightgray" : null }}>Headline</span>
+                            }
                             rules={requiredRule("Headline")}
                             getValueFromEvent={(event) => {
                                 const value = event?.target?.value ?? "";
@@ -3520,12 +3578,25 @@ const AdLevel = ({
                             <Input
                                 disabled={disabled || isView}
                                 placeholder="Enter headline"
+                                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                                style={{
+                                    border: "1px solid",
+                                    backgroundColor: theme === "dark"
+                                        ? "#383535"
+                                        : "#ffffff",
+                                    color: theme === "dark"
+                                        ? "#ffffff"
+                                        : "#333333",
+                                    fontSize: 12
+                                }}
                             />
                         </Form.Item>
 
                         <Form.Item
                             name={fieldPath("description")}
-                            label="Description"
+                            label={
+                                <span style={{ color: theme === "dark" ? "lightgray" : null }}>Description</span>
+                            }
                             rules={requiredRule("Description")}
                             getValueFromEvent={(event) => {
                                 const value = event?.target?.value ?? "";
@@ -3537,6 +3608,17 @@ const AdLevel = ({
                                 disabled={disabled || isView}
                                 placeholder="Enter description"
                                 autoSize={{ minRows: 1, maxRows: 4 }}
+                                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                                style={{
+                                    border: "1px solid",
+                                    backgroundColor: theme === "dark"
+                                        ? "#383535"
+                                        : "#ffffff",
+                                    color: theme === "dark"
+                                        ? "#ffffff"
+                                        : "#333333",
+                                    fontSize: 12
+                                }}
                             />
                         </Form.Item>
                     </>
@@ -3571,11 +3653,11 @@ const AdLevel = ({
                             required
                             label={
                                 <Space size={8}>
-                                    <span>Website URL</span>
+                                    <span style={{ color: theme === "dark" ? "lightgray" : null }}>Website URL</span>
                                     <Button
                                         type="text"
                                         size="small"
-                                        icon={<EditOutlined />}
+                                        icon={<EditOutlined style={{ color: theme === "dark" ? "lightgray" : null }} />}
                                         disabled={disabled || isView}
                                         onClick={() =>
                                             setIsModalVisibleForURLBuilder(true)
@@ -3587,7 +3669,7 @@ const AdLevel = ({
                                             <Button
                                                 size="small"
                                                 style={{
-                                                    border: "1px solid #91c25f",
+                                                    border: "1px solid",
                                                     color: "#91c25f",
                                                     fontSize: 12,
                                                 }}
@@ -3955,6 +4037,17 @@ const AdLevel = ({
                                 disabled={disabled || isView}
                                 placeholder="https://example.com"
                                 autoSize={{ minRows: 2, maxRows: 5 }}
+                                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                                style={{
+                                    border: "1px solid",
+                                    backgroundColor: theme === "dark"
+                                        ? "#383535"
+                                        : "#ffffff",
+                                    color: theme === "dark"
+                                        ? "#ffffff"
+                                        : "#333333",
+                                    fontSize: 12
+                                }}
                             />
                         </Form.Item>
 
@@ -3966,7 +4059,9 @@ const AdLevel = ({
                                 "displayLink",
                             ]}
                             required
-                            label="Display link"
+                            label={
+                                <span style={{ color: theme === "dark" ? "lightgray" : null }}>Display link</span>
+                            }
                             preserve
                             rules={[
                                 validateAllAccounts("displayLink", "Display link"),
@@ -3980,6 +4075,17 @@ const AdLevel = ({
                             <Input
                                 disabled={disabled || isView}
                                 placeholder="example.com"
+                                className={theme === "dark" ? "search-input-dark" : "search-input-light"}
+                                style={{
+                                    border: "1px solid",
+                                    backgroundColor: theme === "dark"
+                                        ? "#383535"
+                                        : "#ffffff",
+                                    color: theme === "dark"
+                                        ? "#ffffff"
+                                        : "#333333",
+                                    fontSize: 12
+                                }}
                             />
                         </Form.Item>
                     </>
@@ -4042,11 +4148,11 @@ const AdLevel = ({
     };
 
     const renderTextEditingMode = () => (
-        <Card size="small" styles={{ body: { padding: "8px 12px" } }}>
+        <Card size="small" styles={{ body: { padding: "8px 12px" } }} style={{ backgroundColor: theme === "dark" ? "#333" : null }}>
             <Row align="middle" justify="space-between" gutter={[8, 8]}>
                 <Col>
                     <Space size={8} wrap>
-                        <Text strong>Ad text editing</Text>
+                        <Text strong style={{ color: theme === "dark" ? "white" : null }}>Ad text editing</Text>
                         <Tag color={overridesEnabled ? "blue" : "green"}>
                             {overridesEnabled ? "Individual ad" : "All ads"}
                         </Tag>
@@ -4060,6 +4166,7 @@ const AdLevel = ({
                             type={!overridesEnabled ? "primary" : "default"}
                             disabled={disabled || !overridesEnabled || isView}
                             onClick={() => toggleOverrides(false)}
+                            style={{ backgroundColor: theme === "dark" ? "#292828" : null, color: theme === "dark" ? "white" : null }}
                         >
                             Edit all ads
                         </Button>
@@ -4069,6 +4176,7 @@ const AdLevel = ({
                             type={overridesEnabled ? "primary" : "default"}
                             disabled={disabled || overridesEnabled || isView}
                             onClick={() => toggleOverrides(true)}
+                            style={{ backgroundColor: theme === "dark" ? "#292828" : null, color: theme === "dark" ? "white" : null }}
                         >
                             Edit individual ad
                         </Button>
@@ -4076,7 +4184,7 @@ const AdLevel = ({
                 </Col>
             </Row>
 
-            <Text type="secondary" style={{ fontSize: 12 }}>
+            <Text type="secondary" style={{ fontSize: 12, color: theme === "dark" ? "white" : null }}>
                 {overridesEnabled
                     ? "Primary text, headline and description are editable independently for this ad."
                     : "Primary text, headline and description are shared with other ads using shared text."}
@@ -4195,19 +4303,20 @@ const AdLevel = ({
                 size="small"
                 title={
                     <Space wrap>
-                        <Title level={5} style={{ margin: 0 }}>
+                        <Title level={5} style={{ margin: 0, color: theme === "dark" ? "white" : null }}>
                             {/* {adName || `Ad ${Number(adIndex ?? field?.name ?? 0) + 1}`} */}
                             {adName || `Ad ${Number(displayAdIndex ?? adIndex ?? field?.name ?? 0) + 1}`}
                         </Title>
 
                         {hasMedia && (
-                            <Tag color={isVideo(firstMedia) ? "purple" : "blue"}>
+                            <Tag color={isVideo(firstMedia) ? "purple" : "blue"} style={{ backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" && "1px solid" }}>
                                 {isVideo(firstMedia) ? "Video" : "Image"}
                             </Tag>
                         )}
                     </Space>
                 }
                 styles={{ body: { padding: 12 } }}
+                style={{ backgroundColor: theme === "dark" ? "#333" : null }}
             >
                 <Row gutter={[12, 12]} align="top">
                     <Col
@@ -4222,7 +4331,9 @@ const AdLevel = ({
                         >
                             <Card
                                 size="small"
-                                title="Media"
+                                title={
+                                    <span style={{ color: theme === "dark" ? "white" : null }}>Media</span>
+                                }
                                 extra={
                                     !isDynamicCreative && (<Space size={6} wrap>
                                         <Upload
@@ -4246,6 +4357,7 @@ const AdLevel = ({
                                                 size="small"
                                                 icon={<UploadOutlined />}
                                                 disabled={disabled || isView}
+                                                style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" && "1px solid" }}
                                             >
                                                 Update image/video
                                             </Button>
@@ -4259,12 +4371,14 @@ const AdLevel = ({
                                                 setReplaceCreativeTargetId(adId);
                                                 setCreativesDrawerOpen(true);
                                             }}
+                                            style={{ color: theme === "dark" ? "white" : null, backgroundColor: theme === "dark" ? "#292828" : null, border: theme === "dark" && "1px solid" }}
                                         >
                                             Replace from Creatives
                                         </Button>
                                     </Space>)
                                 }
                                 styles={{ body: { padding: 8 } }}
+                                style={{ backgroundColor: theme === "dark" ? "#333" : null }}
                             >
                                 {/* {getMediaItems(ad?.media).length || hasMedia ? ( */}
                                 {/* {getMediaItems(ad).length || hasMedia ? (
@@ -4309,7 +4423,7 @@ const AdLevel = ({
                                                                 overflow: "hidden",
                                                                 display: "grid",
                                                                 placeItems: "center",
-                                                                background: "var(--ant-color-bg-layout)",
+                                                                background: theme === "dark" ? "#292828" : "var(--ant-color-bg-layout)",
                                                             }}>
                                                                 {url ? (
                                                                     isVideo(media) ? (
@@ -4335,16 +4449,16 @@ const AdLevel = ({
                                                                         />
                                                                     )
                                                                 ) : (
-                                                                    <PictureOutlined />
+                                                                    <PictureOutlined style={{ color: theme === "dark" ? "white" : null }} />
                                                                 )}
                                                             </div>
                                                         </Col>
 
                                                         <Col flex="auto" style={{ minWidth: 0 }}>
-                                                            <Text strong ellipsis style={{ display: "block" }}>
+                                                            <Text strong ellipsis style={{ display: "block", color: theme === "dark" ? "white" : null }}>
                                                                 {name}
                                                             </Text>
-                                                            <Text type="secondary" style={{ fontSize: 11 }}>
+                                                            <Text type="secondary" style={{ fontSize: 11, color: theme === "dark" ? "white" : null }}>
                                                                 {isVideo(media) ? "Video" : "Image"}
                                                             </Text>
                                                         </Col>
@@ -4353,7 +4467,7 @@ const AdLevel = ({
                                             })}
                                     </Space>
                                 ) : (
-                                    <Text type="secondary" style={{ fontSize: 12 }}>
+                                    <Text type="secondary" style={{ fontSize: 12, color: theme === "dark" ? "white" : null }}>
                                         No media selected. Use Add images / videos in the Creatives card title.
                                     </Text>
                                 )}
@@ -4384,6 +4498,46 @@ const AdLevel = ({
                 </Row>
             </Card>
 
+            {/* <Drawer
+                title="Select Creatives"
+                size="min(95vw, 1400px)"
+                open={creativesDrawerOpen}
+                onClose={() => {
+                    setCreativesDrawerOpen(false);
+                    setReplaceCreativeTargetId(null);
+                }}
+                destroyOnClose={false}
+                // styles={{ body: { padding: 12 } }}
+                styles={{
+                    container: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    },
+                    content: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                    header: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                    // body: {
+                    //     backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    //     color: theme === 'dark' ? '#fff' : '#000',
+                    // },
+                    body: {
+                        height: "80vh",
+                        overflowY: "auto",
+                        backgroundColor: theme === "dark" ? "#333" : "#fff",
+                        color: theme === "dark" ? "#fff" : "#000"
+                    },
+                    footer: {
+                        backgroundColor: theme === 'dark' ? '#333' : '#fff',
+                    },
+                    close: {
+                        color: theme === 'dark' ? '#fff' : '#000',
+                    },
+                }}
+            > */}
             <Drawer
                 title="Select Creatives"
                 size="min(95vw, 1400px)"
@@ -4393,7 +4547,28 @@ const AdLevel = ({
                     setReplaceCreativeTargetId(null);
                 }}
                 destroyOnClose={false}
-                styles={{ body: { padding: 12 } }}
+                styles={{
+                    section: {
+                        backgroundColor: theme === "dark" ? "#333" : "#fff",
+                        color: theme === "dark" ? "#fff" : "#000"
+                    },
+                    header: {
+                        backgroundColor: theme === "dark" ? "#333" : "#fff",
+                        color: theme === "dark" ? "#fff" : "#000"
+                    },
+                    body: {
+                        height: "80vh",
+                        overflowY: "auto",
+                        backgroundColor: theme === "dark" ? "#333" : "#fff",
+                        color: theme === "dark" ? "#fff" : "#000"
+                    },
+                    footer: {
+                        backgroundColor: theme === "dark" ? "#333" : "#fff"
+                    },
+                    close: {
+                        color: theme === "dark" ? "#fff" : "#000"
+                    }
+                }}
             >
                 <CreativesPage
                     userData={userData}
