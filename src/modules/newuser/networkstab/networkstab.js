@@ -170,7 +170,7 @@ const NetworksTab = ({
                             <span>{isVisible ? text : '*****'.repeat(Math.ceil(text.length / 5))}</span>
                         </Col>
                         <Col flex="1 1 auto">
-                            <ReusableTooltip   theme={theme} title={isVisible ? 'Hide Password' : 'Show Password'}>
+                            <ReusableTooltip theme={theme} title={isVisible ? 'Hide Password' : 'Show Password'}>
                                 {isVisible ? (
                                     <EyeInvisibleOutlined
                                         onClick={() => toggleVisibility(index)}
@@ -320,6 +320,7 @@ const NetworksTab = ({
                                 style={{
                                     color: "#B4B4B4",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Search
@@ -337,8 +338,8 @@ const NetworksTab = ({
                                 }
                                 onBlur={handleBlur2}
                                 width="100%"
-                                height={27}
-                                 theme={theme}
+                                height={24}
+                                theme={theme}
                             />
 
                         </Col>
@@ -349,6 +350,7 @@ const NetworksTab = ({
                                 style={{
                                     color: "#B4B4B4",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Network
@@ -367,6 +369,7 @@ const NetworksTab = ({
                                 width="100%"
                                 size="small"
                                 theme={theme}
+                                height="24px"
 
                             />
                         </Col>
@@ -377,6 +380,7 @@ const NetworksTab = ({
                                 style={{
                                     color: "#B4B4B4",
                                     display: "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Status
@@ -395,6 +399,7 @@ const NetworksTab = ({
                                 size="small"
                                 placeholder="Select Status"
                                 width="100%"
+                                height="24px"
                             />
                         </Col>
 
@@ -411,6 +416,7 @@ const NetworksTab = ({
                                         theme === "dark"
                                             ? "#fff"
                                             : "#333",
+                                    fontSize: 12
                                 }}
                             >
                                 Total.no Of records{" "}

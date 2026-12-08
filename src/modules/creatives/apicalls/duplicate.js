@@ -48,9 +48,9 @@ export default function useDuplicateFile({
         }
 
         try {
-            console.log("========== DUPLICATE ==========");
-            console.log("File:", file);
-            console.log("Is folder:", file.isFolder);
+            // console.log("========== DUPLICATE ==========");
+            // console.log("File:", file);
+            // console.log("Is folder:", file.isFolder);
 
             const sourceKey = file.uid;
             const name = file.name;
@@ -62,15 +62,15 @@ export default function useDuplicateFile({
                 const destinationKey =
                     `${uploadPrefix}${currentFolder}${name}/`;
 
-                console.log(
-                    "Folder source:",
-                    sourceKey
-                );
+                // console.log(
+                //     "Folder source:",
+                //     sourceKey
+                // );
 
-                console.log(
-                    "Folder destination:",
-                    destinationKey
-                );
+                // console.log(
+                //     "Folder destination:",
+                //     destinationKey
+                // );
 
                 const response = await fetch(
                     "/api/creatives/folders/foldercopy",
@@ -131,28 +131,28 @@ export default function useDuplicateFile({
                 const destinationKey =
                     `${uploadPrefix}${currentFolder}${newName}`;
 
-                console.log(
-                    "Source URL:",
-                    file.url
-                );
+                // console.log(
+                //     "Source URL:",
+                //     file.url
+                // );
 
-                console.log(
-                    "New name:",
-                    newName
-                );
+                // console.log(
+                //     "New name:",
+                //     newName
+                // );
 
-                console.log(
-                    "Destination:",
-                    destinationKey
-                );
+                // console.log(
+                //     "Destination:",
+                //     destinationKey
+                // );
 
                 const correctedFileUrl = file.url?.replace(
                     "s3.us-east-1.amazonaws.com",
                     "s3.ap-south-1.amazonaws.com"
                 );
 
-                console.log("Original URL:", file.url);
-                console.log("Corrected URL:", correctedFileUrl);
+                // console.log("Original URL:", file.url);
+                // console.log("Corrected URL:", correctedFileUrl);
 
                 const proxyUrl =
                     `/api/creatives/proxy?url=${encodeURIComponent(

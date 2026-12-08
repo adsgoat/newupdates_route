@@ -130,7 +130,7 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
     };
 
     const memorizedBMNameData = useMemo(() => BMNameData, [BMNameData]);
-    console.log(memorizedBMNameData, "memorizedBMNameData")
+    // console.log(memorizedBMNameData, "memorizedBMNameData")
     // const memorizedBMNameColumnDefs = useMemo(() => BMNameColumnDefs, [BMNameColumnDefs]);
 
     const updatePinnedBottomRow = (api, call) => {
@@ -210,9 +210,9 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
         try {
             const collectionName = updatedRevenuePartner === "FB_DomainActive" ? "Facebook_DActive_Names" : newtworkCollections[updatedRevenuePartner];
             const fetchData = await axios.get(`api/reports/agencyreports?start=${updatedStartDate}&end=${updatedEndDate}&accounts=${updatedAccountsValue}&time=${updatedTime}&network=${collectionName}`);
-            console.log(fetchData, "1")
+            // console.log(fetchData, "1")
             const mainData1 = fetchData.data.data;
-            console.log(mainData1, "2")
+            // console.log(mainData1, "2")
             const mainData = mainData1.filter(obj => !("ad_clicks" in obj));
             let campaignComments = [];
 

@@ -105,99 +105,38 @@ export default function SelectAccounts({ filteredAccounts, value, setValue, them
             })),
         },
     ];
-    
+
     return (
-        // <Select
-        //     showSearch
-        //     size='small'
-        //     onSearch={setSearchText}
-        //     searchValue={searchText}
-        //     placeholder="Select Accounts"
-        //     // Keep the visible state you already have
-        //     open={isOpen}
-        //     onOpenChange={handleDropdownVisibleChange}
-
-        //     // 👇 Show first account + count
-        //     value={
-        //         account?.length === 0
-        //             ? undefined
-        //             : account?.length === 1
-        //                 ? account[0] // just that account number
-        //                 : `${account[0]}, +${account?.length - 1} more`
-        //     }
-
-        //     // dropdownClassName={theme === 'dark' ? "custom-dropdown" : ""}
-        //     // classNames={{
-        //     //     popup: {
-        //     //         root: theme === 'dark' ? 'custom-dropdown' : ''
-        //     //     }
-        //     // }}
-        //     // className={theme === 'dark' ? 'dark-theme' : 'light-theme'}
-        //     style={{
-        //         // width: '290px',
-        //         whiteSpace: 'nowrap',
-        //         color: theme === 'dark' ? 'white' : undefined,
-        //         overflow: 'hidden',
-        //         textOverflow: 'ellipsis',
-        //         border: '1px solid #4CAF50',
-        //         borderRadius: '6px',
-        //         minHeight: '23px',
-        //     }}
-        //     optionFilterProp="value"
-        //     popupRender={() => (
-
-        //         <div style={{ maxHeight: 300, overflowY: 'auto', padding: 8 }}>
-        //             {renderAccountsCheckboxes(theme)}
-        //         </div>
-        //     )}
-        // />
-        // <Select
-        //     size='small'
-        //     open={isOpen}
-        //     onOpenChange={handleDropdownVisibleChange}
-        //     value={null}
-        //     placeholder={
-        //         account.length
-        //             ? account.length === 1
-        //                 ? account[0]
-        //                 : `${account[0]}, +${account.length - 1} more`
-        //             : "Select Accounts"
-        //     }
-        //     style={{ width: "100%", minHeight: "23px", fontSize: '12px', }}
-        //     popupRender={() => (
-        //         <div style={{ maxHeight: 300, overflowY: "auto" }}>
-        //             {renderAccountsCheckboxes(theme)}
-        //         </div>
-        //     )}
-        //     options={[]}
-        // />
-        // <TreeSelect
-        //     treeData={treeData}
-        //     treeCheckable
-        //     showCheckedStrategy={TreeSelect.SHOW_CHILD}
-        //     // value={value}
-        //     // onChange={setValue}
-        //     treeDefaultExpandAll
-        //     switcherIcon={null}
-        //     style={{ width: "100%" }}
-        //     placeholder="Select Accounts"
-        // />
         <TreeSelect
             size='small'
             treeData={treeData}
-            showSearch
-            filterTreeNode={(input, treeNode) => {
-                const search = input.toLowerCase();
+            // showSearch
+            // filterTreeNode={(input, treeNode) => {
+            //     const search = input.toLowerCase();
 
-                return (
-                    treeNode.accountNumber?.toLowerCase().includes(search) ||
-                    treeNode.accountName?.toLowerCase().includes(search)
-                );
+            //     return (
+            //         treeNode.accountNumber?.toLowerCase().includes(search) ||
+            //         treeNode.accountName?.toLowerCase().includes(search)
+            //     );
+            // }}
+            showSearch={{
+                filterTreeNode: (input, treeNode) => {
+                    const search = input.toLowerCase();
+                    return (
+                        treeNode.accountNumber?.toLowerCase().includes(search) ||
+                        treeNode.accountName?.toLowerCase().includes(search)
+                    );
+                },
             }}
             value={value}
             onChange={setValue}
             treeCheckable
-            placeholder="Select Accounts"
+            // placeholder="Select Accounts"
+            placeholder={
+                <span style={{ color: theme === 'dark' ? 'rgba(255,255,255,0.5)' : undefined }}>
+                    Select Accounts
+                </span>
+            }
             treeDefaultExpandAll
             showCheckedStrategy={TreeSelect.SHOW_CHILD}
             maxTagCount={0}
@@ -211,8 +150,9 @@ export default function SelectAccounts({ filteredAccounts, value, setValue, them
                     ? `${firstAccount}, +${remainingCount} more`
                     : firstAccount;
             }}
-            // className={`${theme === 'dark' ? 'dark-theme' : 'light-theme'} green-border-select margin-bottom-items`}
-            style={{ width: "100%", fontSize: "12px" }}
+            style={{ width: "100%", fontSize: "12px", color: theme === "dark" ? "white" : "black", backgroundColor: theme === "dark" ? "#333" : 'white' }}
+            className={theme === 'dark' ? 'tree-select-dark' : ''}
+            classNames={{ popup: { root: theme === 'dark' ? 'tree-select-dark-dropdown' : '' } }}
         />
     )
 }

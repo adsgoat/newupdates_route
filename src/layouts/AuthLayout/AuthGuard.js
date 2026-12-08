@@ -11,7 +11,7 @@ export default function AuthGuard() {
   const router = useRouter();
   const pathname = usePathname();
 //   console.log(status);
-  console.log(pathname);
+  // console.log(pathname);
 
   const verifiedRef = useRef(false);
 

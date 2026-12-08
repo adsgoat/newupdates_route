@@ -1,4 +1,5 @@
 "use client"
+import { useSelector } from "react-redux";
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import React from 'react';
 import debounce from 'lodash.debounce';
@@ -19,140 +20,11 @@ import { columnDefs, columnDefs1, columnDefs2, columnDefs3, columnDefs4 } from "
 import { groupByAccountNumberAndDate, groupByAccountNumberAndDateDataOfProfitAccounts, groupByAccountNumberAndDateDataOfLossAccounts, groupByAccountNumber, getTop5BySpend, getTop5ByRevenue, getTop5ByProfit, groupByCampaignAndDate, getCampaignsByDate, getTopFiveSpendCampaignsByDate, getTopFiveRevenueCampaignsByDate, getTopFiveProfitCampaignsByDate, getAllProfitableCampaignsByDate, getAllUnprofitableCampaignsByDate, groupDataByDomainAndAccount } from "./functions"
 import { NetworkDefaultTimezones, newtworkCollections, revenuePartnerNames, timezones, rangePresets } from "../commonfunctionsforroutes"
 const { useBreakpoint } = Grid;
-// const rangePresets = [
-//   {
-//     label: 'Today',
-//     value: [dayjs().add(0, 'd'), dayjs().add(0, 'd')],
-//   },
-//   {
-//     label: 'Yesterday',
-//     value: [dayjs().add(-1, 'd'), dayjs().add(-1, 'd')],
-//   },
-//   {
-//     label: 'Last 7 Days',
-//     value: [dayjs().add(-7, 'd'), dayjs()],
-//   },
-//   {
-//     label: 'Last 14 Days',
-//     value: [dayjs().add(-14, 'd'), dayjs()],
-//   },
-//   {
-//     label: 'Last 30 Days',
-//     value: [dayjs().add(-30, 'd'), dayjs()],
-//   },
-//   {
-//     label: 'Last 60 Days',
-//     value: [dayjs().add(-60, 'd'), dayjs()],
-//   },
-//   {
-//     label: 'Last 90 Days',
-//     value: [dayjs().add(-90, 'd'), dayjs()],
-//   },
-//   {
-//     label: 'This Month',
-//     value: [dayjs().startOf('month'), dayjs()],
-//   },
-//   {
-//     label: 'Last Month',
-//     value: [
-//       dayjs().subtract(1, 'month').startOf('month'),
-//       dayjs().subtract(1, 'month').endOf('month'),
-//     ],
-//   },
-// ];
 export default function DashboardPage({ email, userData, userPermissions, auth, }) {
-  // console.log(auth)
-  // console.log(userPermissions, "userPermissions");
-  // console.log(userPermissionsInfo, "userPermissionsInfo");
   const dashboardVisibility = userPermissions?.permissions?.find(item => Object.hasOwn(item, "dashboard"))?.dashboard ?? {};
-  // console.log(dashboardVisibility);
   const screens = useBreakpoint();
-  const [theme, setTheme] = useState('light');
-  // const NetworkDefaultTimezones = {
-  //   "FB_Mnet": "UTC",
-  //   "FB_MnetBing": "UTC",
-  //   "FB_Enki": "UTC",
-  //   "FB_System1": 'UTC',
-  //   "FB_Rsoc": 'PDT',
-  //   "FB_Tonic": 'PDT',
-  //   "FB_DomainActive": "PDT",
-  //   "FB_Bodies": "UTC",
-  //   "FB_Bodies1": "UTC",
-  //   "Newsbreak_DA": "PDT",
-  //   "FB_Tonic1": "PDT",
-  //   "FB_Sedo": "CET",
-  //   "FB_TonicRsoc": "PDT",
-  //   "FB_InuvoPrism": "PDT",
-  //   "FB_CodeFuel": "UTC",
-  //   "FB_Predicto": "EDT",
-  //   "FB_Affinity": "PDT",
-  //   "FB_Botup": "EDT",
-  //   "Outbrain_TonicRsoc": "EDT",
-  //   "FB_MWG": "UTC",
-  //   "Taboola_Inuvoprism": "PDT"
-  // }
-
-  // const newtworkCollections = {
-  //   "FB_Mnet": "Facebook_Mnet_Daily",
-  //   "FB_MnetBing": "Facebook_MnetBing_Daily",
-  //   "FB_Enki": "Facebook_Enki",
-  //   "FB_System1": 'Facebook_System1',
-  //   "FB_Rsoc": 'Facebook_Rsoc',
-  //   "FB_Tonic": 'Facebook_Tonic',
-  //   "FB_DomainActive": "Facebook_DActive_Names",
-  //   "FB_Bodies": "Facebook_Bodies",
-  //   "FB_Bodies1": "Facebook_Bodies1",
-  //   "Newsbreak_DA": "Newsbreak_DomainActive",
-  //   "FB_Tonic1": "Facebook_Tonic1",
-  //   "FB_Sedo": "Facebook_Sedo",
-  //   "FB_TonicRsoc": "Facebook_TonicRsoc",
-  //   "FB_InuvoPrism": "Facebook_InuvoPrismDaily",
-  //   "FB_CodeFuel": "Facebook_CodeFuel_Daily",
-  //   "FB_Predicto": "Facebook_Predicto_Daily",
-  //   "FB_Affinity": "Facebook_Affinity_Daily",
-  //   "FB_Botup": "Facebook_Botup_Daily",
-  //   "Outbrain_TonicRsoc": "Outbrain_TonicRsoc",
-  //   "FB_MWG": "Facebook_Mwg_Daily",
-  //   "Taboola_Inuvoprism": "Taboola_InuvoPrismDaily"
-  // }
-
-  // const revenuePartnerNames = {
-  //   "MEDIA_DOT_NET": "FB_Mnet",
-  //   "MEDIA_DOT_NET_BING": "FB_MnetBing",
-  //   "Bodies": "FB_Bodies",
-  //   "TONIC": "FB_Tonic",
-  //   "TONIC1": "FB_Tonic1",
-  //   "Domain Active": "FB_DomainActive",
-  //   "ENKI": "FB_Enki",
-  //   "System1": "FB_System1",
-  //   "Domain_Active": "Newsbreak_DA",
-  //   "Sedo": "FB_Sedo",
-  //   "Tonic_Rsoc": "FB_TonicRsoc",
-  //   "Inuvo_Prism": "FB_InuvoPrism",
-  //   "Code_Fuel": "FB_CodeFuel",
-  //   "Predicto": "FB_Predicto",
-  //   "Affinity": "FB_Affinity",
-  //   "Botup": "FB_Botup",
-  //   "Outbrain_Tonic_Rsoc": "Outbrain_TonicRsoc",
-  //   "MWG": "FB_MWG",
-  //   "Taboola_Inuvoprism": "Taboola_Inuvoprism"
-  // };
-  // const timezones = [
-  //   'UTC',
-  //   'EEST',
-  //   'EDT',
-  //   'CST',
-  //   'PDT',
-  //   'IST',
-  //   'BST',
-  //   'GMT',
-  //   'MST',
-  //   'CDT',
-  //   'AST',
-  //   'DST',
-  //   'CEST',
-  //   'CET'
-  // ];
+  // const [theme, setTheme] = useState('dark');
+  const theme = useSelector((state) => state.theme.mode);
   const transformData = (data) => {
     return Object.fromEntries(
       Object.entries(data).map(([key, value]) => {
@@ -224,7 +96,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
   const [endDate, setEndDate] = useState(yesterday);
   const [timeZone, setTimeZone] = useState('UTC');
   const [searchValue, setSearchValue] = useState('');
-  const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  // const [networksWithStatus, setNetworksWithStatus] = useState([]);
   const [firstSelectValues, setFirstSelectValues] = useState([defaultCategory]);
   const [time, setTime] = useState(NetworkDefaultTimezones[defaultCategory]);
   const [skeletonLoading, setSkeletonLoading] = useState(true);
@@ -237,6 +109,8 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
   const [previousDataDates, setPreviousDataDates] = useState({});
   const [data, setData] = useState(null);
   const [previousData, setPreviousData] = useState([])
+
+  const networksWithStatus = useSelector((state) => state.networks.items);
 
   const handleFirstSelectChange = (newCategories) => {
     // Automatically select all items for newly added categories
@@ -262,22 +136,6 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
 
       return updatedSelectedItems;
     });
-
-    // Check if only 'FB_Tonic' is selected and update the timezone
-    // if (newCategories.length === 1 && newCategories[0] === 'FB_Tonic') {
-    //     setTime('PDT'); // Change to PDT when FB_Tonic is selected
-    // } else if(newCategories.length === 1 && newCategories[0] === 'FB_Tonic1'){
-    //     setTime('PDT')
-    // }else if(newCategories.length === 1 && newCategories[0] === 'FB_TonicRsoc'){
-    //     setTime('PDT')
-    // }else if(newCategories.length === 1 && newCategories[0] === 'FB_Predicto'){
-    //     setTime('EDT')
-    // }else if(newCategories.length === 1 && newCategories[0] === 'FB_Sedo'){
-    //     setTime('CET')
-    // }
-    // else {
-    //     setTime('UTC'); // Default to UTC otherwise
-    // }
     if (newCategories.length === 1) {
       setTime(NetworkDefaultTimezones[newCategories[0]] || "UTC")
     } else {
@@ -453,7 +311,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
   }
   const onClickNetwork = async () => {
     const data = await getNetworks();
-    console.log(data);
+    // console.log(data);
   }
   const onChangeTime = (value) => {
     // setTimeZone(value);
@@ -755,16 +613,16 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
     // }
   }, [selectedItems, time, startDate, endDate])
 
-  useEffect(() => {
+  // useEffect(() => {
 
-    const networksData = async () => {
-      const data = await getNetworks();
-      // console.log(data, "networksData");
-      setNetworksWithStatus(data);
-    }
-    networksData();
+  //   const networksData = async () => {
+  //     const data = await getNetworks();
+  //     // console.log(data, "networksData");
+  //     setNetworksWithStatus(data);
+  //   }
+  //   networksData();
 
-  }, [])
+  // }, [])
 
   const autoGroupColumnDefOverAllReport = {
     headerName: 'Group', // Display name for the grouped column
@@ -1498,6 +1356,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
     <div style={{
       padding: "10px", height: "100%",
       overflowY: "auto", boxSizing: "border-box",
+      backgroundColor: theme === "dark" ? "#333" : "transparent"
     }}>
       <Row style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
         <Col flex="auto">
@@ -1602,7 +1461,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
               width: '100%',
               marginTop: "12px",
               borderRadius: 12,
-              backgroundColor: theme === 'dark' ? '#1E1E1E' : '#e6e6e6',
+              backgroundColor: theme === 'dark' ? '#292928' : '#e6e6e6',
               padding: 10,
               height: 'auto', // ✅ Key: no fixed height
               boxShadow:
@@ -1642,7 +1501,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
               style={{
                 width: '100%',
                 borderRadius: 12,
-                backgroundColor: theme === 'dark' ? '#1E1E1E' : '#e6e6e6',
+                backgroundColor: theme === 'dark' ? '#292928' : '#e6e6e6',
                 padding: 10,
                 height: 'auto', // ✅ Key: no fixed height
                 boxShadow:
@@ -1700,7 +1559,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
               style={{
                 width: '100%',
                 borderRadius: 12,
-                backgroundColor: theme === 'dark' ? '#1E1E1E' : '#e6e6e6',
+                backgroundColor: theme === 'dark' ? '#292928' : '#e6e6e6',
                 padding: 10,
                 height: 'auto', // ✅ Key: no fixed height
                 boxShadow:
@@ -1758,7 +1617,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
               style={{
                 width: '100%',
                 borderRadius: 12,
-                backgroundColor: theme === 'dark' ? '#1E1E1E' : '#e6e6e6',
+                backgroundColor: theme === 'dark' ? '#292928' : '#e6e6e6',
                 padding: 10,
                 height: 'auto', // ✅ Key: no fixed height
                 boxShadow:

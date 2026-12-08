@@ -146,10 +146,10 @@ export default function useUpload({
 
             const data = response.data;
 
-            console.log(
-                "Upload response:",
-                data
-            );
+            // console.log(
+            //     "Upload response:",
+            //     data
+            // );
 
 
             const newFileUrl =
@@ -266,10 +266,10 @@ export default function useUpload({
             return;
         }
 
-        console.log(
-            "Edit uploaded file:",
-            previewFile
-        );
+        // console.log(
+        //     "Edit uploaded file:",
+        //     previewFile
+        // );
 
         setSelectedImage({
             ...previewFile,

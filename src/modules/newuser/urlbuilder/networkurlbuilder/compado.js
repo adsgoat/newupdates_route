@@ -10,7 +10,7 @@ import ReusableTooltip from '@/components/newuser/tooltip';
 ;
 const CompadoUrlBuilder = ({ defaultValues, indexValueForAccount, onReturnMessage, showSubmitButton, accountis, theme }) => {
     // Initial data array
-    console.log("compado")
+    // console.log("compado")
     const [domain, setDomain] = useState(null);
     const [source, setSource] = useState("facebook");
     const [channel, setChannel] = useState("adid");
@@ -70,7 +70,7 @@ const CompadoUrlBuilder = ({ defaultValues, indexValueForAccount, onReturnMessag
         setTmp('include_country_in_title');
         setDomainExtension('');
     }
-    console.log(showSubmitButton);
+    // console.log(showSubmitButton);
 
     const onClickSubmit = () => {
 
@@ -106,7 +106,7 @@ const CompadoUrlBuilder = ({ defaultValues, indexValueForAccount, onReturnMessag
                 // const newDomain = domain.split("&trkfb");
                 url = url.replace("&utm_source=facebook", "");
             }
-            console.log(racValue, keywords, terms, channel_id, domainExtension);
+            // console.log(racValue, keywords, terms, channel_id, domainExtension);
             url = url.replace("srcclkid_replace", racValue)
                 .replace("keyword_replace", keywords.trim())
                 .replace("adx_title_replace", terms.trim())
@@ -159,7 +159,7 @@ const CompadoUrlBuilder = ({ defaultValues, indexValueForAccount, onReturnMessag
                 // const newDomain = domain.split("&trkfb");
                 url = url.replace("&utm_source=facebook", "");
             }
-            console.log(racValue, keywords, terms, channel_id, domainExtension);
+            // console.log(racValue, keywords, terms, channel_id, domainExtension);
             url = url.replace("srcclkid_replace", racValue)
                 .replace("keyword_replace", keywords.trim())
                 .replace("adx_title_replace", terms.trim())

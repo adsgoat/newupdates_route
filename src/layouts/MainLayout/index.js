@@ -113,8 +113,8 @@ export default async function MainLayout({ children }) {
         `userdetails_${email}`
     );
 
-    const themeRaw = await client.get(`theme_${email}`);
-    const theme = themeRaw === "dark" ? "dark" : "light";
+    // const themeRaw = await client.get(`theme_${email}`);
+    // const theme = themeRaw === "dark" ? "dark" : "light";
 
     return (
         <MainLayoutClient
@@ -124,7 +124,7 @@ export default async function MainLayout({ children }) {
             userData={userData}
             userPermissionsInfo={userPermissionsInfo}
             userdetails={userdetails}
-            theme={theme}
+            // theme={theme}
             isAuthenticated={isAuthenticated}
             email={email}
         >

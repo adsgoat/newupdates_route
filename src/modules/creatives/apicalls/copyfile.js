@@ -47,9 +47,9 @@ export default function useCopyFile({
         }
 
         try {
-            console.log("========== COPY ==========");
-            console.log("File:", file);
-            console.log("Is folder:", file.isFolder);
+            // console.log("========== COPY ==========");
+            // console.log("File:", file);
+            // console.log("Is folder:", file.isFolder);
 
             const sourceKey = file.uid;
             const name = file.name;
@@ -119,20 +119,20 @@ export default function useCopyFile({
                 const destinationKey =
                     `${uploadPrefix}${currentFolder}${newName}`;
 
-                console.log(
-                    "Source:",
-                    file.url
-                );
+                // console.log(
+                //     "Source:",
+                //     file.url
+                // );
 
-                console.log(
-                    "New name:",
-                    newName
-                );
+                // console.log(
+                //     "New name:",
+                //     newName
+                // );
 
-                console.log(
-                    "Destination:",
-                    destinationKey
-                );
+                // console.log(
+                //     "Destination:",
+                //     destinationKey
+                // );
 
                 // Get original file through Next proxy
                 const normalizedUrl = file.url?.replace(
@@ -140,8 +140,8 @@ export default function useCopyFile({
                     "s3.ap-south-1.amazonaws.com"
                 );
 
-                console.log("Original URL:", file.url);
-                console.log("Normalized URL:", normalizedUrl);
+                // console.log("Original URL:", file.url);
+                // console.log("Normalized URL:", normalizedUrl);
 
                 const proxyResponse =
                     await fetch(

@@ -74,10 +74,10 @@ export default function usePasteFile({
         }
 
         try {
-            console.log("========== PASTE ==========");
-            console.log("Clipboard:", clipboardFile);
-            console.log("Username:", username);
-            console.log("Current folder:", currentFolder);
+            // console.log("========== PASTE ==========");
+            // console.log("Clipboard:", clipboardFile);
+            // console.log("Username:", username);
+            // console.log("Current folder:", currentFolder);
 
             for (const file of clipboardFile) {
                 const action = file.action;
@@ -87,18 +87,18 @@ export default function usePasteFile({
                 // FOLDER PASTE
                 // =========================================
                 if (file.isFolder) {
-                    console.log("========== FOLDER PASTE ==========");
-                    console.log("Folder:", file.name);
-                    console.log("Source Key:", sourceKey);
-                    console.log("Action:", action);
+                    // console.log("========== FOLDER PASTE ==========");
+                    // console.log("Folder:", file.name);
+                    // console.log("Source Key:", sourceKey);
+                    // console.log("Action:", action);
 
                     const destinationKey =
                         `${uploadPrefix}${currentFolder}${file.name}/`;
 
-                    console.log(
-                        "Destination Key:",
-                        destinationKey
-                    );
+                    // console.log(
+                    //     "Destination Key:",
+                    //     destinationKey
+                    // );
 
                     // -----------------------------------------
                     // FOLDER COPY
@@ -107,10 +107,10 @@ export default function usePasteFile({
                         const destinationKey =
                             `${uploadPrefix}${currentFolder}${name}/`;
 
-                        console.log("========== FOLDER PASTE ==========");
-                        console.log("Folder:", name);
-                        console.log("Source Key:", sourceKey);
-                        console.log("Destination Key:", destinationKey);
+                        // console.log("========== FOLDER PASTE ==========");
+                        // console.log("Folder:", name);
+                        // console.log("Source Key:", sourceKey);
+                        // console.log("Destination Key:", destinationKey);
 
                         const response = await fetch(
                             "/api/creatives/foldercopy",
@@ -176,9 +176,9 @@ export default function usePasteFile({
 
                         await response.json().catch(() => ({}));
 
-                        console.log(
-                            "Folder cut paste successful"
-                        );
+                        // console.log(
+                        //     "Folder cut paste successful"
+                        // );
                     }
 
                     else {
@@ -201,21 +201,21 @@ export default function usePasteFile({
                 const destinationKey =
                     `${uploadPrefix}${currentFolder}${newName}`;
 
-                console.log("Action:", action);
-                console.log("File:", file.name);
-                console.log("Source Key:", sourceKey);
-                console.log(
-                    "Destination Key:",
-                    destinationKey
-                );
+                // console.log("Action:", action);
+                // console.log("File:", file.name);
+                // console.log("Source Key:", sourceKey);
+                // console.log(
+                //     "Destination Key:",
+                //     destinationKey
+                // );
 
                 // =========================================
                 // FILE COPY
                 // =========================================
                 if (action === "copy") {
-                    console.log(
-                        "========== COPY PASTE =========="
-                    );
+                    // console.log(
+                    //     "========== COPY PASTE =========="
+                    // );
 
                     const normalizedUrl =
                         file.url?.replace(
@@ -223,15 +223,15 @@ export default function usePasteFile({
                             "s3.ap-south-1.amazonaws.com"
                         );
 
-                    console.log(
-                        "Original URL:",
-                        file.url
-                    );
+                    // console.log(
+                    //     "Original URL:",
+                    //     file.url
+                    // );
 
-                    console.log(
-                        "Normalized URL:",
-                        normalizedUrl
-                    );
+                    // console.log(
+                    //     "Normalized URL:",
+                    //     normalizedUrl
+                    // );
 
                     if (!normalizedUrl) {
                         throw new Error(
@@ -261,10 +261,10 @@ export default function usePasteFile({
                         );
                     }
 
-                    console.log(
-                        "Downloaded blob size:",
-                        blob.size
-                    );
+                    // console.log(
+                    //     "Downloaded blob size:",
+                    //     blob.size
+                    // );
 
                     const copiedFile =
                         new File(
@@ -321,18 +321,18 @@ export default function usePasteFile({
                         );
                     }
 
-                    console.log(
-                        "Copy paste successful"
-                    );
+                    // console.log(
+                    //     "Copy paste successful"
+                    // );
                 }
 
                 // =========================================
                 // FILE CUT
                 // =========================================
                 else if (action === "cut") {
-                    console.log(
-                        "========== CUT PASTE =========="
-                    );
+                    // console.log(
+                    //     "========== CUT PASTE =========="
+                    // );
 
                     const response =
                         await fetch(
@@ -363,9 +363,9 @@ export default function usePasteFile({
                         );
                     }
 
-                    console.log(
-                        "Cut paste successful"
-                    );
+                    // console.log(
+                    //     "Cut paste successful"
+                    // );
                 }
 
                 else {

@@ -127,9 +127,9 @@ export default function CreativeContextMenu({
             return;
         }
 
-        console.log("========== CONTEXT COPY ==========");
-        console.log("Item:", item);
-        console.log("Is folder:", !!item.isFolder);
+        // console.log("========== CONTEXT COPY ==========");
+        // console.log("Item:", item);
+        // console.log("Is folder:", !!item.isFolder);
 
         setClipboardFile([
             {
@@ -155,9 +155,9 @@ export default function CreativeContextMenu({
             return;
         }
 
-        console.log("========== CONTEXT CUT ==========");
-        console.log("Item:", item);
-        console.log("Is folder:", !!item.isFolder);
+        // console.log("========== CONTEXT CUT ==========");
+        // console.log("Item:", item);
+        // console.log("Is folder:", !!item.isFolder);
 
         setClipboardFile([
             {
@@ -189,10 +189,10 @@ export default function CreativeContextMenu({
             return;
         }
 
-        console.log("========== CONTEXT PASTE ==========");
-        console.log("Clipboard:", clipboardFile);
-        console.log("Target:", target);
-        console.log("Target is folder:", isFolder);
+        // console.log("========== CONTEXT PASTE ==========");
+        // console.log("Clipboard:", clipboardFile);
+        // console.log("Target:", target);
+        // console.log("Target is folder:", isFolder);
 
         try {
             const result = await onPaste?.({

@@ -1,4 +1,5 @@
 "use client"
+import { useSelector } from "react-redux";
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import { Row, Col, Space, Grid, Tabs, Modal, Input } from "antd"
 import axios from 'axios';
@@ -57,8 +58,10 @@ export default function ReportsPage({ userData, cache, userdetails }) {
   const [endDate, setEndDate] = useState(cache ? cache.endDate : yesterday);
   const [updatedEndDate, setUpdatedEndDate] = useState(cache ? cache.endDate : yesterday);
   const [isPickerOpen, setIsPickerOpen] = useState(false);
-  const [theme, setTheme] = useState('light');
-  const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  // const [theme, setTheme] = useState('dark');
+  const theme = useSelector((state) => state.theme.mode);
+  // const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  const networksWithStatus = useSelector((state) => state.networks.items);
   const [userColumnStructure, setUserColumnStructure] = useState([]);
   //custom columns
   const [customColumns, setCustomColumns] = useState([]);
@@ -650,7 +653,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
     ...networkTabs,
   ]
   const handleSlideChange = (key) => {
-    console.log("TAB CLICKED:", key);
+    // console.log("TAB CLICKED:", key);
     setActiveTab(key);
   };
   const getNetworks = async () => {
@@ -704,12 +707,11 @@ export default function ReportsPage({ userData, cache, userdetails }) {
 
     const networksData = async () => {
       try {
-        const [columns, data] = await Promise.all([
+        const [columns] = await Promise.all([
           getColumnStructure(),
-          getNetworks(),
         ]);
 
-        setNetworksWithStatus(data);
+        // setNetworksWithStatus(data);
         setUserColumnStructure(columns?.data?.columnStructure);
       } catch (error) {
         console.error("Failed to load data:", error);
@@ -722,7 +724,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
     <div style={{
       display: 'flex', flexDirection: 'column', paddingLeft: "5px", paddingRight: "5px", height: "100%",
       overflowY: "auto", boxSizing: "border-box",
-      backgroundColor: theme === "dark" ? "black" : null
+      backgroundColor: theme === "dark" ? "#333" : null
     }}>
       <Row style={{ width: "100%", display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px" }}>
         <Col xs={12} sm={10} md={10} lg={3}>
@@ -779,7 +781,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
         <Col flex="auto">
           <div className="route-description">
             <RouteDescription Title="Strategic Reports Center" Description="Deep insights for strategic decisions"
-              theme="light" textAlignment="right" />
+              theme={theme} textAlignment="right" />
           </div>
         </Col>
       </Row>

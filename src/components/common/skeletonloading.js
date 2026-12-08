@@ -9,7 +9,7 @@ export default function GridLoading({ theme }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: theme === "dark" ? "#000" : "#e6e6e6",
+                background: theme === "dark" ? "#292828" : "#e6e6e6",
             }}
         >
             <Skeleton

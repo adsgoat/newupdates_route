@@ -8,13 +8,13 @@ const PermanentDeleteService = async (
     token
 ) => {
     try {
-        console.log(
-            "========== PERMANENT DELETE SERVICE =========="
-        );
+        // console.log(
+        //     "========== PERMANENT DELETE SERVICE =========="
+        // );
 
-        console.log("username:", username);
-        console.log("fileKey:", fileKey);
-        console.log("token exists:", !!token);
+        // console.log("username:", username);
+        // console.log("fileKey:", fileKey);
+        // console.log("token exists:", !!token);
 
         const response = await axios.delete(
             "https://app.vyaktimetrics.com/creatives/trashfiles",
@@ -27,10 +27,10 @@ const PermanentDeleteService = async (
             }
         );
 
-        console.log(
-            "Backend response:",
-            response.data
-        );
+        // console.log(
+        //     "Backend response:",
+        //     response.data
+        // );
 
         return response.data;
     } catch (error) {

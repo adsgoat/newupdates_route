@@ -1,4 +1,5 @@
 "use client"
+import { useSelector } from "react-redux";
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import React from 'react';
 import debounce from 'lodash.debounce';
@@ -24,7 +25,7 @@ import ViewCampaignDrawer from "./view_campaign/page"
 import CampaignCard from "@/components/campaigns/campaigncard";
 const { Text } = Typography;
 const { useBreakpoint } = Grid;
-export default function CampaignsModule({ email, userData, userPermissions, auth, networksWithStatus, userdetails }) {
+export default function CampaignsModule({ email, userData, userPermissions, auth, userdetails }) {
     const isMobile = typeof window !== "undefined" && window.innerWidth <= 500;
     const transformData = (data) => {
         return Object.fromEntries(
@@ -36,6 +37,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
             })
         );
     };
+    const networksWithStatus = useSelector((state) => state.networks.items);
     const transformedData = transformData(userData);
     const defaultCategory = Object.keys(transformedData)[0];
     const networks = Object.keys(userData);
@@ -49,7 +51,8 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
     const [endDate, setEndDate] = useState(yesterday);
     const [updatedEndDate, setUpdatedEndDate] = useState(yesterday);
     const [isPickerOpen, setIsPickerOpen] = useState(false);
-    const [theme, setTheme] = useState('light');
+    // const [theme, setTheme] = useState('dark');
+    const theme = useSelector((state) => state.theme.mode);
     // const [networksWithStatus, setNetworksWithStatus] = useState([]);
     const [selectedDates, setSelectedDates] = useState(defaultDates);
     const [revenuePartner, setRevenuePartner] = useState(networks[0]);
@@ -325,8 +328,8 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
             searchInput.current = null;
         }
     }
-    console.log(identifier);
-    console.log(cloneDrawerVisible);
+    // console.log(identifier);
+    // console.log(cloneDrawerVisible);
     return (
         <div style={{
             height: "100%",
@@ -336,7 +339,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
             padding: "6px",
             overflow: "hidden",
             boxSizing: "border-box",
-            backgroundColor: theme === "dark" ? "#333" : 'transparent'
+            backgroundColor: theme === "dark" ? "#333" : 'white'
         }}>
             <CreateCampaignDrawer
                 visible={cdrawerVisible}
@@ -345,7 +348,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                 changeRRefrst={changeRRefrst}
                 network={revenuePartner}
                 draftsData={[]}
-                theme="light"
+                theme={theme}
                 userData={userData}
                 auth={auth}
                 username={userdetails.username}
@@ -359,7 +362,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                 changeRRefrst={changeRRefrst}
                 network={revenuePartner}
                 draftsData={[]}
-                theme="light"
+                theme={theme}
                 userData={userData}
                 auth={auth}
                 username={userdetails.username}
@@ -374,7 +377,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                 changeRRefrst={changeRRefrst}
                 network={revenuePartner}
                 draftsData={[]}
-                theme="light"
+                theme={theme}
                 userData={userData}
                 auth={auth}
                 username={userdetails.username}
@@ -389,7 +392,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                 changeRRefrst={changeRRefrst}
                 network={revenuePartner}
                 draftsData={[]}
-                theme="light"
+                theme={theme}
                 userData={userData}
                 auth={auth}
                 username={userdetails.username}
@@ -579,7 +582,8 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                         onPressEnter={() => setRefreshTabs(prev => prev + 1)}
                         // onChange={handleSearchChange}
                         // onPressEnter={handleSearchSubmit}
-                        className={`campaigns-input ${theme === "dark" ? "custom-input-dark-campaign" : "custom-input-light-campaign"}`}
+                        // className={`campaigns-input ${theme === "dark" ? "custom-input-dark-campaign" : "custom-input-light-campaign"}`}
+                        className={`inputatInsideTable custom-input-${theme ==="dark" ? "dark" : "light"}`}
                         style={{
                             width: "150px",
                             border: "1px solid #4caf50",
@@ -830,8 +834,12 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                 ) : (
                     <div style={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column", border: "1px solid #4caf50" }}>
                         <Empty
-                            description="No campaigns found"
-                            style={{ margin: "auto", color: theme === "dark" ? "white" : "", }}
+                            description={
+                                <span style={{ color: theme === "dark" ? "#fff" : undefined }}>
+                                    No campaigns found
+                                </span>
+                            }
+                            style={{ margin: "auto" }}
                         />
                     </div>
                 )}

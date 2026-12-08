@@ -276,7 +276,7 @@ const DomainReports = ({ theme, activeTab, userData, updatedRevenuePartner, upda
     const memorizedDomainData = useMemo(() => domainData, [domainData]);
 
     const functionCall1 = async () => {
-        console.log("hey");
+        // console.log("hey");
         try {
             setLoading(true);
             // console.log(updateRevenuePartner);
@@ -351,7 +351,7 @@ const DomainReports = ({ theme, activeTab, userData, updatedRevenuePartner, upda
     //     }
     // }, [refreshpage]);
     useEffect(() => {
-        console.log(activeTab);
+        // console.log(activeTab);
         if (activeTab !== "4") {
             return;
         }

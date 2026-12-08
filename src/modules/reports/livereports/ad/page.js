@@ -1021,7 +1021,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                     }
                 };
                 const handleEditClick = () => {
-                    console.log("clicked")
+                    // console.log("clicked")
                     setIsModalVisibles(true);
                 };
                 const handleOks = async () => {
@@ -1472,7 +1472,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                                             />
                                         </Tooltip>
                                     ) :
-                                        <EditOutlined onClick={handleEditClick} style={{ cursor: 'pointer', marginRight: 8 }} />
+                                        <EditOutlined onClick={handleEditClick} style={{ cursor: 'pointer', marginRight: 8, color: theme === "dark" ? "white" : "black" }} />
                                     }
                                 </Spin>
                                 <Tooltip
@@ -1489,7 +1489,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                                 >
                                     <CopyOutlined
                                         onClick={copyToClipboard}
-                                        style={{ cursor: 'pointer', marginLeft: '2px', color: "#1e1e1f", marginRight: 7, transform: "scale(0.9)", transformOrigin: "left center" }}
+                                        style={{ cursor: 'pointer', marginLeft: '2px', color: theme === "dark" ? "white" : "#1e1e1f", marginRight: 7, transform: "scale(0.9)", transformOrigin: "left center" }}
                                     />
                                 </Tooltip>
                                 <Spin size="small" spinning={!Camapignlevelstatus.length} indicator={<SyncOutlined spin style={{ fontSize: 12, color: "#91c25f", marginLeft: 0 }} />}>
@@ -1527,7 +1527,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                                         const url = `/live/adhistory?account=${rowAccount}&id=${adid}&time=${updatedTime}&collection=Facebook_Mnet_AD`;
                                         window.open(url, '_blank', 'noopener,noreferrer');
                                     }}
-                                    style={{ marginRight: '5px', color: "#1e1e1f", cursor: 'pointer' }}
+                                    style={{ marginRight: '5px', color: theme === "dark" ? "white" : "#1e1e1f", cursor: 'pointer' }}
                                 />
                             </div>
                         )}

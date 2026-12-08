@@ -1,5 +1,5 @@
 "use client";
-
+import { useSelector } from "react-redux";
 import { useState } from "react";
 import Header from "./Topbar";
 import Sidebar from "./Sidebar";
@@ -13,17 +13,18 @@ export default function MainLayoutClient({
     userData,
     userPermissionsInfo,
     userdetails,
-    theme,
+    // theme,
     isAuthenticated,
     email,
 }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+    const theme = useSelector((state) => state.theme.mode);
     return (
         <div
             style={{
                 display: "flex",
                 height: "100vh",
+                backgroundColor: theme === "dark" ? "#292828" : null
             }}
         >
             {/* SIDEBAR */}

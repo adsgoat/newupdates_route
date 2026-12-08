@@ -65,6 +65,7 @@ export default function ReusableSelect({
                 background: theme === "dark" ? "#333" : "#fff",
                 color: theme === "dark" ? "#fff" : "#333",
                 ...rest.style,
+                fontSize: 12
             }}
             className={`${theme === "dark" ? "dark-theme" : "light-theme"} green-border-select margin-bottom-items`}
             {...rest}

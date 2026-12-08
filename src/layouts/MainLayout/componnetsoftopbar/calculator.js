@@ -309,7 +309,7 @@ export default function Calculator({
 
                 {/* BUTTONS */}
 
-                <Space direction="vertical" className="calculator-row">
+                <Space orientation="vertical" className="calculator-row">
                     <Space className="calculator-row">
                         {renderButton(
                             "(",

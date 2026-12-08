@@ -75,10 +75,10 @@ const EditNetworkAccess = ({
                     ] || values.timeZone,
             };
 
-            console.log(
-                "Updating Network:",
-                newValues
-            );
+            // console.log(
+            //     "Updating Network:",
+            //     newValues
+            // );
 
             const response = await axios.put(
                 "/api/newuser/updatenetwork",

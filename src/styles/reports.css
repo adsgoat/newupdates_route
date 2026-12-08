@@ -138,3 +138,134 @@
   background-color: deepskyblue;
   margin-top: 5px;
 }
+
+/* ===== Selector (closed state) ===== */
+.tree-select-dark.ant-select .ant-select-selector {
+  background-color: #333 !important;
+  border: 1px solid #4caf50 !important;
+  color: #ffffff !important;
+}
+.tree-select-dark.ant-select:hover .ant-select-selector,
+.tree-select-dark.ant-select.ant-select-focused .ant-select-selector {
+  border-color: #66bb6a !important;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2) !important;
+}
+.tree-select-dark .ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+.tree-select-dark .ant-select-selection-item,
+.tree-select-dark .ant-select-selection-search-input {
+  color: #ffffff !important;
+}
+.tree-select-dark .ant-select-arrow,
+.tree-select-dark .ant-select-clear {
+  color: rgba(255, 255, 255, 0.55) !important;
+  background: transparent !important;
+}
+.tree-select-dark .ant-select-selection-overflow-item .ant-select-selection-item {
+  background: #262626 !important;
+  border: 1px solid #424242 !important;
+  color: #ffffff !important;
+}
+.tree-select-dark .ant-select-selection-item-remove {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* ===== Dropdown (rendered in portal) ===== */
+.tree-select-dark-dropdown.ant-select-dropdown,
+.tree-select-dark-dropdown.ant-tree-select-dropdown {
+  background-color: #333 !important;
+  border: 1px solid #333333;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6) !important;
+}
+.tree-select-dark-dropdown .ant-select-tree {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-title {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-switcher {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Row hover / selected */
+.tree-select-dark-dropdown .ant-select-tree .ant-select-tree-node-content-wrapper:hover,
+.tree-select-dark-dropdown .ant-select-tree .ant-select-tree-treenode:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+.tree-select-dark-dropdown .ant-select-tree .ant-select-tree-node-content-wrapper.ant-select-tree-node-selected {
+  background-color: rgba(76, 175, 80, 0.25) !important;
+}
+
+/* Checkboxes */
+.tree-select-dark-dropdown .ant-select-tree-checkbox-inner {
+  background-color: transparent !important;
+  border-color: #6b6b6b !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-checkbox:hover .ant-select-tree-checkbox-inner {
+  border-color: #4caf50 !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-checkbox-checked .ant-select-tree-checkbox-inner,
+.tree-select-dark-dropdown .ant-select-tree-checkbox-indeterminate .ant-select-tree-checkbox-inner {
+  background-color: #4caf50 !important;
+  border-color: #4caf50 !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-checkbox-indeterminate .ant-select-tree-checkbox-inner::after {
+  background-color: #ffffff !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-checkbox-checked .ant-select-tree-checkbox-inner::after {
+  border-color: #ffffff !important;
+}
+
+/* Inline-styled parts inside your titles */
+.tree-select-dark-dropdown .ant-select-tree-title div[style*="border-bottom"] {
+  border-bottom-color: #3a3a3a !important;
+}
+.tree-select-dark-dropdown .ant-select-tree-title span[style*="rgb(119"] {
+  color: #a0a0a0 !important;
+}
+
+/* Empty state + scrollbar */
+.tree-select-dark-dropdown .ant-empty-description {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+.tree-select-dark-dropdown .rc-virtual-list-scrollbar-thumb {
+  background: #555555 !important;
+}
+.custom-input-dark input::placeholder,
+.custom-input-dark.ant-input::placeholder,
+input.custom-input-dark::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+}
+
+/* typed text */
+.custom-input-dark input,
+input.custom-input-dark {
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+/* clear (x) icon */
+.custom-input-dark .ant-input-clear-icon {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+.custom-input-dark .ant-input-clear-icon:hover {
+  color: #ffffff !important;
+}
+
+.tree-select-dark .ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+}
+.tree-select-dark .ant-select-arrow {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+.tree-select-dark .ant-select-selection-item,
+.tree-select-dark .ant-select-selection-search-input {
+  color: #ffffff !important;
+}
+.tree-select-dark input {
+  color: #fff !important;
+}

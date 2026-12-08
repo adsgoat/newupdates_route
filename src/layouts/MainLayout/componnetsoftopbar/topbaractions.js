@@ -1,5 +1,7 @@
 "use client";
-
+import { useDispatch, useSelector } from "react-redux";
+import { setTheme } from "@/lib/store/themeslice";
+import { saveTheme } from "@/app/actions";
 import React from "react";
 import Image from "next/image";
 
@@ -30,12 +32,14 @@ export default function TopbarActions({
     profileImage,
     stickyNotes,
     userdetails,
-    theme,
+    // theme,
     email,
     userdata,
     mobileMenuOpen,
     setMobileMenuOpen,
 }) {
+    const dispatch = useDispatch();
+    const theme = useSelector((state) => state.theme.mode);
     const darkMode = theme === "dark";
 
     const [showIcons, setShowIcons] = useState(true);
@@ -45,30 +49,36 @@ export default function TopbarActions({
     const [openStickyNotes, setOpenStickyNotes] = useState(false);
 
 
-    const handleThemeToggle = async () => {
-        const newTheme = darkMode ? "light" : "dark";
+    // const handleThemeToggle = async () => {
+    //     const newTheme = darkMode ? "light" : "dark";
 
-        try {
-            const response = await fetch("/api/topbar/theme", {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    email,
-                    theme: newTheme,
-                }),
-            });
+    //     try {
+    //         const response = await fetch("/api/topbar/theme", {
+    //             method: "PUT",
+    //             headers: {
+    //                 "Content-Type": "application/json",
+    //             },
+    //             body: JSON.stringify({
+    //                 email,
+    //                 theme: newTheme,
+    //             }),
+    //         });
 
-            if (!response.ok) {
-                throw new Error("Failed to update theme");
-            }
+    //         if (!response.ok) {
+    //             throw new Error("Failed to update theme");
+    //         }
 
-            window.location.reload();
-        } catch (error) {
-            console.error("Theme update failed:", error);
-        }
-    };
+    //         window.location.reload();
+    //     } catch (error) {
+    //         console.error("Theme update failed:", error);
+    //     }
+    // };
+
+    const handleThemeToggle = () => {
+        const next = theme === "light" ? "dark" : "light";
+        dispatch(setTheme(next)); // 1. Redux: UI changes instantly
+        saveTheme(next);          // 2. Redis: persist in the background
+    }
 
     return (
         <>
@@ -79,7 +89,7 @@ export default function TopbarActions({
                     flexDirection: "row",
                     alignItems: "center",
                     gap: "1em",
-                    height: "60px",
+                    height: "40px",
                     justifyContent: "flex-end",
                     marginLeft: "auto",
                     width: "100%",

@@ -155,7 +155,7 @@ export default function AdCard({ ad, theme = "light", adset, record, userdetails
                 borderRadius: 8,
                 overflow: "hidden",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                background: theme === "dark" ? "#1d1d1d" : "#fff",
+                background: theme === "dark" ? "#292828" : "#fff",
             }}
             styles={{ body: { padding: 0 } }}
         >

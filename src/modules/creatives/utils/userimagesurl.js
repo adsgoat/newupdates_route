@@ -129,17 +129,17 @@ export default function useImageUrl({
                 finalUrl =
                     decodeURIComponent(imgurlParam);
 
-                console.log(
-                    "Extracted Image URL:",
-                    finalUrl
-                );
+                // console.log(
+                //     "Extracted Image URL:",
+                //     finalUrl
+                // );
             }
             const proxyUrl =
                 `/api/creatives/proxy?url=${encodeURIComponent(
                     finalUrl
                 )}`;
 
-            console.log("Next.js Proxy URL:", proxyUrl);
+            // console.log("Next.js Proxy URL:", proxyUrl);
 
             const response = await fetch(proxyUrl, {
                 method: "GET",
@@ -158,10 +158,10 @@ export default function useImageUrl({
                     "content-type"
                 ) || "";
 
-            console.log(
-                "Content Type:",
-                contentType
-            );
+            // console.log(
+            //     "Content Type:",
+            //     contentType
+            // );
 
             if (
                 !contentType.startsWith("image") &&
@@ -176,10 +176,10 @@ export default function useImageUrl({
             const blob =
                 await response.blob();
 
-            console.log(
-                "File fetched successfully:",
-                blob
-            );
+            // console.log(
+            //     "File fetched successfully:",
+            //     blob
+            // );
 
          
 
