@@ -11,10 +11,10 @@ export default async function CampaignsPage() {
     const getTheAuthInfo = JSON.parse((await client.get(`auth_${email}`)) ?? "{}");
     const userPermissionsInfo = JSON.parse((await client.get(`permissions_${email}`)) ?? "{}");
     const userData = JSON.parse(stringuserData ?? "{}");
-    const token = await client.get(`auth_token_${email}`);
+    // const token = await client.get(`auth_token_${email}`);
     const stringuserDetails = await client.get(`userdetails_${email}`);
     const userdetails = JSON.parse(stringuserDetails);
-    const networksWithStatus = await Networks(token);
+    // const networksWithStatus = await Networks(token);
 
     return (
         <MainLayout>
@@ -25,7 +25,7 @@ export default async function CampaignsPage() {
                 auth={getTheAuthInfo}
                 theme="light"
                 userdetails={userdetails}
-                networksWithStatus={networksWithStatus}
+                // networksWithStatus={networksWithStatus}
             />
             {/* <div>Campaigns</div> */}
         </MainLayout>

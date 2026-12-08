@@ -9,7 +9,7 @@ import React, {
 import {
     Avatar,
     Dropdown,
-   
+
 } from "antd";
 
 import {
@@ -18,6 +18,8 @@ import {
     LogoutOutlined
 } from "@ant-design/icons";
 import ResuableModal from "@/components/topbar/modal";
+import { useDispatch, useSelector } from "react-redux";
+import { setProfileImage } from "@/lib/store/topbar/profileimageslice";
 export default function Profile({
     userdetails,
     email,
@@ -52,11 +54,14 @@ export default function Profile({
     const [profileModalOpen, setProfileModalOpen] =
         useState(false);
 
-    const [profileImage, setProfileImage] =
-        useState(null);
+    // const [profileImage, setProfileImage] =
+    //     useState(null);
 
-    const [previewImage, setPreviewImage] =
-        useState(null);
+    // const [previewImage, setPreviewImage] =
+    //     useState(null);
+    const dispatch = useDispatch();
+    const profileImage = useSelector((s) => s.profileImage.url);
+    const [previewImage, setPreviewImage] = useState(profileImage); // local: blob preview before confirming
 
     const [imageFile, setImageFile] =
         useState(null);
@@ -64,8 +69,8 @@ export default function Profile({
     const [uploading, setUploading] =
         useState(false);
 
-    const [loadingProfileImage, setLoadingProfileImage] =
-        useState(false);
+    // const [loadingProfileImage, setLoadingProfileImage] =
+    //     useState(false);
 
     const fileInputRef = useRef(null);
 
@@ -73,52 +78,52 @@ export default function Profile({
        FETCH USER PROFILE IMAGE
     ========================================================= */
 
-    useEffect(() => {
-        const fetchProfileImage = async () => {
-            if (!email) return;
+    // useEffect(() => {
+    //     const fetchProfileImage = async () => {
+    //         if (!email) return;
 
-            try {
-                setLoadingProfileImage(true);
+    //         try {
+    //             // setLoadingProfileImage(true);
 
-                const response = await fetch(
-                    `/api/topbar/userdata?email=${encodeURIComponent(
-                        email
-                    )}`,
-                    {
-                        method: "GET",
-                        cache: "no-store",
-                    }
-                );
+    //             const response = await fetch(
+    //                 `/api/topbar/userdata?email=${encodeURIComponent(
+    //                     email
+    //                 )}`,
+    //                 {
+    //                     method: "GET",
+    //                     cache: "no-store",
+    //                 }
+    //             );
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Failed to fetch user data"
-                    );
-                }
+    //             if (!response.ok) {
+    //                 throw new Error(
+    //                     "Failed to fetch user data"
+    //                 );
+    //             }
 
-                const result = await response.json();
+    //             const result = await response.json();
 
-                const imageUrl =
-                    result?.data?.profileImage ||
-                    result?.profileImage ||
-                    null;
+    //             const imageUrl =
+    //                 result?.data?.profileImage ||
+    //                 result?.profileImage ||
+    //                 null;
 
-                if (imageUrl) {
-                    setProfileImage(imageUrl);
-                    setPreviewImage(imageUrl);
-                }
-            } catch (error) {
-                console.error(
-                    "Failed to load profile image:",
-                    error
-                );
-            } finally {
-                setLoadingProfileImage(false);
-            }
-        };
+    //             if (imageUrl) {
+    //                 setProfileImage(imageUrl);
+    //                 setPreviewImage(imageUrl);
+    //             }
+    //         } catch (error) {
+    //             console.error(
+    //                 "Failed to load profile image:",
+    //                 error
+    //             );
+    //         } finally {
+    //             // setLoadingProfileImage(false);
+    //         }
+    //     };
 
-        fetchProfileImage();
-    }, [email]);
+    //     fetchProfileImage();
+    // }, [email]);
 
     /* =========================================================
        CLEANUP PREVIEW URL
@@ -291,10 +296,10 @@ export default function Profile({
             const data =
                 await response.json();
 
-            console.log(
-                "Profile image upload response:",
-                data
-            );
+            // console.log(
+            //     "Profile image upload response:",
+            //     data
+            // );
 
             /* -----------------------------------------
                API ERROR
@@ -343,7 +348,8 @@ export default function Profile({
                UPDATE PROFILE IMAGE
             ------------------------------------------ */
 
-            setProfileImage(newImageUrl);
+            // setProfileImage(newImageUrl);
+            dispatch(setProfileImage(newImageUrl));
             setPreviewImage(newImageUrl);
 
             /* -----------------------------------------
@@ -360,18 +366,18 @@ export default function Profile({
                 fileInputRef.current.value = "";
             }
 
-            console.log(
-                "Profile image uploaded and URL saved successfully"
-            );
+            // console.log(
+            //     "Profile image uploaded and URL saved successfully"
+            // );
 
             if (fileInputRef.current) {
                 fileInputRef.current.value =
                     "";
             }
 
-            console.log(
-                "Profile image updated successfully"
-            );
+            // console.log(
+            //     "Profile image updated successfully"
+            // );
         } catch (error) {
             console.error(
                 "Profile image upload failed:",

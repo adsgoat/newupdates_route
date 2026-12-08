@@ -334,7 +334,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
             className={theme === "dark" ? "theme-dark-tab" : "theme-light-tab"}
             // style={{ marginTop: "5px", height: "100%" }}
             style={{
-                marginTop: "5px",
+                // marginTop: "5px",
                 height: "100%",
                 minHeight: 0,
             }}

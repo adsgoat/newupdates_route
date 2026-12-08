@@ -277,6 +277,7 @@ const SearchFilters = ({ theme, handleChangeInput, handleBlur, onClickRefresh, a
                         // background: theme === 'dark' ? '#2a2a2a' : '#fff',
                         // border: `1px solid ${theme === 'dark' ? '#444' : '#d9d9d9'}`,
                         color: theme === 'dark' ? '#fff' : '#000',
+                        backgroundColor: theme === "dark" ? "#333" : null,
                         // fontWeight: 500,
                         width: 180,
                         height: 26,

@@ -70,7 +70,7 @@ const UploadComponent = forwardRef(({ onSubmit, isLoading = false, theme, email 
   }));
 
   const handleSubmit = (e) => {
-    console.log("SUBMIT CLICKED");
+    // console.log("SUBMIT CLICKED");
     e.preventDefault();
 
     if (!validateForm()) return;
@@ -86,7 +86,7 @@ const UploadComponent = forwardRef(({ onSubmit, isLoading = false, theme, email 
           ? "notification-confirm-modal-dark"
           : "notification-confirm-modal-light",
       onOk: async () => {
-        console.log("YES CLICKED - API STARTING");
+        // console.log("YES CLICKED - API STARTING");
         try {
           const formDataToSend = new FormData();
           formDataToSend.append('title', formData.title);

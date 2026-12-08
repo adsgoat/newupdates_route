@@ -26,9 +26,9 @@ export default function useTrash({
             !selectedKey ||
             !selectedAccountNumber
         ) {
-            console.log(
-                "Trash fetch skipped - missing user/account information"
-            );
+            // console.log(
+            //     "Trash fetch skipped - missing user/account information"
+            // );
             return;
         }
 
@@ -37,29 +37,29 @@ export default function useTrash({
         const trashPath =
             `${selectedKey}/${selectedAccountNumber}`;
 
-        console.log(
-            "========== FETCH TRASH =========="
-        );
+        // console.log(
+        //     "========== FETCH TRASH =========="
+        // );
 
-        console.log(
-            "Username:",
-            userName
-        );
+        // console.log(
+        //     "Username:",
+        //     userName
+        // );
 
-        console.log(
-            "Selected Key:",
-            selectedKey
-        );
+        // console.log(
+        //     "Selected Key:",
+        //     selectedKey
+        // );
 
-        console.log(
-            "Selected Account:",
-            selectedAccountNumber
-        );
+        // console.log(
+        //     "Selected Account:",
+        //     selectedAccountNumber
+        // );
 
-        console.log(
-            "Trash Path:",
-            trashPath
-        );
+        // console.log(
+        //     "Trash Path:",
+        //     trashPath
+        // );
 
         try {
             const params = new URLSearchParams({
@@ -73,10 +73,10 @@ export default function useTrash({
 
             const data = await response.json();
 
-            console.log(
-                "Trash API response:",
-                data
-            );
+            // console.log(
+            //     "Trash API response:",
+            //     data
+            // );
 
             if (!response.ok) {
                 throw new Error(
@@ -88,9 +88,9 @@ export default function useTrash({
             const images = data?.images;
 
             if (!Array.isArray(images)) {
-                console.log(
-                    "Trash API returned no images"
-                );
+                // console.log(
+                //     "Trash API returned no images"
+                // );
 
                 setTrashItems([]);
                 return;
@@ -179,10 +179,10 @@ export default function useTrash({
                     };
                 });
 
-            console.log(
-                "Filtered trash items:",
-                filteredItems
-            );
+            // console.log(
+            //     "Filtered trash items:",
+            //     filteredItems
+            // );
 
             setTrashItems(filteredItems);
         } catch (error) {
@@ -205,19 +205,19 @@ export default function useTrash({
         const nextValue =
             !isTrashView;
 
-        console.log(
-            "========== TRASH TOGGLE =========="
-        );
+        // console.log(
+        //     "========== TRASH TOGGLE =========="
+        // );
 
-        console.log(
-            "Current Trash View:",
-            isTrashView
-        );
+        // console.log(
+        //     "Current Trash View:",
+        //     isTrashView
+        // );
 
-        console.log(
-            "Next Trash View:",
-            nextValue
-        );
+        // console.log(
+        //     "Next Trash View:",
+        //     nextValue
+        // );
 
         setIsTrashView(nextValue);
 
@@ -367,19 +367,19 @@ export default function useTrash({
                     const originalKey =
                         `${selectedKey}/${selectedAccountNumber}/${relativePath}`;
 
-                    console.log(
-                        "========== RESTORE =========="
-                    );
+                    // console.log(
+                    //     "========== RESTORE =========="
+                    // );
 
-                    console.log(
-                        "Trash Key:",
-                        trashKey
-                    );
+                    // console.log(
+                    //     "Trash Key:",
+                    //     trashKey
+                    // );
 
-                    console.log(
-                        "Original Key:",
-                        originalKey
-                    );
+                    // console.log(
+                    //     "Original Key:",
+                    //     originalKey
+                    // );
 
                     const response =
                         await fetch(

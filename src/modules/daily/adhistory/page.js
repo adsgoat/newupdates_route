@@ -231,7 +231,7 @@ export default function AdTable({ account, ad_id, timezone, collection, userdeta
                     )
                 })
                 : [];
-            console.log(filteredData)
+            // console.log(filteredData)
             AdNameRef.current = filteredData[0].adname;
             setDataLoader(true);
             campaignDataRef.current = filteredData;

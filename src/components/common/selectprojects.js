@@ -4,12 +4,17 @@ import { CheckCircleFilled, CloseCircleFilled } from '@ant-design/icons';
 export default function SelectProjects({ firstSelectValues, handleFirstSelectChange, transformedData, networksWithStatus, theme, route }) {
     return (
         <Select
-            mode={ route === "dashboard" ? "tags" : undefined }
+            mode={route === "dashboard" ? "tags" : undefined}
             size="small"
             showSearch
             style={{ width: '100%', minHeight: '23px', fontSize: '12px', background: theme === "dark" ? "#333" : "#fff", color: theme === "dark" ? "#fff" : "#333", }}
             className={`${theme === 'dark' ? 'dark-theme' : 'light-theme'} green-border-select margin-bottom-items`}
-            placeholder="Select Projects"
+            // placeholder="Select Projects"
+            placeholder={
+                <span style={{ color: theme === 'dark' ? 'rgba(255,255,255,0.5)' : undefined }}>
+                    Select Projects
+                </span>
+            }
             value={firstSelectValues}
             onChange={handleFirstSelectChange}
             maxTagCount="responsive"

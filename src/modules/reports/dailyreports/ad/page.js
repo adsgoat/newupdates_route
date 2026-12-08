@@ -1020,7 +1020,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                     }
                 };
                 const handleEditClick = () => {
-                    console.log("clicked")
+                    // console.log("clicked")
                     setIsModalVisibles(true);
                 };
                 const handleOks = async () => {

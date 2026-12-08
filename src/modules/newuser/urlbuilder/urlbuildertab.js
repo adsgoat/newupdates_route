@@ -846,6 +846,7 @@ const UrlBuilderTab = ({
                                         "#B4B4B4",
                                     display:
                                         "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Search
@@ -868,7 +869,7 @@ const UrlBuilderTab = ({
                                         handleBlur
                                     }
                                     width="100%"
-                                    height={27}
+                                    height={24}
                                     theme={theme}
                                 />
                             </div>
@@ -885,6 +886,7 @@ const UrlBuilderTab = ({
                                         "#B4B4B4",
                                     display:
                                         "block",
+                                    fontSize: 12
                                 }}
                             >
                                 Network
@@ -913,6 +915,7 @@ const UrlBuilderTab = ({
                                 width="100%"
                                 size="small"
                                 theme={theme}
+                                height="24px"
                             />
                         </Col>
 

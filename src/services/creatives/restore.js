@@ -7,11 +7,11 @@ export default async function RestoreService({
     originalKey,
 }) {
     try {
-        console.log("========== RESTORE SERVICE ==========");
-        console.log("username:", username);
-        console.log("token exists:", !!token);
-        console.log("trashKey:", trashKey);
-        console.log("originalKey:", originalKey);
+        // console.log("========== RESTORE SERVICE ==========");
+        // console.log("username:", username);
+        // console.log("token exists:", !!token);
+        // console.log("trashKey:", trashKey);
+        // console.log("originalKey:", originalKey);
 
         const response = await axios.post(
             `https://app.vyaktimetrics.com/creatives/trashfiles`,
@@ -27,11 +27,11 @@ export default async function RestoreService({
             }
         );
 
-        console.log(
-            "RESTORE BACKEND RESPONSE:",
-            response.status,
-            response.data
-        );
+        // console.log(
+        //     "RESTORE BACKEND RESPONSE:",
+        //     response.status,
+        //     response.data
+        // );
 
         return response.data;
     } catch (error) {

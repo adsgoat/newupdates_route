@@ -350,7 +350,7 @@ const ReportCategoryTreeSelect = ({
     }
 
     async function handleEdit() {
-        console.log("Edit handler triggered");
+        // console.log("Edit handler triggered");
 
         const name = editedName.trim();
 
@@ -362,7 +362,7 @@ const ReportCategoryTreeSelect = ({
         const accountNumber = currentCategory.accountNumber;
         const catId = currentCategory.categoryId;
 
-        console.log("Edit payload:", { accountNumber, catId, name });
+        // console.log("Edit payload:", { accountNumber, catId, name });
 
         if (!accountNumber || !catId) {
             messageApi.error("Invalid account number or category ID.");
@@ -372,7 +372,7 @@ const ReportCategoryTreeSelect = ({
         setSaving(true);
 
         try {
-            console.log("Sending PATCH request...");
+            // console.log("Sending PATCH request...");
 
             const resp = await axios.patch(
                 "/api/campaigns/category/edit",
@@ -385,7 +385,7 @@ const ReportCategoryTreeSelect = ({
                 }
             );
 
-            console.log("PATCH response:", resp.status, resp.data);
+            // console.log("PATCH response:", resp.status, resp.data);
 
             if (!resp.data?.ok) {
                 throw new Error(resp.data?.message || "Category update failed.");
@@ -499,7 +499,12 @@ const ReportCategoryTreeSelect = ({
         <div className={`rcts-wrapper ${className}`}>
             {contextHolder}
             <TreeSelect
-                placeholder={placeholder}
+                // placeholder={placeholder}
+                placeholder={
+                    <span style={{ color: theme === 'dark' ? 'rgba(255,255,255,0.5)' : undefined }}>
+                        {placeholder}
+                    </span>
+                }
                 value={selectedValue}
                 onChange={(nextValue, _label, extra) => {
                     if (extra?.clear || nextValue == null) {
@@ -530,9 +535,10 @@ const ReportCategoryTreeSelect = ({
                 }}
                 allowClear={allowClear}
                 disabled={disabled}
-                style={{ width, height: 24 }}
-                className={`rcts-select ${theme === "dark" ? "rcts-dark" : "rcts-light"
-                    }`}
+                style={{ width, height: 24, color: theme === "dark" ? 'white' : null, backgroundColor: theme === "dark" ? "#333" : null }}
+                // className={`rcts-select ${theme === "dark" ? "rcts-dark" : "rcts-light"
+                //     }`}
+                className={theme === 'dark' ? 'tree-select-dark' : ''}
                 classNames={{
                     popup: { root: popupClass },
                 }}
@@ -560,6 +566,18 @@ const ReportCategoryTreeSelect = ({
                                     }
                                     onPressEnter={handleAdd}
                                     maxLength={100}
+                                    className={theme === "dark" ? "custom-input-dark" : null}
+                                    style={{
+                                        // width,
+                                        // height,
+                                        border: "1px solid #91C25F",
+                                        backgroundColor: theme === "dark"
+                                            ? "#383535"
+                                            : "#ffffff",
+                                        color: theme === "dark"
+                                            ? "#ffffff"
+                                            : "#333333",
+                                    }}
                                 />
 
                                 <Button

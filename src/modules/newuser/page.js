@@ -1,5 +1,5 @@
 "use client";
-
+import { useSelector } from "react-redux";
 import { Tabs } from "antd";
 
 import AccountsTab from "./accountstab/accounttab";
@@ -19,11 +19,11 @@ export default function NewuserPage({
     userPermissions,
     auth,
     userdetails,
-    theme,
+    // theme,
     paginationSize,
 
 }) {
-
+    const theme = useSelector((state) => state.theme.mode);
     const uploadRef = useRef();
     const {
         AccountsData,
@@ -229,7 +229,7 @@ export default function NewuserPage({
                 width: "100%",
                 backgroundColor:
                     theme === "dark"
-                        ? "#232323"
+                        ? "#333"
                         : " ",
                 color:
                     theme === "dark"

@@ -40,6 +40,7 @@ export default function SearchInput({
         color: isDark
           ? "#ffffff"
           : "#333333",
+        fontSize: 12
       }}
     />
   );

@@ -75,7 +75,7 @@ const AffinityUrlBuilder = ({ defaultValues, indexValueForAccount, onReturnMessa
                 setSource("fb");
             } else {
                 if (defaultValues) {
-                    console.log(defaultValues);
+                    // console.log(defaultValues);
                     const domainValue = defaultValues.split("?")[0];
                     const tmpValue = new URL(defaultValues).searchParams.get("tmp");
                     const sltIdValue = new URL(defaultValues).searchParams.get("sltId");

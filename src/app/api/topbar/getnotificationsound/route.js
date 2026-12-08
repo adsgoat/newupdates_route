@@ -34,10 +34,10 @@ export async function GET() {
             );
         }
 
-        console.log(
-            "Notification sound email:",
-            email
-        );
+        // console.log(
+        //     "Notification sound email:",
+        //     email
+        // );
 
         const data =
             await GetNotificationSoundData(

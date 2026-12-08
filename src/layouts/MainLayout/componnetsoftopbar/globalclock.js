@@ -1,9 +1,192 @@
+// "use client";
+
+// import { useState, useEffect, useRef } from "react";
+// import { DateTime } from "luxon";
+// import moment from "moment-timezone";
+// import ct from "countries-and-timezones";
+
+// import {
+//     Drawer,
+//     Card,
+//     Row,
+//     Col,
+//     Space,
+//     Typography,
+//     Spin,
+//     Dropdown,
+//     theme as antdTheme,
+// } from "antd";
+// import ReusableButton from "@/components/topbar/reusablebutton";
+// import ReusableSelect from "@/components/topbar/select";
+// import {
+//     LeftOutlined,
+//     RightOutlined,
+//     SettingOutlined,
+//     CloseOutlined,
+//     StarOutlined,
+//     StarFilled,
+// } from "@ant-design/icons";
+
+// import {
+//     DragDropContext,
+//     Droppable,
+//     Draggable,
+// } from "@hello-pangea/dnd";
+
+// const { Text } = Typography;
+// const { useToken } = antdTheme;
+// import "../../../styles/topbar.css"
+
+// export default function WorldTimeBuddy({
+//     open,
+//     onClose,
+//     theme,
+// }) {
+//     const { token: antdToken } = useToken();
+
+//     const [timezones, setTimezones] = useState([]);
+
+//     const [selectedTimezones, setSelectedTimezones] =
+//         useState([
+//             "Europe/London",
+//             "Asia/Kolkata",
+//         ]);
+
+//     const [favorites, setFavorites] = useState([]);
+
+//     const [now, setNow] =
+//         useState(DateTime.now());
+
+//     const [dayOffset, setDayOffset] =
+//         useState(0);
+
+//     const [loading, setLoading] =
+//         useState(true);
+
+//     const [showTimezones, setShowTimezones] =
+//         useState(false);
+
+//     const [markWeekends, setMarkWeekends] =
+//         useState(false);
+
+//     const [hoveredHourIndex, setHoveredHourIndex] =
+//         useState(null);
+
+//     const scrollRef = useRef(null);
+
+//     /*
+//      * ==============================
+//      * FETCH TIMEZONES
+//      * ==============================
+//      */
+
+//     // useEffect(() => {
+//     const fetchZones = async () => {
+//         try {
+//             setLoading(true);
+
+//             const res = await fetch("/api/topbar/timezones", {
+//                 method: "GET",
+//                 cache: "no-store",
+//             });
+
+//             if (!res.ok) {
+//                 throw new Error("Failed to fetch timezones");
+//             }
+
+//             const apiData = await res.json();
+
+//             if (!res.ok) {
+//                 // throw new Error(
+//                 //     `Timezone API failed: ${res.status}`
+//                 // );
+//             }
+//             const zones =
+//                 apiData.timezones || [];
+
+//             const enriched =
+//                 zones.map((zone) => {
+//                     const m =
+//                         moment().tz(zone);
+
+//                     const parts =
+//                         zone.split("/");
+
+//                     const city =
+//                         parts
+//                             .pop()
+//                             ?.replace(
+//                                 /_/g,
+//                                 " "
+//                             ) || zone;
+
+//                     const region =
+//                         parts.join(
+//                             " / "
+//                         );
+
+//                     const abbr =
+//                         m.format("z");
+
+//                     const offset =
+//                         m.format("Z");
+
+//                     const tzInfo =
+//                         ct.getTimezone(
+//                             zone
+//                         );
+
+//                     let country = "";
+
+//                     if (
+//                         tzInfo?.countries
+//                             ?.length
+//                     ) {
+//                         const c =
+//                             tzInfo
+//                                 .countries[0];
+
+//                         country =
+//                             ct.getCountry(
+//                                 c
+//                             )?.name ||
+//                             region;
+//                     } else {
+//                         country =
+//                             region || "—";
+//                     }
+
+//                     return {
+//                         zone,
+//                         city,
+//                         country,
+//                         abbr,
+//                         offset,
+//                         searchKey:
+//                             `${zone} ${city} ${country} ${abbr}`.toLowerCase(),
+//                     };
+//                 });
+
+//             setTimezones(enriched);
+//         } catch (err) {
+//             console.error(
+//                 "Global Clock timezone error:",
+//                 err
+//             );
+//         } finally {
+//             setLoading(false);
+//         }
+//     };
+//     fetchZones();
+
+// }, []);
 "use client";
 
 import { useState, useEffect, useRef } from "react";
 import { DateTime } from "luxon";
-import moment from "moment-timezone";
-import ct from "countries-and-timezones";
+// REDUX: removed moment-timezone and countries-and-timezones, the selector in the slice uses them now
+import { useSelector } from "react-redux"; // REDUX
+import { selectEnrichedTimezones } from "@/lib/store/topbar/timezonesslice"; // REDUX
 
 import {
     Drawer,
@@ -44,7 +227,10 @@ export default function WorldTimeBuddy({
 }) {
     const { token: antdToken } = useToken();
 
-    const [timezones, setTimezones] = useState([]);
+    // REDUX: the list comes from the store (preloaded on the server), already enriched
+    // with city, country, abbr and searchKey. No fetch, no local state.
+    const timezones = useSelector(selectEnrichedTimezones);
+    const loading = false;
 
     const [selectedTimezones, setSelectedTimezones] =
         useState([
@@ -60,9 +246,6 @@ export default function WorldTimeBuddy({
     const [dayOffset, setDayOffset] =
         useState(0);
 
-    const [loading, setLoading] =
-        useState(true);
-
     const [showTimezones, setShowTimezones] =
         useState(false);
 
@@ -74,113 +257,15 @@ export default function WorldTimeBuddy({
 
     const scrollRef = useRef(null);
 
+    // REDUX: the "FETCH TIMEZONES" useEffect is deleted. The server preload fills the store.
+
     /*
      * ==============================
-     * FETCH TIMEZONES
+     * LIVE CLOCK
      * ==============================
      */
 
-    useEffect(() => {
-        const fetchZones = async () => {
-            try {
-                setLoading(true);
-
-                const res = await fetch("/api/topbar/timezones", {
-                    method: "GET",
-                    cache: "no-store",
-                });
-
-                if (!res.ok) {
-                    throw new Error("Failed to fetch timezones");
-                }
-
-                const apiData = await res.json();
-
-                if (!res.ok) {
-                    // throw new Error(
-                    //     `Timezone API failed: ${res.status}`
-                    // );
-                }
-                const zones =
-                    apiData.timezones || [];
-
-                const enriched =
-                    zones.map((zone) => {
-                        const m =
-                            moment().tz(zone);
-
-                        const parts =
-                            zone.split("/");
-
-                        const city =
-                            parts
-                                .pop()
-                                ?.replace(
-                                    /_/g,
-                                    " "
-                                ) || zone;
-
-                        const region =
-                            parts.join(
-                                " / "
-                            );
-
-                        const abbr =
-                            m.format("z");
-
-                        const offset =
-                            m.format("Z");
-
-                        const tzInfo =
-                            ct.getTimezone(
-                                zone
-                            );
-
-                        let country = "";
-
-                        if (
-                            tzInfo?.countries
-                                ?.length
-                        ) {
-                            const c =
-                                tzInfo
-                                    .countries[0];
-
-                            country =
-                                ct.getCountry(
-                                    c
-                                )?.name ||
-                                region;
-                        } else {
-                            country =
-                                region || "—";
-                        }
-
-                        return {
-                            zone,
-                            city,
-                            country,
-                            abbr,
-                            offset,
-                            searchKey:
-                                `${zone} ${city} ${country} ${abbr}`.toLowerCase(),
-                        };
-                    });
-
-                setTimezones(enriched);
-            } catch (err) {
-                console.error(
-                    "Global Clock timezone error:",
-                    err
-                );
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchZones();
-
-    }, []);
-
+    // ...everything from here down is unchanged
     /*
      * ==============================
      * LIVE CLOCK
@@ -553,9 +638,9 @@ export default function WorldTimeBuddy({
                                     Search...
                                 </span>
                             }
-                            dropdownClassName={
-                                theme === "dark" ? "custom-dropdown" : undefined
-                            }
+                            // dropdownClassName={
+                            //     theme === "dark" ? "custom-dropdown" : undefined
+                            // }
                             style={{
                                 background: theme === "dark" ? "#333" : "#fff",
                                 color: theme === "dark" ? "#fff" : "#333",
@@ -956,7 +1041,7 @@ export default function WorldTimeBuddy({
                                                                                 "center",
                                                                             height: 50,
                                                                             paddingLeft: 6,
-                                                                            marginBottom: 2,
+                                                                            marginBottom: 1,
                                                                             fontSize: 12,
                                                                             borderBottom:
                                                                                 `1px solid ${antdToken.colorBorderSecondary}`,
@@ -1191,7 +1276,7 @@ export default function WorldTimeBuddy({
                                                 style={{
                                                     display: "flex",
                                                     width: "100%",
-                                                    height: 48,
+                                                    height: 50,
                                                     paddingLeft: 0,
                                                     marginBottom: 1,
                                                     fontSize: 11,

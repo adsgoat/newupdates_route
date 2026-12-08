@@ -38,9 +38,14 @@ const ReusableSelect = ({
                 background: theme === "dark" ? "#333" : "#fff",
                 color: theme === "dark" ? "#fff" : "#333",
             }}
-            dropdownClassName={
-                theme === "dark" ? "custom-dropdown" : undefined
-            }
+            // dropdownClassName={
+            //     theme === "dark" ? "custom-dropdown" : undefined
+            // }
+            classNames={{
+                popup: {
+                    root: theme === "dark" ? "custom-dropdown" : undefined,
+                }
+            }}
         />
     );
 };

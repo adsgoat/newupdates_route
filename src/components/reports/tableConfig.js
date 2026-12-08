@@ -193,7 +193,9 @@ const TableConfig = ({ theme, userData, leafCampaigns, updatedAccountsValue, upd
                         width: 120,
                         marginRight: 8,
                         height: 25,
-                        fontSize: 12
+                        fontSize: 12,
+                        backgroundColor: "transparent",
+                        color: dark ? "white" : null
                     }}
                 />
             </Col>
