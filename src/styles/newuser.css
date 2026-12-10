@@ -76,6 +76,12 @@
 /* Keep each tab readable */
 .newuser-tabs .ant-tabs-tab {
     white-space: nowrap;
+    padding-bottom: 6px !important;
+    color: palegreen;
+    padding: 5px !important;
+    /* transition: none !important; */
+    margin: 0px !important;
+    margin-right: 10px !important;
 }
 
 /* Tab content */
@@ -630,7 +636,8 @@ body.dark .upload-form-wrapper {
 .search-input-dark.ant-input::placeholder,
 .search-input-dark input::placeholder {
     color: #9ca3af !important;
-    opacity: 1; /* Firefox applies its own opacity to placeholders */
+    opacity: 1;
+    /* Firefox applies its own opacity to placeholders */
 }
 
 .reusable-table-dark.dark-mode-pagination .ant-pagination-options-quick-jumper .ant-input {
@@ -762,8 +769,7 @@ body.dark .upload-form-wrapper {
 }
 
 /* ID / Name / Code / Account */
-.urlbuilder-dropdown-menu
-.urlbuilder-submenu-container p {
+.urlbuilder-dropdown-menu .urlbuilder-submenu-container p {
     margin: 3px 0;
 
     line-height: 18px;
@@ -774,8 +780,7 @@ body.dark .upload-form-wrapper {
 }
 
 /* URL / long values */
-.urlbuilder-dropdown-menu
-.urlbuilder-submenu-container-item {
+.urlbuilder-dropdown-menu .urlbuilder-submenu-container-item {
     width: 100%;
     max-width: 100%;
 
@@ -798,8 +803,7 @@ body.dark .upload-form-wrapper {
         max-width: 400px;
     }
 
-    .urlbuilder-dropdown-menu
-    .urlbuilder-submenu-container {
+    .urlbuilder-dropdown-menu .urlbuilder-submenu-container {
         font-size: 13px;
     }
 }
@@ -814,8 +818,7 @@ body.dark .upload-form-wrapper {
         max-width: 320px;
     }
 
-    .urlbuilder-dropdown-menu
-    .urlbuilder-submenu-container {
+    .urlbuilder-dropdown-menu .urlbuilder-submenu-container {
         font-size: 12px;
     }
 }
@@ -842,22 +845,18 @@ body.dark .upload-form-wrapper {
         font-size: 12px !important;
     }
 
-    .urlbuilder-dropdown-menu
-    .urlbuilder-submenu-container {
+    .urlbuilder-dropdown-menu .urlbuilder-submenu-container {
         padding: 5px 8px;
 
         font-size: 11px;
     }
 
-    .urlbuilder-dropdown-menu
-    .urlbuilder-submenu-container p {
+    .urlbuilder-dropdown-menu .urlbuilder-submenu-container p {
         margin: 2px 0;
         line-height: 16px;
     }
 
-    .urlbuilder-dropdown-menu
-    .urlbuilder-submenu-container-item {
+    .urlbuilder-dropdown-menu .urlbuilder-submenu-container-item {
         line-height: 16px;
     }
 }
-

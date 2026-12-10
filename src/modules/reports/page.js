@@ -23,7 +23,8 @@ import KeywordTable from "./keywordreports/page"
 import CountryReports from "./countryreports/page"
 import { sanitizeNumericValue, computeRPC, computeCPCLC, computeCPL, computeNCPL, computeMargin, computeFMargin, computeROI, computeCTR, computeAggregatedRPC, computeAggregatedCPCLC, computeAggregatedNCPL, computeAggregatedCPL, computeAggregatedMargin, computeAggregatedFMargin, computeAggregatedROI, computeAggregatedCTR, cpcSpender1, customAggFunc } from "./columndefs/functions/customcolumn";
 const { useBreakpoint } = Grid;
-export default function ReportsPage({ userData, cache, userdetails }) {
+export default function ReportsPage({ userData, cache, userdetails, dataFromDashboard }) {
+  console.log("dataFromDashboard", dataFromDashboard);
   const taxDetails = Object.entries(userData).flatMap(
     ([network, accounts]) =>
       accounts.map((account) => ({
@@ -49,14 +50,14 @@ export default function ReportsPage({ userData, cache, userdetails }) {
   const defaultCategory = Object.keys(transformedData)[0];
   const networks = Object.keys(userData);
   const yesterday = dayjs().subtract(1, 'days').format('YYYY-MM-DD');
-  const defaultDates = cache ? [dayjs(cache.startDate), dayjs(cache.endDate)] : [dayjs(yesterday), dayjs(yesterday)];
+  const defaultDates = dataFromDashboard.startDate && dataFromDashboard.endDate ? [dayjs(dataFromDashboard.startDate), dayjs(dataFromDashboard.endDate)] : cache ? [dayjs(cache.startDate), dayjs(cache.endDate)] : [dayjs(yesterday), dayjs(yesterday)];
   const disabledDate = (current) => {
     return current && current > dayjs().endOf('day');
   };
-  const [startDate, setStartDate] = useState(cache ? cache.startDate : yesterday);
-  const [updatedStartDate, setUpdtedStartDate] = useState(cache ? cache.startDate : yesterday);
-  const [endDate, setEndDate] = useState(cache ? cache.endDate : yesterday);
-  const [updatedEndDate, setUpdatedEndDate] = useState(cache ? cache.endDate : yesterday);
+  const [startDate, setStartDate] = useState(dataFromDashboard.startDate || (cache ? cache.startDate : yesterday));
+  const [updatedStartDate, setUpdtedStartDate] = useState(dataFromDashboard.startDate || (cache ? cache.startDate : yesterday));
+  const [endDate, setEndDate] = useState(dataFromDashboard.endDate || (cache ? cache.endDate : yesterday));
+  const [updatedEndDate, setUpdatedEndDate] = useState(dataFromDashboard.endDate || (cache ? cache.endDate : yesterday));
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   // const [theme, setTheme] = useState('dark');
   const theme = useSelector((state) => state.theme.mode);
@@ -69,15 +70,15 @@ export default function ReportsPage({ userData, cache, userdetails }) {
   const [formula, setFormula] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   //custom columns
-  const [time, setTime] = useState(cache ? cache.timezone : NetworkDefaultTimezones[defaultCategory]);
-  const [updatedTime, setUpdatedTime] = useState(cache ? cache.timezone : NetworkDefaultTimezones[defaultCategory]);
+  const [time, setTime] = useState(dataFromDashboard.time || (cache ? cache.timezone : NetworkDefaultTimezones[defaultCategory]));
+  const [updatedTime, setUpdatedTime] = useState(dataFromDashboard.time || (cache ? cache.timezone : NetworkDefaultTimezones[defaultCategory]));
   const [selectedDates, setSelectedDates] = useState(defaultDates);
-  const [revenuePratner, setRevenuePartner] = useState(cache ? cache.network : networks[0]);
-  const [updatedRevenuePartner, setUpdatedReevenuePartner] = useState(cache ? cache.network : networks[0]);
+  const [revenuePratner, setRevenuePartner] = useState(dataFromDashboard.network || (cache ? cache.network : networks[0]));
+  const [updatedRevenuePartner, setUpdatedReevenuePartner] = useState(dataFromDashboard.network || (cache ? cache.network : networks[0]));
   const accountsForAccess = userData[revenuePratner];
-  const [accountsValue, setAccountsValue] = useState(cache ? cache.accounts : [transformedData[revenuePratner][0]?.accountNumber]);
-  const [updatedAccountsValue, setUpdatedAccountsValue] = useState(cache ? cache.accounts : [transformedData[revenuePratner][0]?.accountNumber]);
-  const [activeTab, setActiveTab] = useState("1");
+  const [accountsValue, setAccountsValue] = useState(dataFromDashboard.accountNumber || (cache ? cache.accounts : [transformedData[revenuePratner][0]?.accountNumber]));
+  const [updatedAccountsValue, setUpdatedAccountsValue] = useState(dataFromDashboard.accountNumber || (cache ? cache.accounts : [transformedData[revenuePratner][0]?.accountNumber]));
+  const [activeTab, setActiveTab] = useState(dataFromDashboard.network ? "2" : "1");
   const [Camapignlevelstatus, setCamapignlevelstatus] = useState([]);
   const [campaignComments, setCampaignComments] = useState([]);
   const [adLevelCreatives, setAdLevelCreatives] = useState([]);
@@ -246,6 +247,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             ),
           },
@@ -279,6 +281,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             )
           },
@@ -312,6 +315,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />)
             ,
           },
@@ -337,6 +341,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             ),
           },
@@ -370,6 +375,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             )
           },
@@ -403,6 +409,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />)
             ,
           },
@@ -428,6 +435,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             ),
           },
@@ -461,6 +469,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />
             )
           },
@@ -494,6 +503,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />)
             ,
           },
@@ -531,6 +541,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 taxDetails={taxDetails}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />,
           },
         ];
@@ -553,6 +564,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
                 userData={userData}
                 refreshTabs={refreshTabs}
                 userdetails={userdetails}
+                screens={screens}
               />,
           },
         ];
@@ -647,6 +659,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
           taxDetails={taxDetails}
           refreshTabs={refreshTabs}
           userdetails={userdetails}
+          screens={screens}
         />
       ),
     },
@@ -727,7 +740,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
       backgroundColor: theme === "dark" ? "#333" : null
     }}>
       <Row style={{ width: "100%", display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px" }}>
-        <Col xs={12} sm={10} md={10} lg={3}>
+        <Col xs={{ span: 15, order: 0 }} sm={10} md={10} lg={3}>
           <Space orientation="vertical" style={{ width: '100%' }}>
             <SelectProjects
               firstSelectValues={revenuePratner}
@@ -739,7 +752,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
             />
           </Space>
         </Col>
-        <Col xs={15} sm={12} md={13} lg={4}>
+        <Col xs={{ span: 24, order: 2 }} sm={12} md={13} lg={5}>
           <SelectAccounts
             filteredAccounts={filteredAccounts}
             theme={theme}
@@ -747,7 +760,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
             value={accountsValue}
           />
         </Col>
-        <Col xs={20} sm={14} md={14} lg={4}>
+        <Col xs={{ span: 19, order: 3 }} sm={14} md={14} lg={5}>
           {screens.md && (<SelectDateDashboard
             rangePresets={rangePresets}
             selectedDates={selectedDates}
@@ -772,13 +785,13 @@ export default function ReportsPage({ userData, cache, userdetails }) {
             theme={theme}
           />)}
         </Col>
-        <Col xs={8} sm={7} md={6} lg={2}>
+        <Col xs={{ span: 8, order: 1 }} sm={7} md={{ span: 6, order: 3}} lg={2}>
           <SelectTimezone time={time} timezones={timezones} onChangeTime={onChangeTime} theme={theme} />
         </Col>
-        <Col lg={2}>
+        <Col xs={{ span: 2, order: 4 }} lg={{ span: 2, order: 4 }}>
           <SubmitButton height={23} width={55} text="Apply" textSize="12px" onClick={OnClickSubmit} />
         </Col>
-        <Col flex="auto">
+        <Col flex="auto" order={5}>
           <div className="route-description">
             <RouteDescription Title="Strategic Reports Center" Description="Deep insights for strategic decisions"
               theme={theme} textAlignment="right" />
@@ -787,7 +800,7 @@ export default function ReportsPage({ userData, cache, userdetails }) {
       </Row>
       <Row>
         <div
-          className={theme === "dark" ? "theme-dark-tab" : "theme-light-tab"}
+          className={theme === "dark" ? "reports-theme-dark-tab" : "reports-theme-light-tab"}
           style={{ width: "100%" }}
         // style={{
         //   padding: "1px 1px 1px 12px", marginTop: 8, borderRadius: 12, backgroundColor: theme === "dark" ? "#1E1E1E" : "#e6e6e6", boxShadow: theme === "dark" ? "0 1px 3px rgba(0,0,0,0.6)" : "0 1px 6px rgba(0,0,0,0.08)",

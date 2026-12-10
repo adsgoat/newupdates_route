@@ -2,7 +2,7 @@
 import axios from "axios";
 import moment from 'moment-timezone';
 import React, { useMemo, useState, useEffect, useRef } from "react";
-import { App, Tooltip, Switch, Modal, Input, Button, Spin } from "antd";
+import { App, Tooltip, Switch, Modal, Input, Button, Spin, Grid } from "antd";
 import { EditOutlined, MessageOutlined, CopyOutlined, PictureOutlined, GlobalOutlined, LikeOutlined, CommentOutlined, ShareAltOutlined } from "@ant-design/icons"
 import GridLoading from "@/components/common/skeletonloading";
 import { newtworkCollections } from "../livereports/networksandtimezones";
@@ -13,9 +13,10 @@ import CampaignHistoryModal from "../reportactivity/page";
 import "@/lib/agGridSetup";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
-
+const { useBreakpoint } = Grid;
 export default function DayOfHourTable({ theme, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, campaignMap, adsetMap, commentsMap, Camapignlevelstatus, setCamapignlevelstatus, campaignComments, setCampaignComments, adLevelCreatives, setAdLevelCreatives, searchValue, showCampaignLevel, activeTab, activeTabForLiveReports, setSelectedCampaigns, moveToNextTab, leafCampaigns, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, userdetails }) {
     // console.log(userColumnStructure, "userColumnStructure");
+    const screens = useBreakpoint();
     const { message } = App.useApp();
     const [loading, setLoading] = useState(true);
     const [dataLoader, setDataLoader] = useState(false);
@@ -1803,7 +1804,7 @@ export default function DayOfHourTable({ theme, userData, updatedRevenuePartner,
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: 375,
+                        height: screens.xs ? 410 : 375,
                         width: "100%",
                     }}
                 >

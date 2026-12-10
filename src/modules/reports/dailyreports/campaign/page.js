@@ -14,7 +14,7 @@ import "@/lib/agGridSetup";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
 
-export default function CampaignTable({ theme, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, campaignMap, adsetMap, commentsMap, Camapignlevelstatus, setCamapignlevelstatus, campaignComments, setCampaignComments, adLevelCreatives, setAdLevelCreatives, searchValue, showCampaignLevel, gridRef, activeTab, activeTabForLiveReports, setSelectedCampaigns, moveToNextTab, setLeafCampaigns, leafCampaigns, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, refresh, userdetails }) {
+export default function CampaignTable({ theme, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, campaignMap, adsetMap, commentsMap, Camapignlevelstatus, setCamapignlevelstatus, campaignComments, setCampaignComments, adLevelCreatives, setAdLevelCreatives, searchValue, showCampaignLevel, gridRef, activeTab, activeTabForLiveReports, setSelectedCampaigns, moveToNextTab, setLeafCampaigns, leafCampaigns, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, refresh, userdetails, screens }) {
     // console.log(userColumnStructure, "userColumnStructure");
     const { message } = App.useApp();
     const [loading, setLoading] = useState(true);
@@ -2181,7 +2181,7 @@ export default function CampaignTable({ theme, userData, updatedRevenuePartner, 
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: 365,
+                        height: (screens.xs) ? 430 : 365,
                         // flex: 1,
                         // minHeight: 0,
                         // height: "calc(100% - 60px)",

@@ -1,11 +1,12 @@
 "use client"
 import { useState, useRef } from 'react'
-import { Tabs, Button } from "antd"
+import { Tabs, Button, Grid } from "antd"
 import { CloseOutlined, FolderOutlined, AppstoreOutlined, FileSearchOutlined } from '@ant-design/icons';
 import CampaignTable from "./campaign/page";
 import AdsetTable from "./adset/page";
 import AdTable from './ad/page';
 import SearchFilters from "../searchfilters/page"
+const { useBreakpoint } = Grid;
 const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, campaignMap, adsetMap, commentsMap, Camapignlevelstatus, setCamapignlevelstatus, campaignComments, setCampaignComments, adLevelCreatives, setAdLevelCreatives, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, userdetails }) => {
     const [selectedCampaigns, setSelectedCampaigns] = useState([])
     const [selectedAdsets, setSelectedAdsets] = useState([])
@@ -19,6 +20,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
     const campainRef = useRef();
     const adsetRef = useRef();
     const adRef = useRef();
+    const screens = useBreakpoint();
     const showCampaignLevel = (data) => {
         setSelectedCampaigns(data);
         setSelectedAdsets([]);
@@ -75,7 +77,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
         display: 'flex',
         alignItems: 'center',
         gap: 4,
-        padding: '6px 12px',
+        padding: !screens.md ? '6px 8px' : '6px 12px',
         fontWeight: 600,
         fontSize: 11,
         borderRadius: '6px 6px 0 0',
@@ -103,7 +105,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
                     style={getTabStyle(activeTabForLiveReports === '1')}
                 >
                     <FolderOutlined />
-                    <span style={{ marginLeft: 4 }}>Campaigns</span>
+                    <span>Campaigns</span>
                     {selectedCampaigns.length > 0 && (
                         <Button
                             onClick={(e) => {
@@ -162,6 +164,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -232,6 +235,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -301,6 +305,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -330,6 +335,7 @@ const DailyReports = ({ theme, userData, activeTab, updatedRevenuePartner, updat
                 onChange={handleSlideChange}
                 items={tabItemsForAccounts}
                 tabBarExtraContent={
+                    screens.md &&
                     <SearchFilters
                         theme={theme}
                         handleChangeInput={handleChangeInput}

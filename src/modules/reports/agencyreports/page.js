@@ -14,7 +14,7 @@ import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
 const contentStyle = { color: '#66fc03', lineHeight: '160px', textAlign: 'center', background: '#fbfcfa' };
 
-const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, taxDetails, refreshTabs }) => {
+const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, taxDetails, refreshTabs, screens }) => {
     const gridThemeClass = theme === 'dark' ? 'ag-theme-quartz-dark' : 'ag-theme-quartz';
 
     const [BMNameData, setBMNameData] = useState([]);
@@ -322,7 +322,7 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
 
                 <div className={`${gridThemeClass}`}
                     style={{
-                        height: 400,
+                        height: (screens.xs) ? 500 : 400,
                         width: "100%",
                         display: isLoading ? "none" : "block"
                     }}>

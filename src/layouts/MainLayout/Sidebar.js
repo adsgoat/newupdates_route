@@ -221,10 +221,10 @@ export default function Sidebar({ role, userPermissions, theme, mobileMenuOpen,
                     open={mobileMenuOpen}
                     onClose={() => setMobileMenuOpen(false)}
                     placement="top"
-                    height={48}
+                    size={48}
                     closable={false}
                     mask={false}
-                    destroyOnClose={false}
+                    destroyOnHidden={false}
                     motion={{
                         motionAppear: false,
                         motionEnter: false,
@@ -237,7 +237,7 @@ export default function Sidebar({ role, userPermissions, theme, mobileMenuOpen,
                             // marginRight:"2px"
                         },
 
-                        content: {
+                        section: {
                             backgroundColor:
                                 theme === "dark" ? "#3f3e3e" : "#ffffff",
 

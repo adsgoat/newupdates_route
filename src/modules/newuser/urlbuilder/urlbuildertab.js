@@ -109,7 +109,7 @@ const UrlBuilderTab = ({
                                             <span className="columns-submenu">
                                                 {item.name ||
                                                     "Domain"}{" "}
-                                              
+
                                                 <DownOutlined />
                                             </span>
                                         }
@@ -234,7 +234,7 @@ const UrlBuilderTab = ({
                                             <span className="columns-submenu">
                                                 {item.name ||
                                                     "Source"}{" "}
-                                               
+
                                                 <DownOutlined />
                                             </span>
                                         }
@@ -381,7 +381,7 @@ const UrlBuilderTab = ({
                                             <span className="columns-submenu">
                                                 {item.name ||
                                                     "Channel"}{" "}
-                                               
+
                                                 <DownOutlined />
                                             </span>
                                         }
@@ -480,7 +480,7 @@ const UrlBuilderTab = ({
                                             <span className="columns-submenu">
                                                 {item.name ||
                                                     "Business Data"}{" "}
-                                               
+
                                                 <DownOutlined />
                                             </span>
                                         }
@@ -878,7 +878,7 @@ const UrlBuilderTab = ({
                         {/* NETWORK */}
 
                         <Col
-                            xs={24} sm={12} md={8} lg={6} xl={5}
+                            xs={16} sm={12} md={8} lg={6} xl={5}
                         >
                             <span
                                 style={{
@@ -918,21 +918,21 @@ const UrlBuilderTab = ({
                                 height="24px"
                             />
                         </Col>
+                        <Col
+                        // style={{ marginTop: "2%" }}
+                        >
+                            <ReloadButton
+                                width={26}
+                                height={25}
+                                onClick={
+                                    refreshUrlBuilder
+                                }
+                            />
+                        </Col>
 
                     </Row>
                     {/* REFRESH */}
 
-                </Col>
-                <Col
-                    style={{ marginTop: "2%" }}
-                >
-                    <ReloadButton
-                        width={26}
-                        height={25}
-                        onClick={
-                            refreshUrlBuilder
-                        }
-                    />
                 </Col>
 
             </Row>

@@ -529,23 +529,53 @@ const columnDefs = [
         headerClass: 'hide-menu',
         filter: "agTextColumnFilter",
     },
+    // {
+    //     field: 'specifiedDate', headerName: 'Date',
+    //     minWidth: 115,
+    //     suppressMenu: true,
+    //     menuTabs: [],
+    //     headerClass: 'hide-menu',
+    //     filter: 'agDateColumnFilter',
+    //     valueGetter: params => {
+    //         const dateStr = params.data?.specifiedDate;
+    //         if (!dateStr) return null;
+    //         const [y, m, d] = dateStr.split('-').map(Number);
+    //         return new Date(y, m - 1, d);
+    //     },
+    //     keyCreator: params => {
+    //         const d = params.value;
+    //         return d instanceof Date ? d.toISOString().slice(0, 10) : (d ?? '');
+    //     },
+    //     valueFormatter: params => {
+    //         const d = params.value;
+    //         return d ? d.toLocaleDateString() : '';
+    //     }
+    // },
     {
-        field: 'specifiedDate', headerName: 'Date',
+        field: 'specifiedDate',
+        headerName: 'Date',
         minWidth: 115,
+        enableRowGroup: true,   // needed to group by this column
         suppressMenu: true,
         menuTabs: [],
         headerClass: 'hide-menu',
         filter: 'agDateColumnFilter',
-        valueGetter: params => {
-            const dateStr = params.data?.specifiedDate;
-            if (!dateStr) return null;
-            const [y, m, d] = dateStr.split('-').map(Number);
-            return new Date(y, m - 1, d);
+        filterParams: {
+            // cell value is a "YYYY-MM-DD" string, so parse it here for the filter
+            comparator: (filterDate, cellValue) => {
+                if (!cellValue) return -1;
+                const [y, m, d] = String(cellValue).split('-').map(Number);
+                const cellDate = new Date(y, m - 1, d);
+                if (cellDate < filterDate) return -1;
+                if (cellDate > filterDate) return 1;
+                return 0;
+            },
         },
         valueFormatter: params => {
-            const d = params.value;
-            return d ? d.toLocaleDateString() : '';
-        }
+            if (!params.value) return '';
+            const [y, m, d] = String(params.value).split('-');
+            return y && m && d ? `${d}/${m}/${y}` : String(params.value);
+        },
     },
     {
         headerName: 'User',
