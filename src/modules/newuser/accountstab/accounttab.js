@@ -199,7 +199,7 @@ const AccountsTab = ({
                 }}
             >
                 {/* LEFT - FILTERS */}
-                <Col xs={24} sm={24} md={18} lg={19} xl={20}>
+                <Col xs={24} sm={24} md={16} lg={15} xl={18}>
                     <Row
                         gutter={[8, 8]}
                         align="bottom"
@@ -237,7 +237,7 @@ const AccountsTab = ({
                         </Col>
 
                         {/* NETWORK */}
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5}>
+                        <Col xs={16} sm={15} md={8} lg={6} xl={5}>
                             <span
                                 style={{
                                     color:
@@ -266,7 +266,7 @@ const AccountsTab = ({
                         </Col>
 
                         {/* STATUS */}
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5}>
+                        <Col xs={8} sm={8} md={8} lg={6} xl={5}>
                             <span
                                 style={{
                                     color:
@@ -295,7 +295,7 @@ const AccountsTab = ({
                         </Col>
 
                         {/* TOTAL */}
-                        <Col
+                        {/* <Col
                             xs={24}
                             sm={12}
                             md={8}
@@ -318,7 +318,7 @@ const AccountsTab = ({
                                 Total Records:&nbsp;
                                 {accFilteredData?.length || 0}
                             </div>
-                        </Col>
+                        </Col> */}
                     </Row>
                 </Col>
 
@@ -326,9 +326,9 @@ const AccountsTab = ({
                 <Col
                     xs={24}
                     sm={24}
-                    md={6}
-                    lg={5}
-                    xl={4}
+                    md={8}
+                    lg={9}
+                    xl={6}
                 >
                     <div
                         style={{
@@ -340,6 +340,22 @@ const AccountsTab = ({
                             flexWrap: "wrap",
                         }}
                     >
+                        <div
+                            style={{
+                                height: "30px",
+                                display: "flex",
+                                alignItems: "center",
+                                color:
+                                    theme === "dark"
+                                        ? "#fff"
+                                        : "#333",
+                                whiteSpace: "nowrap",
+                                fontSize: 12
+                            }}
+                        >
+                            Total Records:&nbsp;
+                            {accFilteredData?.length || 0}
+                        </div>
                         <ReloadButton
                             width={26}
                             height={25}
@@ -353,7 +369,7 @@ const AccountsTab = ({
                             onClick={
                                 shownnewaccountdrawar
                             }
-                            width={130}
+                            width={120}
                             height={25}
                             text="Add new Account"
                             textSize={12}

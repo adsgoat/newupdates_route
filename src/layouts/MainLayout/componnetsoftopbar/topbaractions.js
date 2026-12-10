@@ -112,14 +112,14 @@ export default function TopbarActions({
                                 : "/ssk1.png"
                         }
                         width={70}
-                        height={35}
+                        height={50}
                         priority
                         alt="Logo"
                         className="logo"
                         // onClick={() => setMobileMenuOpen(true)}
                         onClick={() => setMobileMenuOpen((prev) => !prev)}
                         style={{
-                            margin: "0px 12px",
+                            // margin: "0px 12px",
                             width: "45%",
                             height: "revert-layer",
                             objectFit: "contain",

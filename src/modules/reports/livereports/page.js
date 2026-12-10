@@ -1,11 +1,12 @@
 "use client"
 import { useState, useRef } from 'react'
-import { Tabs, Button } from "antd"
+import { Tabs, Button, Grid } from "antd"
 import { CloseOutlined, FolderOutlined, AppstoreOutlined, FileSearchOutlined } from '@ant-design/icons';
 import CampaignTable from "./campaign/page";
 import AdsetTable from "./adset/page";
 import AdTable from './ad/page';
 import SearchFilters from "../searchfilters/page"
+const { useBreakpoint } = Grid;
 const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, campaignMap, adsetMap, commentsMap, Camapignlevelstatus, setCamapignlevelstatus, campaignComments, setCampaignComments, adLevelCreatives, setAdLevelCreatives, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, userdetails }) => {
     const [selectedCampaigns, setSelectedCampaigns] = useState([])
     const [selectedAdsets, setSelectedAdsets] = useState([])
@@ -19,6 +20,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
     const campainRef = useRef();
     const adsetRef = useRef();
     const adRef = useRef();
+    const screens = useBreakpoint();
     const showCampaignLevel = (data) => {
         setSelectedCampaigns(data);
         setSelectedAdsets([]);
@@ -75,7 +77,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
         display: 'flex',
         alignItems: 'center',
         gap: 4,
-        padding: '6px 12px',
+        padding: !screens.md ? "6px 9px" : '6px 12px',
         fontWeight: 600,
         fontSize: 11,
         borderRadius: '6px 6px 0 0',
@@ -103,7 +105,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     style={getTabStyle(activeTabForLiveReports === '1')}
                 >
                     <FolderOutlined />
-                    <span style={{ marginLeft: 4 }}>Campaigns</span>
+                    <span>Campaigns</span>
                     {selectedCampaigns.length > 0 && (
                         <Button
                             onClick={(e) => {
@@ -176,6 +178,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -187,7 +190,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     style={getTabStyle(activeTabForLiveReports === '2')}
                 >
                     <AppstoreOutlined />
-                    <span style={{ marginLeft: 4 }}>Ad sets</span>
+                    <span>Ad sets</span>
                     {selectedAdsets.length > 0 && (
                         <Button
                             onClick={(e) => {
@@ -246,6 +249,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -257,7 +261,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     style={getTabStyle(activeTabForLiveReports === '3')}
                 >
                     <FileSearchOutlined />
-                    <span style={{ marginLeft: 4 }}>Ads</span>
+                    <span>Ads</span>
                     {selectedAds.length > 0 && (
                         <Button
                             onClick={(e) => {
@@ -315,6 +319,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                     refreshTabs={refreshTabs}
                     refresh={refresh}
                     userdetails={userdetails}
+                    screens={screens}
                 />
             ),
         },
@@ -348,6 +353,7 @@ const LiveReports = ({ theme, userData, activeTab, updatedRevenuePartner, update
                 onChange={handleSlideChange}
                 items={tabItemsForAccounts}
                 tabBarExtraContent={
+                    screens.md &&
                     <SearchFilters
                         theme={theme}
                         handleChangeInput={handleChangeInput}
