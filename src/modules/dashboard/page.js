@@ -382,6 +382,8 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
           newKey = "Facebook_DActive_Names"
         } else if (key === "FB_Mnet") {
           newKey = "Facebook_Mnet_Daily"
+        } else if (key === "FB_Media") {
+          newKey = "Facebook_Media_Daily"
         } else if (key === "FB_MnetBing") {
           newKey = "Facebook_MnetBing_Daily"
         } else if (key === "FB_InuvoPrism") {
@@ -636,8 +638,20 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
           return "Total";
         }
 
-        return params.value;
-      }
+        // use the grouped column's valueFormatter output when available
+        if (params.valueFormatted != null && params.valueFormatted !== '') {
+          return params.valueFormatted;
+        }
+
+        // fallback: convert YYYY-MM-DD to DD/MM/YYYY explicitly
+        const v = params.value;
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+          const [y, m, d] = v.split('-');
+          return `${d}/${m}/${y}`;
+        }
+
+        return v != null ? String(v) : '';
+      },
     },
   };
 
@@ -676,8 +690,20 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
           return "Total";
         }
 
-        return params.value;
-      }
+        // use the grouped column's valueFormatter output when available
+        if (params.valueFormatted != null && params.valueFormatted !== '') {
+          return params.valueFormatted;
+        }
+
+        // fallback: convert YYYY-MM-DD to DD/MM/YYYY explicitly
+        const v = params.value;
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+          const [y, m, d] = v.split('-');
+          return `${d}/${m}/${y}`;
+        }
+
+        return v != null ? String(v) : '';
+      },
     }
   };
   const autoGroupColumnDefAgency = {
@@ -705,8 +731,20 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
           return "Total";
         }
 
-        return params.value;
-      }
+        // use the grouped column's valueFormatter output when available
+        if (params.valueFormatted != null && params.valueFormatted !== '') {
+          return params.valueFormatted;
+        }
+
+        // fallback: convert YYYY-MM-DD to DD/MM/YYYY explicitly
+        const v = params.value;
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+          const [y, m, d] = v.split('-');
+          return `${d}/${m}/${y}`;
+        }
+
+        return v != null ? String(v) : '';
+      },
     }
   };
 
@@ -765,7 +803,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
                 // console.log(userdetails?.adAccounts[revenuePartnerNameToPassToReports]?.find(each => each.accountNumber === accountNumberToPassToReports)?.accountName);
                 // Convert data to query string
                 const queryString = new URLSearchParams(data).toString();
-                const url = `/Reports?${queryString}`;
+                const url = `/reports?${queryString}`;
 
                 // Open the URL in a new tab
                 window.open(url, '_blank', 'noopener,noreferrer');
@@ -796,7 +834,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
       };
 
       const queryString = new URLSearchParams(data).toString();
-      const url = `/Reports?${queryString}`;
+      const url = `/reports?${queryString}`;
 
       return (
         <span
@@ -868,7 +906,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
 
                 // Convert data to query string
                 const queryString = new URLSearchParams(data).toString();
-                const url = `/Reports?${queryString}`;
+                const url = `/reports?${queryString}`;
 
                 // Open the URL in a new tab
                 window.open(url, '_blank', 'noopener,noreferrer');
@@ -952,7 +990,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
 
                 // // Convert data to query string
                 // const queryString = new URLSearchParams(data).toString();
-                const url = `/DailyAndCampaignHistory/CampaignHistory/${campaignName}-${accountNumberToPassToReports}-${time}-${collectionName}`;
+                const url = `/daily/campaignhistory?id=${campaignName}&account=${accountNumberToPassToReports}&time=${time}&collection=${collectionName}`;
                 // console.log(url);
 
                 // Open the URL in a new tab
@@ -1010,7 +1048,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
       };
 
       const queryString = new URLSearchParams(data).toString();
-      const url = `/Reports?${queryString}`;
+      const url = `/reports?${queryString}`;
 
       return (
         <span
@@ -1059,7 +1097,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
         accountName: userData[revenuePartnerNameToPassToReports]?.find(each => each.accountNumber === accountNumberToPassToReports)?.accountName
       };
       const queryString = new URLSearchParams(data).toString();
-      const url = `/Reports?${queryString}`;
+      const url = `/reports?${queryString}`;
 
       // Open the URL in a new tab
       window.open(url, '_blank', 'noopener,noreferrer');
@@ -1447,7 +1485,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
               />)}
             </Col>
             <Col>
-              <ReloadButton refreshUsers={refreshUsers} height={"23px"} width={"23px"} />
+              <ReloadButton refreshUsers={refreshUsers} height={"23px"} width={"23px"} onClick={refreshUsers} />
             </Col>
           </Row>
 

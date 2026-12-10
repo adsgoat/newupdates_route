@@ -2,7 +2,7 @@
 import axios from "axios";
 import moment from 'moment-timezone';
 import React, { useMemo, useState, useEffect, useRef } from "react";
-import { App, Tooltip, Switch, Modal, Input, Button, Row, Col, Space, Typography, Badge, Spin } from "antd";
+import { App, Tooltip, Switch, Modal, Input, Button, Row, Col, Space, Typography, Badge, Spin, Grid } from "antd";
 import { EditOutlined, GlobalOutlined, NumberOutlined, FilterOutlined, DownOutlined, InfoCircleOutlined, DownloadOutlined, PushpinOutlined, PlusOutlined } from "@ant-design/icons"
 import GridLoading from "@/components/common/skeletonloading";
 import { newtworkCollections, selectTimezone } from "../livereports/networksandtimezones";
@@ -14,8 +14,9 @@ import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
 import { RxSwitch } from "react-icons/rx";
 const { Text } = Typography;
-
-export default function HourlyTable({ theme, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, Camapignlevelstatus, campaignComments, activeTab, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, userdetails }) {
+const { useBreakpoint } = Grid;
+export default function HourlyTable({ theme, userData, updatedRevenuePartner, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, userColumnStructure, Camapignlevelstatus, campaignComments, activeTab, handleColumnMove, getMainMenuItems, customColumns, taxDetails, refreshTabs, userdetails, }) {
+    const screens = useBreakpoint();
     const { message } = App.useApp();
     const [loading, setLoading] = useState(true);
     const [dataLoader, setDataLoader] = useState(false);
@@ -627,120 +628,126 @@ export default function HourlyTable({ theme, userData, updatedRevenuePartner, up
                     className="header-row"
                     style={{
                         width: "100%", display: "flex", alignItems: "center", flexWrap: "nowrap",
-                        background: theme === "dark" ? "#4d4d4d" : "white", padding: "2px 5px 2px 5px"
+                        background: theme === "dark" ? "#4d4d4d" : "white", padding: "2px 5px 2px 5px",
+                        flexDirection: screens.xs ? "column" : "row", justifyContent: screens.xs ? "-moz-initial" : "space-between"
                     }}
                 >
-                    <Col style={{ flex: ".2 1 auto" }}>
-                        <Space align="center">
-                            <div className="blinking-circle-1" />
-                            <Text style={{ paddingLeft: 3, fontSize: 12, color }}>
-                                Live
-                            </Text>
-                        </Space>
-                    </Col>
+                    <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", width: "100%" }}>
+                        <Col style={{ flex: ".2 1 auto" }}>
+                            <Space align="center">
+                                <div className="blinking-circle-1" />
+                                <Text style={{ paddingLeft: 3, fontSize: 12, color }}>
+                                    Live
+                                </Text>
+                            </Space>
+                        </Col>
 
-                    <Col style={{ flex: "1 1 auto" }}>
-                        {multiple ? (
+                        <Col style={{ flex: "1 1 auto" }}>
+                            {multiple ? (
+                                <Tooltip
+                                    title={accountTip("id")}
+                                    styles={{
+                                        container: {
+                                            maxWidth: 320,
+                                            background: theme === "dark" ? "#1f1f1f" : "#fff",
+                                            color
+                                        },
+                                    }}
+                                >
+                                    <Badge count={updatedAccountsValue.length} size="small">
+                                        <NumberOutlined style={{ ...icon, color: theme === "dark" ? "#9ad" : "grey" }} />
+                                    </Badge>
+                                </Tooltip>
+                            ) : (
+                                <Text style={{ color, fontSize: 12 }}>Id: {updatedAccountsValue[0] ?? "-"}</Text>
+                            )}
+                        </Col>
+
+                        <Col style={{ flex: "1 1 auto" }}>
+                            {!multiple && (
+                                <Text style={{ color, fontSize: 12 }}>
+                                    Name: {accountMap.get(updatedAccountsValue[0])?.accountName ?? "-"}
+                                </Text>
+                            )}
+                        </Col>
+
+                        <Col style={{ flex: "1 1 auto" }}>
+                            {multiple ? (
+                                <Tooltip
+                                    title={accountTip("tz")}
+                                    styles={{
+                                        container: { maxWidth: 320, background: theme === "dark" ? "#1f1f1f" : "#fff", color },
+                                    }}
+                                >
+                                    <Badge count={updatedAccountsValue.length} size="small">
+                                        <GlobalOutlined style={{ ...icon, color: theme === "dark" ? "#9ad" : "grey" }} />
+                                    </Badge>
+                                </Tooltip>
+                            ) : (
+                                <Text style={{ color, fontSize: 12 }}>
+                                    Time zone: {updatedTime ?? "-"}
+                                </Text>
+                            )}
+                        </Col>
+
+                        <Col xs={24} sm={24} md={8} style={{ flex: '1 1 auto' }}>
+                            <Text style={{ color: theme === "dark" && "white", fontSize: 12 }}>F/N Hour: {maxHour.current}:00 / {maxNetworkHour.current}:00</Text>
+                        </Col>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", width: "100%", justifyContent: screens.xs ? "-moz-initial" : "flex-end", marginTop: screens.xs && 8 }}>
+                        <Col>
+                            <Switch
+                                checked={showAllHours}
+                                onChange={(checked) => setShowAllHours(checked)}
+                                checkedChildren="Revenue"
+                                unCheckedChildren="Spend"
+                                style={{
+                                    backgroundColor: showAllHours ? "#91c25f" : undefined
+                                }}
+                            />
+                        </Col>
+
+                        <Col style={{ margin: "0px 16px 0px 16px" }}>
                             <Tooltip
-                                title={accountTip("id")}
+                                title={
+                                    <div style={{ fontSize: 13 }}>
+                                        <div>Fb status: {fbCron.current?.toLowerCase()}</div>
+                                        <div>Rev status: {revenueCron.current?.toLowerCase()}</div>
+                                        <div>Cron status: {cronStatus.current?.toLowerCase()}</div>
+                                    </div>
+                                }
                                 styles={{
                                     container: {
-                                        maxWidth: 320,
-                                        background: theme === "dark" ? "#1f1f1f" : "#fff",
-                                        color
+                                        background: theme === "dark" ? "#111" : "#fff",
+                                        color, border: "1px solid #ccc", borderRadius: 6
                                     },
                                 }}
                             >
-                                <Badge count={updatedAccountsValue.length} size="small">
-                                    <NumberOutlined style={{ ...icon, color: theme === "dark" ? "#9ad" : "grey" }} />
-                                </Badge>
+                                <InfoCircleOutlined style={{ fontSize: 18, cursor: "pointer", color: "#91C25F" }} />
                             </Tooltip>
-                        ) : (
-                            <Text style={{ color, fontSize: 12 }}>Id: {updatedAccountsValue[0] ?? "-"}</Text>
-                        )}
-                    </Col>
+                        </Col>
 
-                    <Col style={{ flex: "1 1 auto" }}>
-                        {!multiple && (
-                            <Text style={{ color, fontSize: 12 }}>
-                                Name: {accountMap.get(updatedAccountsValue[0])?.accountName ?? "-"}
-                            </Text>
-                        )}
-                    </Col>
-
-                    <Col style={{ flex: "1 1 auto" }}>
-                        {multiple ? (
-                            <Tooltip
-                                title={accountTip("tz")}
-                                styles={{
-                                    container: { maxWidth: 320, background: theme === "dark" ? "#1f1f1f" : "#fff", color },
+                        <Col>
+                            <Button
+                                type="primary"
+                                style={{
+                                    background: "#91C25F",
+                                    border: 0,
+                                    color: "black",
+                                    height: 25,
+                                    fontSize: 12
                                 }}
-                            >
-                                <Badge count={updatedAccountsValue.length} size="small">
-                                    <GlobalOutlined style={{ ...icon, color: theme === "dark" ? "#9ad" : "grey" }} />
-                                </Badge>
-                            </Tooltip>
-                        ) : (
-                            <Text style={{ color, fontSize: 12 }}>
-                                Time zone: {updatedTime ?? "-"}
-                            </Text>
-                        )}
-                    </Col>
+                                icon={<DownloadOutlined />}
+                                onClick={onBtExport}
+                            />
+                        </Col>
+                    </div>
 
-                    <Col xs={24} sm={24} md={8} style={{ flex: '1 1 auto' }}>
-                        <Text style={{ color: theme === "dark" && "white", fontSize: 12 }}>F/N Hour: {maxHour.current}:00 / {maxNetworkHour.current}:00</Text>
-                    </Col>
-                    <Col>
-                        <Switch
-                            checked={showAllHours}
-                            onChange={(checked) => setShowAllHours(checked)}
-                            checkedChildren="Revenue"
-                            unCheckedChildren="Spend"
-                            style={{
-                                backgroundColor: showAllHours ? "#91c25f" : undefined
-                            }}
-                        />
-                    </Col>
-
-                    <Col style={{ margin: "0px 16px 0px 16px" }}>
-                        <Tooltip
-                            title={
-                                <div style={{ fontSize: 13 }}>
-                                    <div>Fb status: {fbCron.current?.toLowerCase()}</div>
-                                    <div>Rev status: {revenueCron.current?.toLowerCase()}</div>
-                                    <div>Cron status: {cronStatus.current?.toLowerCase()}</div>
-                                </div>
-                            }
-                            styles={{
-                                container: {
-                                    background: theme === "dark" ? "#111" : "#fff",
-                                    color, border: "1px solid #ccc", borderRadius: 6
-                                },
-                            }}
-                        >
-                            <InfoCircleOutlined style={{ fontSize: 18, cursor: "pointer", color: "#91C25F" }} />
-                        </Tooltip>
-                    </Col>
-
-                    <Col>
-                        <Button
-                            type="primary"
-                            style={{
-                                background: "#91C25F",
-                                border: 0,
-                                color: "black",
-                                height: 25,
-                                fontSize: 12
-                            }}
-                            icon={<DownloadOutlined />}
-                            onClick={onBtExport}
-                        />
-                    </Col>
                 </Row>
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: 400,
+                        height: (screens.xs) ? 450 : 400,
                         // flex: 1,
                         // minHeight: 0,
                         // height: "calc(100% - 60px)",

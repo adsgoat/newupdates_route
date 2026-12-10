@@ -3,7 +3,16 @@ import MainLayout from "@/layouts/MainLayout";
 import getSessionEmailByAuth from "@/lib/sessionemailbyauth";
 import getRedisClient from "@/lib/redis";
 import { App } from "antd";
-export default async function ReportsPageLayout() {
+export default async function ReportsPageLayout({ searchParams }) {
+  const { network, accountNumber, time, startDate, endDate, accountName } = await searchParams;
+  const dataFromDashboard = {
+    network: network,
+    accountNumber: accountNumber ? [accountNumber] : null,
+    time: time,
+    startDate: startDate,
+    endDate: endDate,
+    accountName: accountName
+  }
   const client = await getRedisClient();
   const email = await getSessionEmailByAuth();
   // const token = (await cookies()).get("auth_token")?.value;
@@ -15,7 +24,12 @@ export default async function ReportsPageLayout() {
   return (
     <MainLayout>
       <App>
-        <ReportsPage userData={userData} cache={JSON.parse(reportsCache)} userdetails={userdetails} />
+        <ReportsPage
+          userData={userData}
+          cache={JSON.parse(reportsCache)}
+          userdetails={userdetails}
+          dataFromDashboard={dataFromDashboard}
+        />
       </App>
     </MainLayout>
   );

@@ -310,7 +310,7 @@ const NetworksTab = ({
 
                 {/* LEFT FILTERS */}
                 <Col
-                    xs={24} sm={24} md={18} lg={19} xl={20}
+                    xs={24} sm={24} md={16} lg={17} xl={18}
                 >
                     <Row gutter={[8, 8]}
                         align="bottom">
@@ -345,7 +345,7 @@ const NetworksTab = ({
                         </Col>
 
                         {/* NETWORK */}
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5}>
+                        <Col xs={16} sm={12} md={8} lg={6} xl={5}>
                             <span
                                 style={{
                                     color: "#B4B4B4",
@@ -375,7 +375,7 @@ const NetworksTab = ({
                         </Col>
 
                         {/* STATUS */}
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5}>
+                        <Col xs={8} sm={12} md={8} lg={6} xl={5}>
                             <span
                                 style={{
                                     color: "#B4B4B4",
@@ -404,7 +404,7 @@ const NetworksTab = ({
                         </Col>
 
                         {/* TOTAL RECORDS */}
-                        <Col xs={24}
+                        {/* <Col xs={24}
                             sm={12}
                             md={8}
                             lg={6}
@@ -422,12 +422,25 @@ const NetworksTab = ({
                                 Total.no Of records{" "}
                                 {networkFilteredData.length}
                             </div>
-                        </Col>
+                        </Col> */}
                     </Row>
                 </Col>
 
                 {/* RIGHT SIDE */}
-                <Col style={{ marginTop: "2%" }}>
+                <Col xs={24} sm={24} md={8} lg={7} xl={6} style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+                    <div
+                        style={{
+                            marginLeft: "0px",
+                            color:
+                                theme === "dark"
+                                    ? "#fff"
+                                    : "#333",
+                            fontSize: 12
+                        }}
+                    >
+                        Total.no Of records{" "}
+                        {networkFilteredData.length}
+                    </div>
                     <ReloadButton
                         width={26}
                         height={25}
