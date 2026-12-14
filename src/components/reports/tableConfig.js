@@ -129,7 +129,7 @@ const TableConfig = ({ theme, userData, leafCampaigns, updatedAccountsValue, upd
                     )}
                 </Col>
 
-                <Col style={{ flex: "1 1 auto" }}>
+                <Col style={{ flex: "1 1 auto", textAlign: "center" }}>
                     {multiple ? (
                         <Tooltip
                             title={accountTip("id")}

@@ -3,12 +3,13 @@ import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import axios from 'axios';
 import React from 'react';
+import { useSelector } from "react-redux";
 import moment from 'moment-timezone';
 import { Button, Result } from 'antd';
 import { SmileOutlined } from '@ant-design/icons';
 import { DomainColumnDefs } from "../columndefs/page"
 import GridLoading from '@/components/common/skeletonloading';
-import { newtworkCollections } from "../dailyreports/networksandtimezones";
+// import { newtworkCollections } from "../dailyreports/networksandtimezones";
 import 'antd/dist/reset.css';
 import 'ag-grid-enterprise';
 import "ag-grid-community/styles/ag-grid.css";
@@ -25,6 +26,8 @@ const DomainReports = ({ theme, activeTab, userData, updatedRevenuePartner, upda
     const [isLoading, setLoading] = useState(true);
 
     const lastDomainFetch = useRef(null);
+    const collections = useSelector((state) => state.collections.items);
+    const { newtworkCollections } = collections.live;
 
     function groupAndCalculateProfit(data) {
         const groupedData = data.reduce((acc, item) => {
@@ -164,7 +167,7 @@ const DomainReports = ({ theme, activeTab, userData, updatedRevenuePartner, upda
         const pinnedNode = api.getPinnedBottomRow(0);
 
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
 
@@ -375,7 +378,7 @@ const DomainReports = ({ theme, activeTab, userData, updatedRevenuePartner, upda
         functionCall1();
     }, [activeTab, updatedAccountsValue, updatedStartDate, updatedEndDate, updatedTime, refreshTabs]);
     return (
-        <div style={{ height: "100%", marginBottom: '20px' }}>
+        <div style={{ height: "100%", marginBottom: '15px', marginTop: (screens.xs) && 5 }}>
             <div style={contentStyle}>
                 {isLoading && (
                     <div style={{ height: 400, backgroundColor: theme === "dark" ? "#000" : "#e6e6e6" }}>

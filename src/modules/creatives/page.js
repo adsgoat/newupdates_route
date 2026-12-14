@@ -42,14 +42,25 @@ const FabricCanvas = dynamic(
 );
 const { useBreakpoint } = Grid;
 export default function CreativesPage({ email, userData, userPermissions, auth, username, route, onSubmitSelectedImages }) {
-
+  const networks = Object.keys(userData);
   // theme states
   const theme = useSelector((state) => state.theme.mode);
   const screens = useBreakpoint();
+  const transformData = (data) => {
+    return Object.fromEntries(
+      Object.entries(data).map(([key, value]) => {
+        if (Array.isArray(value) && value.length > 0 && typeof value[0] === 'object') {
+          return [key, value.map(obj => ({ accountNumber: obj.accountNumber, accountName: obj.accountName, status: obj.status, }))];
+        }
+        return [key, value];
+      })
+    );
+  };
+  const transformedData = transformData(userData);
 
   // Project & Account Selection
-  const [firstSelectValues, setFirstSelectValues] = useState([]);
-  const [filteredAccounts, setFilteredAccounts] = useState([]);
+  const [firstSelectValues, setFirstSelectValues] = useState(networks[0]);
+  const [filteredAccounts, setFilteredAccounts] = useState(transformedData[networks[0]] || []);
   const [selectedAccount, setSelectedAccount] = useState("");
 
   //date states
@@ -488,17 +499,7 @@ export default function CreativesPage({ email, userData, userPermissions, auth, 
     clearSearch,
   } = useSearch(displayItems);
   // userdata formating function to convert array of objects to array of accountNumbers
-  const transformData = (data) => {
-    return Object.fromEntries(
-      Object.entries(data).map(([key, value]) => {
-        if (Array.isArray(value) && value.length > 0 && typeof value[0] === 'object') {
-          return [key, value.map(obj => ({ accountNumber: obj.accountNumber, accountName: obj.accountName, status: obj.status, }))];
-        }
-        return [key, value];
-      })
-    );
-  };
-  const transformedData = transformData(userData);
+
 
   //  project selection change handler
   const handleFirstSelectChange = (project) => {

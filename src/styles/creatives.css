@@ -306,3 +306,14 @@
         border-radius: 0;
     }
 }
+.account-dropdown-light .ant-select-item-option,
+.account-dropdown-dark .ant-select-item-option {
+    height: auto !important;
+    min-height: 0 !important;
+}
+.account-dropdown-light .ant-select-item-option-content,
+.account-dropdown-dark .ant-select-item-option-content {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}

@@ -7,7 +7,7 @@ import React from 'react';
 // import { SmileOutlined } from '@ant-design/icons';
 import { CountryColumnDefs } from "../columndefs/page"
 import GridLoading from '@/components/common/skeletonloading';
-import { newtworkCollections } from "../livereports/networksandtimezones";
+// import { newtworkCollections } from "../livereports/networksandtimezones";
 import 'antd/dist/reset.css';
 import "@/lib/agGridSetup";
 import "ag-grid-community/styles/ag-grid.css";
@@ -93,7 +93,7 @@ const CountryReports = ({ theme, activeTab, userData, updatedRevenuePartner, upd
         });
         const pinnedNode = api.getPinnedBottomRow(0);
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
         if (!rows.length) {
