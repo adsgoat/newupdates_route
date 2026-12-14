@@ -1,7 +1,7 @@
 import "server-only";
 import getRedisClient from "@/lib/redis";
 import getSessionEmailByAuth from "@/lib/sessionemailbyauth";
-import GetNetworksData from "@/services/creatives/getNetWorksData";
+import GetNetworksAndNetworkCollections from "@/services/topbar/networksandnetworkcollections";
 import { unstable_rethrow } from "next/navigation";
 
 export async function getNetworks() {
@@ -10,8 +10,11 @@ export async function getNetworks() {
     const token = await client.get(`auth_token_${email}`);
     if (!token) return null; 
     try {
-        const data = await GetNetworksData(token);
-        return Array.isArray(data) ? data : [];
+        const data = await GetNetworksAndNetworkCollections(token);
+        return {
+            networks: data.networks || [],
+            collections: data.collections || [],
+        };
     } catch (err) {
         unstable_rethrow(err); // lets Next's DYNAMIC_SERVER_USAGE pass through
         console.error("getNetworks failed:", err);

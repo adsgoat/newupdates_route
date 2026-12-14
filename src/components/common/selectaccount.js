@@ -6,6 +6,18 @@ export default function SelectAccounts({ filteredAccounts, value, setValue, them
     const [searchValue, setSearchValue] = useState("");
     const isSearching = searchValue.trim().length > 0;
     // console.log(filteredAccounts);
+    const activeValues = (filteredAccounts || [])
+        .filter((acc) => acc.status === "Active")
+        .map((acc) => String(acc.accountNumber));
+
+    const handleChange = (val, _labels, extra) => {
+        // "All Accounts" checkbox ticked -> select only Active accounts
+        if (extra?.triggerValue === "all" && extra?.checked) {
+            setValue(activeValues);
+        } else {
+            setValue(val);
+        }
+    };
     const treeData = [
         {
             title: (
@@ -129,7 +141,8 @@ export default function SelectAccounts({ filteredAccounts, value, setValue, them
                 },
             }}
             value={value}
-            onChange={setValue}
+            // onChange={setValue}
+            onChange={handleChange}   // was: onChange={setValue}
             treeCheckable
             // placeholder="Select Accounts"
             placeholder={

@@ -34,7 +34,7 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  const [mode, networks, topbarData] = await Promise.all([getTheme(), getNetworks(), getTopbarData()]);
+  const [mode, { networks, collections }, topbarData] = await Promise.all([getTheme(), getNetworks(), getTopbarData()]);
   return (
     <html
       lang="en"
@@ -52,6 +52,7 @@ export default async function RootLayout({ children }) {
           preloadedState={{
             theme: { mode },
             networks: { items: networks },
+            collections: { items: collections }, // new key
             ...toTopbarPreloadedState(topbarData),   // ← added
           }}
         >

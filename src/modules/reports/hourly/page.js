@@ -1,11 +1,12 @@
 "use client";
 import axios from "axios";
 import moment from 'moment-timezone';
+import { useSelector } from "react-redux";
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { App, Tooltip, Switch, Modal, Input, Button, Row, Col, Space, Typography, Badge, Spin, Grid } from "antd";
 import { EditOutlined, GlobalOutlined, NumberOutlined, FilterOutlined, DownOutlined, InfoCircleOutlined, DownloadOutlined, PushpinOutlined, PlusOutlined } from "@ant-design/icons"
 import GridLoading from "@/components/common/skeletonloading";
-import { newtworkCollections, selectTimezone } from "../livereports/networksandtimezones";
+// import { newtworkCollections, selectTimezone } from "../livereports/networksandtimezones";
 import { columnDefsHourly } from "../columndefs/page";
 import ReusableAgGrid from "@/components/reports/insights";
 import TableConfig from "@/components/reports/tableConfig"
@@ -33,6 +34,8 @@ export default function HourlyTable({ theme, userData, updatedRevenuePartner, up
     const apiClient = axios;
     const [latestHour, setLatestHour] = useState(0);
     const [showAllHours, setShowAllHours] = useState(false);
+    const collections = useSelector((state) => state.collections.items);
+    const { newtworkCollections } = collections.live;
 
     const onGridReady = ({ api }) => {
         gridRef.current = { api };
@@ -187,7 +190,7 @@ export default function HourlyTable({ theme, userData, updatedRevenuePartner, up
         const pinnedNode = api.getPinnedBottomRow(0);
 
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
 
@@ -616,6 +619,7 @@ export default function HourlyTable({ theme, userData, updatedRevenuePartner, up
                 minHeight: 0,
                 display: "flex",
                 flexDirection: "column",
+                marginTop: (screens.xs) && 5
             }}
         >
             {loading && (
@@ -747,7 +751,7 @@ export default function HourlyTable({ theme, userData, updatedRevenuePartner, up
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: (screens.xs) ? 450 : 400,
+                        height: (screens.xs) ? 442 : 400,
                         // flex: 1,
                         // minHeight: 0,
                         // height: "calc(100% - 60px)",
