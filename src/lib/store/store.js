@@ -36,7 +36,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import themeReducer from './themeslice';
 import networksReducer from './networkslice';
-
+import collections from './collectionsSlice'; // new
 import notificationsReducer from './topbar/notificationsslice';
 import notificationSoundReducer from './topbar/notificationsoundslice';
 import stickyNotesReducer from './topbar/stickynotesslice';
@@ -46,6 +46,7 @@ import profileImageReducer from './topbar/profileimageslice';
 const rootReducer = combineReducers({
   theme: themeReducer,
   networks: networksReducer,
+  collections: collections,
   notifications: notificationsReducer,
   notificationSound: notificationSoundReducer,
   stickyNotes: stickyNotesReducer,

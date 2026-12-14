@@ -17,20 +17,38 @@ export default function SelectAccountSingle({
         value: account.accountNumber,
         accountname: account.accountName,
         label: (
+            // <div
+            //     style={{
+            //         display: "flex",
+            //         justifyContent: "space-between",
+            //         alignItems: "center",
+            //         width: "100%",
+            //         padding: "5px 0",
+            //     }}
+            // >
+            //     <div
+            //         style={{
+            //             display: "flex",
+            //             flexDirection: "column",
+            //             maxWidth: "75%",
+            //         }}
+            //     >
             <div
                 style={{
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
+                    gap: 10,
                     width: "100%",
-                    padding: "5px 0",
+                    padding: "2px 0",
                 }}
             >
                 <div
                     style={{
                         display: "flex",
                         flexDirection: "column",
-                        maxWidth: "75%",
+                        flex: 1,
+                        minWidth: 0,
                     }}
                 >
                     <span
@@ -49,8 +67,9 @@ export default function SelectAccountSingle({
                         className="account-name"
                         style={{
                             fontSize: 12,
-                            overflow: "hidden",
-                            whiteSpace: "nowrap",
+                            // overflow: "hidden",
+                            whiteSpace: "normal",
+                            wordBreak: "break-word",
                             textOverflow: "ellipsis",
                         }}
                     >
@@ -79,7 +98,16 @@ export default function SelectAccountSingle({
 
     return (
         <Select
-            showSearch
+            showSearch={{
+                filterOption: (input, option) => {
+                    const search = input.toLowerCase();
+                    const accountNumber = option?.value?.toString().toLowerCase() || "";
+                    const accountName = option?.accountname?.toString().toLowerCase() || "";
+
+                    return accountNumber.includes(search) || accountName.includes(search);
+                },
+            }}
+            virtual={false}
             value={value}
             onChange={onChange}
             disabled={disabled}
@@ -87,10 +115,11 @@ export default function SelectAccountSingle({
             optionLabelProp="value"
             options={options}
             style={{
-                 width: "100%",
-                height: "75%",
+                width: "100%",
+                height: "82%",
                 background: theme === "dark" ? "#333" : "#fff",
                 color: theme === "dark" ? "#fff" : "#333",
+                fontSize: 12,
             }}
             className={
                 theme === "dark"
@@ -103,21 +132,26 @@ export default function SelectAccountSingle({
                     root: theme === "dark"
                         ? "account-dropdown-dark"
                         : "account-dropdown-light",
+                    listItem: {
+                        height: "auto",
+                        minHeight: 0,
+                        padding: "4px 10px",
+                    },
                 },
             }}
 
-            filterOption={(input, option) => {
-                const accountNumber =
-                    option?.value?.toString().toLowerCase() || "";
+            // filterOption={(input, option) => {
+            //     const accountNumber =
+            //         option?.value?.toString().toLowerCase() || "";
 
-                const accountName =
-                    option?.accountname?.toString().toLowerCase() || "";
+            //     const accountName =
+            //         option?.accountname?.toString().toLowerCase() || "";
 
-                return (
-                    accountNumber.includes(input.toLowerCase()) ||
-                    accountName.includes(input.toLowerCase())
-                );
-            }}
+            //     return (
+            //         accountNumber.includes(input.toLowerCase()) ||
+            //         accountName.includes(input.toLowerCase())
+            //     );
+            // }}
 
             notFoundContent="No Accounts"
         />

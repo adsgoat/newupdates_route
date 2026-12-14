@@ -1,12 +1,13 @@
 "use client";
 import axios from "axios";
 import moment from 'moment-timezone';
+import { useSelector } from "react-redux";
 import React, { useMemo, useState, useEffect, useRef, useLayoutEffect } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { App, Tooltip, Switch, Modal, Input, Button, Spin } from "antd";
 import { EditOutlined, MessageOutlined, CopyOutlined, PictureOutlined, GlobalOutlined, LikeOutlined, CommentOutlined, ShareAltOutlined, SyncOutlined, LinkOutlined } from "@ant-design/icons"
 import GridLoading from "../../../../components/common/skeletonloading";
-import { newtworkCollectionsAdsets, selectTimezone } from "../networksandtimezones";
+// import { newtworkCollectionsAdsets, selectTimezone } from "../networksandtimezones";
 import { columnDefsObjectForAdset } from "../../columndefs/page"
 import ReusableAgGrid from "@/components/reports/insights"
 import TableConfig from "@/components/reports/tableConfig"
@@ -46,6 +47,8 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
     const maxHour = useRef();
     const maxNetworkHour = useRef();
     const apiClient = axios;
+    const collections = useSelector((state) => state.collections.items);
+    const { newtworkCollectionsAdsets } = collections.daily;
     const onGridReady = ({ api }) => {
         gridRef.current = { api };
     };
@@ -220,7 +223,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
         const pinnedNode = api.getPinnedBottomRow(0);
 
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
 
@@ -1725,6 +1728,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
         ];
         const missingCampaignIds = uniqueCampaignIds.filter(
             campaignId =>
+                campaignId !== "Mislenious" &&
                 !Camapignlevelstatus.some(
                     item => String(item.campaign_id) === campaignId
                 )
@@ -2177,7 +2181,7 @@ export default function AdsetTable({ theme, userData, updatedRevenuePartner, upd
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: (screens.xs) ? 430 : 365,
+                        height: (screens.xs) ? 412 : 365,
                         // flex: 1,
                         // minHeight: 0,
                         // height: "calc(100% - 60px)",

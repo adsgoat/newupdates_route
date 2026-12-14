@@ -18,13 +18,15 @@ import Cards from "../../components/dashboard/cards"
 import axios from 'axios';
 import { columnDefs, columnDefs1, columnDefs2, columnDefs3, columnDefs4 } from "./columndefs";
 import { groupByAccountNumberAndDate, groupByAccountNumberAndDateDataOfProfitAccounts, groupByAccountNumberAndDateDataOfLossAccounts, groupByAccountNumber, getTop5BySpend, getTop5ByRevenue, getTop5ByProfit, groupByCampaignAndDate, getCampaignsByDate, getTopFiveSpendCampaignsByDate, getTopFiveRevenueCampaignsByDate, getTopFiveProfitCampaignsByDate, getAllProfitableCampaignsByDate, getAllUnprofitableCampaignsByDate, groupDataByDomainAndAccount } from "./functions"
-import { NetworkDefaultTimezones, newtworkCollections, revenuePartnerNames, timezones, rangePresets } from "../commonfunctionsforroutes"
+import { rangePresets } from "../commonfunctionsforroutes"
 const { useBreakpoint } = Grid;
 export default function DashboardPage({ email, userData, userPermissions, auth, }) {
   const dashboardVisibility = userPermissions?.permissions?.find(item => Object.hasOwn(item, "dashboard"))?.dashboard ?? {};
   const screens = useBreakpoint();
   // const [theme, setTheme] = useState('dark');
   const theme = useSelector((state) => state.theme.mode);
+  const collections = useSelector((state) => state.collections.items);
+  const { NetworkDefaultTimezones, newtworkCollections, revenuePartnerNames, timezones } = collections.dashboard;
   const transformData = (data) => {
     return Object.fromEntries(
       Object.entries(data).map(([key, value]) => {
@@ -375,38 +377,38 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
         const splitKey = key.split('_');
 
         // Join the array back into a string for the new key
-        let newKey;
-        if (key === "Newsbreak_DA") {
-          newKey = "Newsbreak_DomainActive"
-        } else if (key === "FB_DomainActive") {
-          newKey = "Facebook_DActive_Names"
-        } else if (key === "FB_Mnet") {
-          newKey = "Facebook_Mnet_Daily"
-        } else if (key === "FB_Media") {
-          newKey = "Facebook_Media_Daily"
-        } else if (key === "FB_MnetBing") {
-          newKey = "Facebook_MnetBing_Daily"
-        } else if (key === "FB_InuvoPrism") {
-          newKey = "Facebook_InuvoPrismDaily"
-        }
-        else if (key === "FB_CodeFuel") {
-          newKey = "Facebook_CodeFuel_Daily"
-        }
-        else if (key === "FB_Predicto") {
-          newKey = "Facebook_Predicto_Daily"
-        }
-        else if (key === "FB_Affinity") {
-          newKey = "Facebook_Affinity_Daily"
-        } else if (key === "FB_Botup") {
-          newKey = "Facebook_Botup_Daily"
-        } else if (key === "Outbrain_TonicRsoc") {
-          newKey = "Outbrain_TonicRsoc"
-        } else if (key === "FB_MWG") {
-          newKey = "Facebook_Mwg_Daily"
-        } else if (key === "Taboola_Inuvoprism") {
-          newKey = "Taboola_InuvoPrismDaily"
-        }
-        else { newKey = "Facebook_" + splitKey[1]; }
+        let newKey = newtworkCollections[key] || "Facebook_" + splitKey[1];
+        // if (key === "Newsbreak_DA") {
+        //   newKey = "Newsbreak_DomainActive"
+        // } else if (key === "FB_DomainActive") {
+        //   newKey = "Facebook_DActive_Names"
+        // } else if (key === "FB_Mnet") {
+        //   newKey = "Facebook_Mnet_Daily"
+        // } else if (key === "FB_Media") {
+        //   newKey = "Facebook_Media_Daily"
+        // } else if (key === "FB_MnetBing") {
+        //   newKey = "Facebook_MnetBing_Daily"
+        // } else if (key === "FB_InuvoPrism") {
+        //   newKey = "Facebook_InuvoPrismDaily"
+        // }
+        // else if (key === "FB_CodeFuel") {
+        //   newKey = "Facebook_CodeFuel_Daily"
+        // }
+        // else if (key === "FB_Predicto") {
+        //   newKey = "Facebook_Predicto_Daily"
+        // }
+        // else if (key === "FB_Affinity") {
+        //   newKey = "Facebook_Affinity_Daily"
+        // } else if (key === "FB_Botup") {
+        //   newKey = "Facebook_Botup_Daily"
+        // } else if (key === "Outbrain_TonicRsoc") {
+        //   newKey = "Outbrain_TonicRsoc"
+        // } else if (key === "FB_MWG") {
+        //   newKey = "Facebook_Mwg_Daily"
+        // } else if (key === "Taboola_Inuvoprism") {
+        //   newKey = "Taboola_InuvoPrismDaily"
+        // }
+        // else { newKey = "Facebook_" + splitKey[1]; }
 
         // Initialize the array if the key doesn't exist
         if (!transformedObject[newKey]) {
@@ -1419,7 +1421,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
           className={`select-items ${theme === "dark" ? "select-items-dark" : "select-items-light"}`}
         >
           <Row style={{ width: '100%', display: 'flex', justifyContent: 'space-between' }}>
-            <Col xs={12} sm={10} md={10} lg={5}>
+            <Col xs={{ span: 15, order: 0 }} sm={10} md={10} lg={5}>
               <Space
                 orientation="vertical"
                 style={{
@@ -1437,7 +1439,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
                 />
               </Space>
             </Col>
-            <Col xs={15} sm={12} md={13} lg={7}>
+            <Col xs={{ span: 24, order: 2 }} sm={12} md={{ span: 13, order: 1 }} lg={7}>
               <Space
                 orientation="vertical"
                 style={{
@@ -1452,10 +1454,10 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
                 />
               </Space>
             </Col>
-            <Col xs={8} sm={7} md={6} lg={3}>
+            <Col xs={{ span: 8, order: 1 }} sm={7} md={{ span: 6, order: 2 }} lg={3}>
               <SelectTimezone time={time} timezones={timezones} onChangeTime={onChangeTime} theme={theme} />
             </Col>
-            <Col xs={20} sm={14} md={14} lg={7}>
+            <Col xs={{ span: 20, order: 3 }} sm={14} md={14} lg={7}>
               {/* Desktop */}
               {screens.md && (<SelectDateDashboard
                 rangePresets={rangePresets}
@@ -1484,7 +1486,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
                 theme={theme}
               />)}
             </Col>
-            <Col>
+            <Col order={4}>
               <ReloadButton refreshUsers={refreshUsers} height={"23px"} width={"23px"} onClick={refreshUsers} />
             </Col>
           </Row>

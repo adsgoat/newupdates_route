@@ -1,11 +1,12 @@
 "use client";
 import axios from "axios";
 import moment from 'moment-timezone';
+import { useSelector } from "react-redux";
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { App, Tooltip, Switch, Modal, Input, Button, Spin, Grid } from "antd";
 import { EditOutlined, MessageOutlined, CopyOutlined, PictureOutlined, GlobalOutlined, LikeOutlined, CommentOutlined, ShareAltOutlined } from "@ant-design/icons"
 import GridLoading from "@/components/common/skeletonloading";
-import { newtworkCollections } from "../livereports/networksandtimezones";
+// import { newtworkCollections } from "../livereports/networksandtimezones";
 import { columnDefsObjectForCampaign } from "../columndefs/page";
 import ReusableAgGrid from "@/components/reports/insights";
 import TableConfigForDayOfHour from "@/components/reports/tableConfigForDayofHour"
@@ -42,6 +43,8 @@ export default function DayOfHourTable({ theme, userData, updatedRevenuePartner,
     const maxNetworkHour = useRef();
     const lastCampaignFetch = useRef(null);
     const apiClient = axios;
+    const collections = useSelector((state) => state.collections.items);
+    const { newtworkCollections } = collections.live;
 
     const onGridReady = ({ api }) => {
         gridRef.current = { api };
@@ -196,7 +199,7 @@ export default function DayOfHourTable({ theme, userData, updatedRevenuePartner,
         const pinnedNode = api.getPinnedBottomRow(0);
 
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
 
@@ -1766,6 +1769,7 @@ export default function DayOfHourTable({ theme, userData, updatedRevenuePartner,
                 minHeight: 0,
                 display: "flex",
                 flexDirection: "column",
+                marginTop: (screens.xs) && 5
             }}
         >
             {loading && (
@@ -1804,7 +1808,7 @@ export default function DayOfHourTable({ theme, userData, updatedRevenuePartner,
                 <div
                     className={theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}
                     style={{
-                        height: screens.xs ? 410 : 375,
+                        height: screens.xs ? 405 : 375,
                         width: "100%",
                     }}
                 >

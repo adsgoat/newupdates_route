@@ -11,7 +11,7 @@ import SelectDateDashboard from "../../components/common/selectdatedashboard";
 import SelectDateSingleCalendarDashboard from "../../components/common/selectdatesinglecalendar"
 import SelectTimezone from "../../components/common/selecttimezone";
 import SubmitButton from "../../components/common/submitbutton";
-import { NetworkDefaultTimezones, newtworkCollections, revenuePartnerNames, timezones, rangePresets } from "../commonfunctionsforroutes"
+import { rangePresets } from "../commonfunctionsforroutes"
 import StoreReportsValues from "../../services/reports/storereportsvalues/page"
 import LiveReports from "./livereports/page";
 import DailyReports from "./dailyreports/page";
@@ -24,7 +24,7 @@ import CountryReports from "./countryreports/page"
 import { sanitizeNumericValue, computeRPC, computeCPCLC, computeCPL, computeNCPL, computeMargin, computeFMargin, computeROI, computeCTR, computeAggregatedRPC, computeAggregatedCPCLC, computeAggregatedNCPL, computeAggregatedCPL, computeAggregatedMargin, computeAggregatedFMargin, computeAggregatedROI, computeAggregatedCTR, cpcSpender1, customAggFunc } from "./columndefs/functions/customcolumn";
 const { useBreakpoint } = Grid;
 export default function ReportsPage({ userData, cache, userdetails, dataFromDashboard }) {
-  console.log("dataFromDashboard", dataFromDashboard);
+  // console.log("dataFromDashboard", dataFromDashboard);
   const taxDetails = Object.entries(userData).flatMap(
     ([network, accounts]) =>
       accounts.map((account) => ({
@@ -62,6 +62,8 @@ export default function ReportsPage({ userData, cache, userdetails, dataFromDash
   // const [theme, setTheme] = useState('dark');
   const theme = useSelector((state) => state.theme.mode);
   // const [networksWithStatus, setNetworksWithStatus] = useState([]);
+  const collections = useSelector((state) => state.collections.items);
+  const { NetworkDefaultTimezones, timezones } = collections.dashboard;
   const networksWithStatus = useSelector((state) => state.networks.items);
   const [userColumnStructure, setUserColumnStructure] = useState([]);
   //custom columns
@@ -785,7 +787,7 @@ export default function ReportsPage({ userData, cache, userdetails, dataFromDash
             theme={theme}
           />)}
         </Col>
-        <Col xs={{ span: 8, order: 1 }} sm={7} md={{ span: 6, order: 3}} lg={2}>
+        <Col xs={{ span: 8, order: 1 }} sm={7} md={{ span: 6, order: 3 }} lg={2}>
           <SelectTimezone time={time} timezones={timezones} onChangeTime={onChangeTime} theme={theme} />
         </Col>
         <Col xs={{ span: 2, order: 4 }} lg={{ span: 2, order: 4 }}>
@@ -806,7 +808,7 @@ export default function ReportsPage({ userData, cache, userdetails, dataFromDash
         //   padding: "1px 1px 1px 12px", marginTop: 8, borderRadius: 12, backgroundColor: theme === "dark" ? "#1E1E1E" : "#e6e6e6", boxShadow: theme === "dark" ? "0 1px 3px rgba(0,0,0,0.6)" : "0 1px 6px rgba(0,0,0,0.08)",
         // }}
         >
-          <Tabs activeKey={activeTab} onChange={handleSlideChange} items={tabItemsForAccounts} />
+          <Tabs className={`reports-main-tabs ${theme === "dark" ? "reports-dark-theme-main-tabs" : ""}`} activeKey={activeTab} onChange={handleSlideChange} items={tabItemsForAccounts} />
         </div>
       </Row>
       <Modal

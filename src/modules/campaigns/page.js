@@ -16,7 +16,7 @@ import SelectDateSingleCalendarDashboard from "../../components/common/selectdat
 import ReloadButton from "../../components/common/reloadbuttion";
 import axios from 'axios';
 import moment from 'moment-timezone';
-import { NetworkDefaultTimezones, newtworkCollections, revenuePartnerNames, timezones, rangePresets } from "../commonfunctionsforroutes"
+import { rangePresets } from "../commonfunctionsforroutes"
 import { PlusOutlined, SyncOutlined, FilterOutlined, DownOutlined } from '@ant-design/icons';
 import CreateCampaignDrawer from "./create_campaign/page"
 import CloneCampaignDrawer from "./clone_campaign/page";
@@ -41,7 +41,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
     const transformedData = transformData(userData);
     const defaultCategory = Object.keys(transformedData)[0];
     const networks = Object.keys(userData);
-    const yesterday = dayjs().subtract(1, 'days').format('YYYY-MM-DD');
+    const yesterday = dayjs().subtract(0, 'days').format('YYYY-MM-DD');
     const defaultDates = [dayjs(yesterday), dayjs(yesterday)];
     const disabledDate = (current) => {
         return current && current > dayjs().endOf('day');

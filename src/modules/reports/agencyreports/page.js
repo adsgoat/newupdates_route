@@ -3,11 +3,12 @@ import axios from 'axios';
 import { useEffect, useMemo, useState, useRef } from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import React from 'react';
+import { useSelector } from "react-redux";
 // import { Button, Result } from 'antd';
 // import { SmileOutlined } from '@ant-design/icons';
 import { BMNameColumnDefs } from "../columndefs/page"
 import GridLoading from '@/components/common/skeletonloading';
-import { newtworkCollections } from "../livereports/networksandtimezones";
+// import { newtworkCollections } from "../livereports/networksandtimezones";
 import 'antd/dist/reset.css';
 import "@/lib/agGridSetup";
 import "ag-grid-community/styles/ag-grid.css";
@@ -34,6 +35,8 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
     const [isLoading, setLoading] = useState(true);
 
     const lastAgencyFetch = useRef(null);
+    const collections = useSelector((state) => state.collections.items);
+    const { newtworkCollections } = collections.live;
 
     function groupAndCalculateBMNameAndAgency(data) {
         try {
@@ -143,7 +146,7 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
         });
         const pinnedNode = api.getPinnedBottomRow(0);
         if (!pinnedNode) {
-            console.log("Pinned row not found");
+            // console.log("Pinned row not found");
             return;
         }
         if (!rows.length) {
@@ -312,7 +315,7 @@ const AgencyAndBMNameReports = ({ theme, activeTab, userData, updatedRevenuePart
     //     , [refreshpage]);
     // console.log(BMNameData);
     return (
-        <div style={{ height: "100%", }}>
+        <div style={{ height: "100%", marginTop: (screens.xs) && 5 }}>
             <div style={contentStyle}>
                 {isLoading && (
                     <div style={{ height: 400, backgroundColor: theme === "dark" ? "#000" : "#e6e6e6" }}>
