@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Card, Switch, Tooltip, Button, Typography, Divider, Modal, Spin, Input } from "antd";
+import { useEffect, useState, useRef, } from "react";
+import { Card, Switch, Tooltip, Button, Typography, Divider, Modal, Spin, Input, Carousel } from "antd";
 import { GlobalOutlined, MoreOutlined, CheckCircleOutlined, CloseCircleOutlined, MessageOutlined, LikeOutlined, CommentOutlined, ShareAltOutlined } from "@ant-design/icons";
 import { FcRemoveImage } from "react-icons/fc";
 import axios from "axios";
@@ -12,7 +12,13 @@ const isImage = url => /\.(jpg|jpeg|png|gif|webp|avif|svg)(\?.*)?$/i.test(url ||
 
 export default function AdCard({ ad, theme = "light", adset, record, userdetails, onStatusChange, onApprove, onReject, isMediaBuyer = false }) {
     const isMobile = typeof window !== "undefined" && window.innerWidth <= 576;
-    const media = Array.isArray(ad?.filename) ? ad.filename[0]?.filename : ad?.filename;
+    // const media = Array.isArray(ad?.filename) ? ad.filename[0]?.filename : ad?.filename;
+    const mediaList = (Array.isArray(ad?.filename) ? ad.filename : [ad?.filename])
+        .map(f => (typeof f === "string" ? f : f?.filename))
+        .filter(Boolean);
+
+    const media = mediaList[0]; // still used for the header avatar
+    const mediaRef = useRef(null);
 
     const [loading, setLoading] = useState(false);
     const [approveModalOpen, setApproveModalOpen] = useState(false);
@@ -145,6 +151,39 @@ export default function AdCard({ ad, theme = "light", adset, record, userdetails
             setLoading(false);
         }
     }
+
+    const hasContent = (value) =>
+        Array.isArray(value) ? value.some(Boolean) : Boolean(value);
+
+    const renderText = (value) =>
+        Array.isArray(value)
+            ? value.filter(Boolean).map((line, i) => (
+                <div key={i}>
+                    {i + 1}. {line}
+                </div>
+            ))
+            : value;
+    const renderMedia = (url) => {
+        if (isVideo(url)) {
+            return (
+                <video
+                    controls
+                    src={url}
+                    style={{ width: "100%", height: 200, objectFit: "contain" }}
+                />
+            );
+        }
+        if (isImage(url)) {
+            return (
+                <img
+                    src={url}
+                    alt="content"
+                    style={{ width: "100%", height: 200, objectFit: "contain" }}
+                />
+            );
+        }
+        return <div style={{ textAlign: "center", padding: 50 }}>No media available</div>;
+    };
 
     return (
         <Card
@@ -281,52 +320,24 @@ export default function AdCard({ ad, theme = "light", adset, record, userdetails
             </div>
 
             {/* Media */}
-            <div
-                style={{
-                    width: "100%",
-                    height: 200,
-                }}
-            >
-                {media ? (
-                    isVideo(media) ? (
-                        <video
-                            controls
-                            style={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "contain",
-                            }}
-                        >
-                            <source src={media} type="video/mp4" />
-                        </video>
-                    ) : isImage(media) ? (
-                        <img
-                            src={media}
-                            alt="content"
-                            style={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "contain",
-                            }}
-                        />
-                    ) : (
-                        <div
-                            style={{
-                                textAlign: "center",
-                                padding: 50,
-                            }}
-                        >
-                            No media available
-                        </div>
-                    )
-                ) : (
-                    <div
-                        style={{
-                            textAlign: "center",
-                            padding: 50,
-                        }}
+            <div ref={mediaRef} style={{ width: "100%", height: 200 }}>
+                {mediaList.length > 1 ? (
+                    <Carousel
+                        arrows
+                        infinite={false}
+                        beforeChange={() =>
+                            // pause any playing video when sliding away
+                            mediaRef.current?.querySelectorAll("video").forEach(v => v.pause())
+                        }
                     >
-                        {/* No media available */}
+                        {mediaList.map((url, i) => (
+                            <div key={i}>{renderMedia(url)}</div>
+                        ))}
+                    </Carousel>
+                ) : media ? (
+                    renderMedia(media)
+                ) : (
+                    <div style={{ textAlign: "center", padding: 50 }}>
                         <FcRemoveImage fontSize={100} />
                     </div>
                 )}
@@ -334,7 +345,7 @@ export default function AdCard({ ad, theme = "light", adset, record, userdetails
 
             {/* Content */}
             <div style={{ padding: "10px 16px" }}>
-                {ad?.headline && (
+                {/* {ad?.headline && (
                     <div
                         style={{
                             fontSize: 10,
@@ -355,6 +366,29 @@ export default function AdCard({ ad, theme = "light", adset, record, userdetails
                         }}
                     >
                         {ad.Description}
+                    </div>
+                )} */}
+                {hasContent(ad?.headline) && (
+                    <div
+                        style={{
+                            fontSize: 10,
+                            fontWeight: "bold",
+                            color: theme === "dark" ? "#fff" : "#333",
+                        }}
+                    >
+                        {renderText(ad.headline)}
+                    </div>
+                )}
+
+                {hasContent(ad?.Description) && (
+                    <div
+                        style={{
+                            fontSize: 10,
+                            color: theme === "dark" ? "#aaa" : "#333",
+                            marginBottom: 5,
+                        }}
+                    >
+                        {renderText(ad.Description)}
                     </div>
                 )}
 
