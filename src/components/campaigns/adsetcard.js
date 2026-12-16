@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Card, Tooltip, Switch, Typography, Badge, Button, Modal, Spin, InputNumber } from "antd";
-import { PlusSquareOutlined, MinusSquareOutlined, EditOutlined } from "@ant-design/icons";
+import { PlusSquareOutlined, MinusSquareOutlined, EditOutlined, InfoCircleOutlined } from "@ant-design/icons";
 import axios from "axios";
 import moment from 'moment-timezone';
 import AdCard from "./adcard";
@@ -107,7 +107,24 @@ export default function AdsetCard({ record, adset, theme, userdetails }) {
                         {adset.adsetName}
                     </Text>
 
-                    <Tooltip title="Approved">
+                    <Tooltip
+                        title="Approved"
+                        styles={{
+                            container: {
+                                backgroundColor:
+                                    theme === "dark"
+                                        ? "#2b2b2b"
+                                        : "#ffffff",
+                                color:
+                                    theme === "dark"
+                                        ? "#ffffff"
+                                        : "#000000",
+                                borderRadius: 6,
+                                padding: "6px 10px",
+                                fontSize: "14px",
+                            },
+                        }}
+                    >
                         <span
                             style={{
                                 color: "#4caf50",
@@ -120,7 +137,24 @@ export default function AdsetCard({ record, adset, theme, userdetails }) {
                         </span>
                     </Tooltip>
 
-                    <Tooltip title="Rejected">
+                    <Tooltip
+                        title="Rejected"
+                        styles={{
+                            container: {
+                                backgroundColor:
+                                    theme === "dark"
+                                        ? "#2b2b2b"
+                                        : "#ffffff",
+                                color:
+                                    theme === "dark"
+                                        ? "#ffffff"
+                                        : "#000000",
+                                borderRadius: 6,
+                                padding: "6px 10px",
+                                fontSize: "14px",
+                            },
+                        }}
+                    >
                         <span
                             style={{
                                 color: "red",
@@ -133,7 +167,24 @@ export default function AdsetCard({ record, adset, theme, userdetails }) {
                         </span>
                     </Tooltip>
 
-                    <Tooltip title="Pending">
+                    <Tooltip
+                        title="Pending"
+                        styles={{
+                            container: {
+                                backgroundColor:
+                                    theme === "dark"
+                                        ? "#2b2b2b"
+                                        : "#ffffff",
+                                color:
+                                    theme === "dark"
+                                        ? "#ffffff"
+                                        : "#000000",
+                                borderRadius: 6,
+                                padding: "6px 10px",
+                                fontSize: "14px",
+                            },
+                        }}
+                    >
                         <span
                             className="blinking-campaigns"
                             style={{
@@ -146,6 +197,33 @@ export default function AdsetCard({ record, adset, theme, userdetails }) {
                         </span>
                     </Tooltip>
                 </div>
+
+                {Array.isArray(adset?.ads?.[0]?.filename) && (
+                    <Tooltip
+                        title="This ad set belongs to dynamic ads"
+                        styles={{
+                            container: {
+                                backgroundColor:
+                                    theme === "dark"
+                                        ? "#2b2b2b"
+                                        : "#ffffff",
+                                color:
+                                    theme === "dark"
+                                        ? "#ffffff"
+                                        : "#000000",
+                                borderRadius: 6,
+                                padding: "6px 10px",
+                                fontSize: "14px",
+                            },
+                        }}
+                    >
+                        <Button
+                            type="text"
+                            size="small"
+                            icon={<InfoCircleOutlined style={{ color: theme === "dark" ? "white" : "black", fontSize: 12 }} />}
+                        />
+                    </Tooltip>
+                )}
 
                 <Switch
                     size="small"

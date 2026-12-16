@@ -741,7 +741,7 @@ const CampaignCard = ({ record, theme, selectedCampaigns, setSelectedCampaigns, 
                                                         items={[
                                                             record?.createdDate && {
                                                                 title: (
-                                                                    <b style={{color: theme === "dark" ? "white" : "transparent"}}>
+                                                                    <b style={{color: theme === "dark" ? "white" : "black"}}>
                                                                         Campaign Created
                                                                     </b>
                                                                 ),

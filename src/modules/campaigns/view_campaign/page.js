@@ -617,7 +617,7 @@ const ViewCampaignDrawer = ({
                     // marginTop: 10,
                     border: "1px solid #e5e7eb",
                     borderRadius: 10,
-                    backgroundColor: theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)"
+                    backgroundColor: theme === "dark" ? "#333" : "white"
                 }
             },
             children: (
@@ -966,7 +966,7 @@ const ViewCampaignDrawer = ({
                                                                 border: "1px solid #e5e7eb",
                                                                 borderRadius: 8,
                                                                 backgroundColor:
-                                                                    theme === "dark" ? "#333" : "rgba(251, 252, 252, 0.93)"
+                                                                    theme === "dark" ? "#333" : "white"
                                                             }
                                                         },
                                                         children: (
