@@ -598,17 +598,17 @@ const EditCampaignDrawer = ({
                 username = "default-user",
             } = accountData;
 
-            const authToken = localStorage.getItem("token");
+            // const authToken = localStorage.getItem("token");
 
-            if (!authToken) {
-                throw new Error("Authentication token not found");
-            }
+            // if (!authToken) {
+            //     throw new Error("Authentication token not found");
+            // }
 
             // const uploadEndpoint =
             //     "https://app.com/creatives/userfiles/uploaduserfiles";
 
             const getAuthHeaders = () => ({
-                Authorization: authToken,
+                // Authorization: authToken,
                 username,
             });
 
@@ -773,34 +773,50 @@ const EditCampaignDrawer = ({
                                 : ""
                         );
 
+                    // if (existingUrl) {
+                    //     const fileUrl = new URL(
+                    //         "https://app.vyaktimetrics.com/creatives/userfiles/s3"
+                    //     );
+
+                    //     fileUrl.searchParams.set(
+                    //         "s3Url",
+                    //         existingUrl
+                    //     );
+
+                    //     const response = await retryApi(async () => {
+                    //         const result = await fetch(fileUrl, {
+                    //             headers: {
+                    //                 Authorization: authToken,
+                    //             },
+                    //         });
+
+                    //         if (!result.ok) {
+                    //             throw new Error(
+                    //                 `Failed to fetch S3 file (${result.status})`
+                    //             );
+                    //         }
+
+                    //         return result;
+                    //     });
+
+                    //     fileBlob = await response.blob();
+                    // } 
                     if (existingUrl) {
-                        const fileUrl = new URL(
-                            "https://app.vyaktimetrics.com/creatives/userfiles/s3"
-                        );
-
-                        fileUrl.searchParams.set(
-                            "s3Url",
-                            existingUrl
-                        );
-
                         const response = await retryApi(async () => {
-                            const result = await fetch(fileUrl, {
-                                headers: {
-                                    Authorization: authToken,
-                                },
-                            });
+                            const result = await fetch(
+                                `/api/campaigns/s3-file?url=${encodeURIComponent(existingUrl)}`
+                            );
 
                             if (!result.ok) {
-                                throw new Error(
-                                    `Failed to fetch S3 file (${result.status})`
-                                );
+                                throw new Error(`Failed to fetch S3 file (${result.status})`);
                             }
 
                             return result;
                         });
 
                         fileBlob = await response.blob();
-                    } else {
+                    }
+                    else {
                         const originalFile = file?.originFileObj;
 
                         if (
@@ -2436,7 +2452,7 @@ const EditCampaignDrawer = ({
                     // marginTop: 10,
                     border: "1px solid #e5e7eb",
                     borderRadius: 10,
-                    backgroundColor: theme === "dark" ? "#333" : "rgba(237, 241, 238, 0.93)"
+                    backgroundColor: theme === "dark" ? "#333" : "white"
                 }
             },
             children: (
@@ -2785,7 +2801,7 @@ const EditCampaignDrawer = ({
                                                                 border: "1px solid #e5e7eb",
                                                                 borderRadius: 8,
                                                                 backgroundColor:
-                                                                    theme === "dark" ? "#333" : "rgba(251, 252, 252, 0.93)"
+                                                                    theme === "dark" ? "#333" : "white"
                                                             }
                                                         },
                                                         children: (

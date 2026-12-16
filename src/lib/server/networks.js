@@ -11,7 +11,6 @@ export async function getNetworks() {
     if (!token) return { networks: [], collections: {} };
     try {
         const data = await GetNetworksAndNetworkCollections(token);
-        console.log("getNetworks data:", data);
         return {
             networks: data.networks || [],
             collections: data.collections || [],

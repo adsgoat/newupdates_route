@@ -26,6 +26,7 @@ import CampaignCard from "@/components/campaigns/campaigncard";
 const { Text } = Typography;
 const { useBreakpoint } = Grid;
 export default function CampaignsModule({ email, userData, userPermissions, auth, userdetails }) {
+    const screens = useBreakpoint();
     const isMobile = typeof window !== "undefined" && window.innerWidth <= 500;
     const transformData = (data) => {
         return Object.fromEntries(
@@ -524,7 +525,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                     </Space>
                 </Col>
                 <Col className="date-col" xs={18} sm={7} md={6} lg={4}>
-                    <SelectDateDashboard
+                    {screens.md && (<SelectDateDashboard
                         rangePresets={rangePresets}
                         selectedDates={selectedDates}
                         handleChangeDates={handleChangeDates}
@@ -535,7 +536,19 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                         onClickCloseButton={onClickCloseButton}
                         theme={theme}
                         route="reports"
-                    /></Col>
+                    />)}
+                    {!screens.md && (<SelectDateSingleCalendarDashboard
+                        rangePresets={rangePresets}
+                        selectedDates={selectedDates}
+                        handleChangeDates={handleChangeDates}
+                        isPickerOpen={isPickerOpen}
+                        handleOpenChange={handleOpenChange}
+                        setIsPickerOpen={setIsPickerOpen}
+                        disabledDate={disabledDate}
+                        onClickCloseButton={onClickCloseButton}
+                        theme={theme}
+                    />)}
+                </Col>
                 <Col>
                     <SubmitButton height={23} width={55} text="Apply" textSize="12px" onClick={OnClickSubmit} />
                 </Col>
@@ -583,7 +596,7 @@ export default function CampaignsModule({ email, userData, userPermissions, auth
                         // onChange={handleSearchChange}
                         // onPressEnter={handleSearchSubmit}
                         // className={`campaigns-input ${theme === "dark" ? "custom-input-dark-campaign" : "custom-input-light-campaign"}`}
-                        className={`inputatInsideTable custom-input-${theme ==="dark" ? "dark" : "light"}`}
+                        className={`inputatInsideTable custom-input-${theme === "dark" ? "dark" : "light"}`}
                         style={{
                             width: "150px",
                             border: "1px solid #4caf50",

@@ -1484,6 +1484,7 @@ export default function DashboardPage({ email, userData, userPermissions, auth, 
                 onClickCloseButton={onClickCloseButton}
                 handleSubmit={handleSubmit}
                 theme={theme}
+                route="dashboard"
               />)}
             </Col>
             <Col order={4}>

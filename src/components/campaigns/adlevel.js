@@ -357,12 +357,16 @@ const AdLevel = ({
         { preserve: true }
     );
 
+    // console.log("watchedIsDynamicCreative:", watchedIsDynamicCreative);
+
     const dynamicCreativeValue = watchedIsDynamicCreative ??
         form.getFieldValue([...adsetPath, "isDynamicCreative"]);
 
     const isDynamicCreative = dynamicCreativeValue === true ||
         dynamicCreativeValue === 1 ||
         String(dynamicCreativeValue).toLowerCase() === "true";
+
+    // console.log("isDynamicCreative:", isDynamicCreative);
 
     const getCurrentAdsetName = () =>
         form.getFieldValue(["adsets", adsetIndex, "AdsetName"]) || "";
@@ -3236,7 +3240,7 @@ const AdLevel = ({
                             )}
                         </div>
 
-                        {/* <Button
+                        <Button
                             type="text"
                             danger
                             disabled={disabled || isView}
@@ -3254,7 +3258,7 @@ const AdLevel = ({
                                 style={{ color: "#39b54a" }}
                                 onClick={() => addDynamicTextOption(name)}
                             />
-                        )} */}
+                        )}
                     </div>
                 ))}
 
