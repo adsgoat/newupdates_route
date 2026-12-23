@@ -54,19 +54,36 @@ export default function useNetworks() {
         }
     }, []);
 
-    useEffect(() => {
-        const loadNetworks = async () => {
-            setLoading3(true);
+    // useEffect(() => {
+    //     const loadNetworks = async () => {
+    //         setLoading3(true);
 
-            try {
-                await fetchNetworksData();
-            } finally {
-                setLoading3(false);
-            }
-        };
+    //         try {
+    //             await fetchNetworksData();
+    //         } finally {
+    //             setLoading3(false);
+    //         }
+    //     };
 
-        loadNetworks();
-    }, [fetchNetworksData]);
+    //     loadNetworks();
+    // }, []);
+
+    const updateNetworksAndItsLoadingState = (data) => {
+        if (data) {
+            setNetworksData(data);
+            const partners = [
+                "All",
+                ...new Set(
+                    data
+                        .map((item) => item.revenuePartner)
+                        .filter(Boolean)
+                ),
+            ];
+
+            setAvailableNetworks(partners);
+        }
+        setLoading3(false);
+    }
 
 
     const refreshNetworks = async () => {
@@ -207,7 +224,7 @@ export default function useNetworks() {
         }
     };
 
-  
+
 
     const handleEditNetwork = (values) => {
         setNetworkAccessData(values);
@@ -258,6 +275,6 @@ export default function useNetworks() {
         networkAccessData,
         closeNetworkDrawer,
         showNetworkDrawer,
-        
+        updateNetworksAndItsLoadingState
     };
 }

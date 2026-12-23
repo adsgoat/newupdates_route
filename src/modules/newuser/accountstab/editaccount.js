@@ -1072,9 +1072,9 @@ const EditAccount = ({
                                 width="100%"
                                 height={27}
                                 size="small"
-                                popupClassName={
-                                    selectPopupClass
-                                }
+                                // popupClassName={
+                                //     selectPopupClass
+                                // }
                             />
 
                             <SubmitButton
@@ -1197,9 +1197,9 @@ const EditAccount = ({
                                     label: item,
                                 })
                             )}
-                            popupClassName={
-                                selectPopupClass
-                            }
+                            // popupClassName={
+                            //     selectPopupClass
+                            // }
                             theme={
                                 theme
                             }
@@ -1236,9 +1236,9 @@ const EditAccount = ({
                                     label: "InActive",
                                 },
                             ]}
-                            popupClassName={
-                                selectPopupClass
-                            }
+                            // popupClassName={
+                            //     selectPopupClass
+                            // }
                             theme={
                                 theme
                             }
@@ -1280,9 +1280,9 @@ const EditAccount = ({
                                     })
                                 )
                             }
-                            popupClassName={
-                                selectPopupClass
-                            }
+                            // popupClassName={
+                            //     selectPopupClass
+                            // }
                             theme={
                                 theme
                             }

@@ -1,5 +1,5 @@
 'use client';
-
+import { useSelector } from "react-redux";
 import { useState, useRef, forwardRef, useImperativeHandle, useEffect } from 'react';
 import { Modal, message } from 'antd'; // Add Ant components
 import ReusableSelect from '@/components/newuser/select';
@@ -8,14 +8,19 @@ import SearchInput from '@/components/common/searchinput';
 
 
 const UploadComponent = forwardRef(({ onSubmit, isLoading = false, theme, email }, ref) => {
+  const networksWithStatus = useSelector((state) => state.networks.items);
+  const networksExists = networksWithStatus.filter(item =>
+    item && Object.hasOwn(item, "Network")
+  );
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     image: null
   });
 
-  const [selectedNetwork, setSelectedNetwork] = useState(null);
-  const [networkOptions, setNetworkOptions] = useState(["All"]);
+  const [selectedNetwork, setSelectedNetwork] = useState(["All"]);
+  // const [networkOptions, setNetworkOptions] = useState(["All"]);
+  const networkOptions = [{ Network: "All" }, ...networksExists];
 
   const [errors, setErrors] = useState({});
   const [imagePreview, setImagePreview] = useState(null);
@@ -25,29 +30,31 @@ const UploadComponent = forwardRef(({ onSubmit, isLoading = false, theme, email 
   const handleNetworkChange = (value) => {
     setSelectedNetwork(value);
   };
-  const getNetworks = async () => {
-    const data = await fetch("/api/newuser/data");
-    return await data.json();
-  }
+  // const getNetworks = async () => {
+  //   const data = await fetch("/api/newuser/data");
+  //   return await data.json();
+  // }
 
-  // Fetch networks data on component mount
-  useEffect(() => {
-    const networksData = async () => {
-      const data = await getNetworks();
+  // // Fetch networks data on component mount
+  // useEffect(() => {
+  //   const networksData = async () => {
+  //     const data = await getNetworks();
 
-      const options = [
-        { Network: "All" },
-        ...data.filter((item) => item?.Network)
-      ];
+  //     const options = [
+  //       { Network: "All" },
+  //       ...data.filter((item) => item?.Network)
+  //     ];
+  //     console.log(networksWithStatus);
+  //     console.log(options);
 
-      setNetworkOptions(options);
+  //     setNetworkOptions(options);
 
-      // Select All by default
-      setSelectedNetwork(["All"]);
-    };
+  //     // Select All by default
+  //     setSelectedNetwork(["All"]);
+  //   };
 
-    networksData();
-  }, []);
+  //   networksData();
+  // }, []);
 
   const validateForm = () => {
     const newErrors = {};
@@ -197,7 +204,7 @@ const UploadComponent = forwardRef(({ onSubmit, isLoading = false, theme, email 
         backgroundColor: theme === "dark" ? "#232323" : "#fff",
         color: theme === "dark" ? "#fff" : "#333",
         boxSizing: "border-box",
-        marginTop:"-10px"
+        // marginTop:"-10px"
       }}
     >
       <div className="form-container" style={{
