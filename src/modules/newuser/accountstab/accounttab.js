@@ -4,6 +4,7 @@ import {
     Row,
     Col,
     Result,
+    Card
 } from "antd";
 
 import {
@@ -187,14 +188,15 @@ const AccountsTab = ({
                 width: "100%",
             }}
         >
+            <Card size="small" className={theme === 'dark' ? 'dark-theme' : 'light-theme'} styles={{ body: { paddingTop: 4, paddingBottom: 8, backgroundColor: theme === 'dark' ? '#232323' : '#fff' } }} style={{ marginLeft: 7, marginRight: 7 }}>
             <Row
                 gutter={[12, 12]}
                 align="bottom"
                 justify="space-between"
                 style={{
-                    marginTop: "-15px",
+                    // marginTop: "-15px",
                     width: "100%",
-                    padding: "0px 10px 10px 10px",
+                    // padding: "0px 10px 10px 10px",
                     fontSize: "12px"
                 }}
             >
@@ -377,6 +379,7 @@ const AccountsTab = ({
                     </div>
                 </Col>
             </Row>
+            </Card>
             <div style={{ padding: "10px", marginTop: "-10px" }}>
                 {loading2 ? (
                     <div

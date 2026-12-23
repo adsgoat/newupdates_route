@@ -860,3 +860,126 @@ body.dark .upload-form-wrapper {
         line-height: 16px;
     }
 }
+
+/* ===== Compact Edit Account form ===== */
+
+/* gap between one field and the next */
+.form-dark .ant-form-item,
+.form-light .ant-form-item {
+  margin-bottom: 12px !important;
+}
+
+/* gap between label and input */
+.form-dark .ant-form-item-label,
+.form-light .ant-form-item-label {
+  padding: 0 0 3px !important;
+  line-height: 1.2 !important;
+}
+
+.form-dark .ant-form-item-label > label,
+.form-light .ant-form-item-label > label {
+  height: auto !important;
+  min-height: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+
+/* validation message shouldn't reserve a big empty block */
+.form-dark .ant-form-item-explain,
+.form-light .ant-form-item-explain {
+  min-height: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+
+.form-dark .ant-form-item-explain-error,
+.form-light .ant-form-item-explain-error {
+  padding-top: 2px;
+}
+
+/* controls wrapper sometimes adds its own min-height */
+.form-dark .ant-form-item-control-input,
+.form-light .ant-form-item-control-input {
+  min-height: 0 !important;
+}
+
+/* ===== Smaller tab labels (light + dark) ===== */
+.newuser-tabs .ant-tabs-tab,
+.newuser-tabs .ant-tabs-tab .ant-tabs-tab-btn {
+    font-size: 12px !important;   /* change this number to resize */
+    line-height: 1.2 !important;
+}
+
+.newuser-tabs .ant-tabs-tab {
+    padding: 4px 6px !important;       /* smaller clickable area */
+    margin: 0 8px 1px 4px !important;      /* gap between tabs */
+}
+
+.newuser-tabs .ant-tabs-nav {
+    margin-bottom: 4px !important;
+}
+
+.newuser-tabs .ant-tabs-ink-bar {
+    height: 2px !important;            /* thinner underline to match */
+}
+
+
+/* background (antd 5 uses -inner, antd 6 uses -container) */
+.dark-newuser-user-popconfirm .ant-popover-inner,
+.dark-newuser-user-popconfirm .ant-popover-container {
+    background-color: #232323 !important;
+    border: 1px solid #424242;
+}
+
+/* arrow */
+.dark-newuser-user-popconfirm .ant-popover-arrow::before {
+    background: #232323 !important;
+}
+
+/* title and text */
+.dark-newuser-user-popconfirm .ant-popconfirm-title,
+.dark-newuser-user-popconfirm .ant-popconfirm-description {
+    color: #e8e8e8 !important;
+}
+
+/* Cancel button */
+.dark-newuser-user-popconfirm .ant-popconfirm-buttons .ant-btn-default {
+    background: #141414 !important;
+    border-color: #424242 !important;
+    color: #e8e8e8 !important;
+}
+
+.dark-newuser-user-popconfirm .ant-popconfirm-buttons .ant-btn-default:hover {
+    border-color: #91C25F !important;
+    color: #91C25F !important;
+}
+
+
+.form-dark .ant-form-item-label > label {
+    color: #fff !important;
+}
+
+/* box (antd 6 uses -container, antd 5 uses -content) */
+.custom-confirm-dark .ant-modal-container,
+.custom-confirm-dark .ant-modal-content {
+    background-color: #232323 !important;
+    border: 1px solid #424242;
+}
+
+/* title and message */
+.custom-confirm-dark .ant-modal-confirm-title,
+.custom-confirm-dark .ant-modal-confirm-content {
+    color: #e8e8e8 !important;
+}
+
+/* Cancel button */
+.custom-confirm-dark .ant-modal-confirm-btns .ant-btn-default {
+    background: #141414 !important;
+    border-color: #424242 !important;
+    color: #e8e8e8 !important;
+}
+
+.custom-confirm-dark .ant-modal-confirm-btns .ant-btn-default:hover {
+    border-color: #91C25F !important;
+    color: #91C25F !important;
+}

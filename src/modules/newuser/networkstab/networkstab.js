@@ -4,6 +4,8 @@ import {
     Row,
     Col,
     Result,
+    Card,
+    Grid
 } from "antd";
 
 import { EditOutlined, EyeInvisibleOutlined, EyeOutlined, ReloadOutlined } from "@ant-design/icons";
@@ -17,7 +19,7 @@ import ReusableSkeleton from "@/components/newuser/skeleton";
 import ReusableTable from "@/components/newuser/table";
 import ReusableSwitch from "@/components/newuser/swicth";
 import ReusableTooltip from "@/components/newuser/tooltip";
-
+const { useBreakpoint } = Grid;
 const NetworksTab = ({
     theme,
 
@@ -53,6 +55,7 @@ const NetworksTab = ({
     closeNetworkDrawer,
     fetchNetworksData
 }) => {
+    const screens = useBreakpoint();
     const [passwordVisibility, setPasswordVisibility] = useState(
         Array(networkFilteredData.length).fill(false)
     );
@@ -179,7 +182,7 @@ const NetworksTab = ({
                                 ) : (
                                     <EyeOutlined
                                         onClick={() => toggleVisibility(index)}
-                                        style={{ fontSize: '20px', cursor: 'pointer' }}
+                                        style={{ fontSize: '14px', cursor: 'pointer' }}
                                     />
                                 )}
                             </ReusableTooltip>
@@ -295,116 +298,116 @@ const NetworksTab = ({
     return (
         <div style={{ width: "100%" }}>
 
-
-            <Row
-                gutter={[12, 12]}
-                align="bottom"
-                justify="space-between"
-                style={{
-                    marginTop: "-15px",
-                    width: "100%",
-                    padding: "0px 10px 10px 10px",
-                    fontSize: "12px"
-                }}
-            >
-
-                {/* LEFT FILTERS */}
-                <Col
-                    xs={24} sm={24} md={16} lg={17} xl={18}
+            <Card size="small" className={theme === 'dark' ? 'dark-theme' : 'light-theme'} styles={{ body: { paddingTop: 4, paddingBottom: 8, backgroundColor: theme === 'dark' ? '#232323' : '#fff' } }} style={{ marginLeft: 7, marginRight: 7 }}>
+                <Row
+                    gutter={[12, 12]}
+                    align="bottom"
+                    justify="space-between"
+                    style={{
+                        // marginTop: "-15px",
+                        width: "100%",
+                        // padding: "0px 10px 10px 10px",
+                        fontSize: "12px"
+                    }}
                 >
-                    <Row gutter={[8, 8]}
-                        align="bottom">
-                        {/* SEARCH */}
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5} >
-                            <span
-                                style={{
-                                    color: "#B4B4B4",
-                                    display: "block",
-                                    fontSize: 12
-                                }}
-                            >
-                                Search
-                            </span>
+
+                    {/* LEFT FILTERS */}
+                    <Col
+                        xs={24} sm={24} md={16} lg={17} xl={18}
+                    >
+                        <Row gutter={[8, 8]}
+                            align="bottom">
+                            {/* SEARCH */}
+                            <Col xs={24} sm={12} md={8} lg={6} xl={5} >
+                                <span
+                                    style={{
+                                        color: "#B4B4B4",
+                                        display: "block",
+                                        fontSize: 12
+                                    }}
+                                >
+                                    Search
+                                </span>
 
 
-                            <SearchInput
-                                placeholder="Search..."
-                                autoFocus={
-                                    isSearchingNetwork
-                                }
-                                value={netSearchInput}
-                                onChange={
-                                    handleNetworkSearchChange
-                                }
-                                onBlur={handleBlur2}
-                                width="100%"
-                                height={24}
-                                theme={theme}
-                            />
+                                <SearchInput
+                                    placeholder="Search..."
+                                    autoFocus={
+                                        isSearchingNetwork
+                                    }
+                                    value={netSearchInput}
+                                    onChange={
+                                        handleNetworkSearchChange
+                                    }
+                                    onBlur={handleBlur2}
+                                    width="100%"
+                                    height={24}
+                                    theme={theme}
+                                />
 
-                        </Col>
+                            </Col>
 
-                        {/* NETWORK */}
-                        <Col xs={16} sm={12} md={8} lg={6} xl={5}>
-                            <span
-                                style={{
-                                    color: "#B4B4B4",
-                                    display: "block",
-                                    fontSize: 12
-                                }}
-                            >
-                                Network
-                            </span>
+                            {/* NETWORK */}
+                            <Col xs={16} sm={12} md={8} lg={6} xl={5}>
+                                <span
+                                    style={{
+                                        color: "#B4B4B4",
+                                        display: "block",
+                                        fontSize: 12
+                                    }}
+                                >
+                                    Network
+                                </span>
 
-                            <ReusableSelect
-                                onChange={onChangeNetwork}
-                                value={revenuePartner}
-                                defaultValue="All"
-                                options={availableNetworks?.map(
-                                    (item) => ({
-                                        value: item,
-                                        label: item,
-                                    })
-                                )}
-                                width="100%"
-                                size="small"
-                                theme={theme}
-                                height="24px"
+                                <ReusableSelect
+                                    onChange={onChangeNetwork}
+                                    value={revenuePartner}
+                                    defaultValue="All"
+                                    options={availableNetworks?.map(
+                                        (item) => ({
+                                            value: item,
+                                            label: item,
+                                        })
+                                    )}
+                                    width="100%"
+                                    size="small"
+                                    theme={theme}
+                                    height="24px"
 
-                            />
-                        </Col>
+                                />
+                            </Col>
 
-                        {/* STATUS */}
-                        <Col xs={8} sm={12} md={8} lg={6} xl={5}>
-                            <span
-                                style={{
-                                    color: "#B4B4B4",
-                                    display: "block",
-                                    fontSize: 12
-                                }}
-                            >
-                                Status
-                            </span>
+                            {/* STATUS */}
+                            <Col xs={8} sm={12} md={8} lg={6} xl={5}>
+                                <span
+                                    style={{
+                                        color: "#B4B4B4",
+                                        display: "block",
+                                        fontSize: 12
+                                    }}
+                                >
+                                    Status
+                                </span>
 
-                            <ReusableSelect
-                                onChange={onChangeStatus}
-                                defaultValue="All"
-                                options={networkStatus.map(
-                                    (item) => ({
-                                        value: item,
-                                        label: item,
-                                    })
-                                )}
-                                theme={theme}
-                                size="small"
-                                placeholder="Select Status"
-                                width="100%"
-                                height="24px"
-                            />
-                        </Col>
+                                <ReusableSelect
+                                    onChange={onChangeStatus}
+                                    defaultValue="All"
+                                    options={networkStatus.map(
+                                        (item) => ({
+                                            value: item,
+                                            label: item,
+                                        })
+                                    )}
+                                    theme={theme}
+                                    size="small"
+                                    placeholder="Select Status"
+                                    width="100%"
+                                    height="24px"
+                                />
+                            </Col>
 
-                        {/* TOTAL RECORDS */}
-                        {/* <Col xs={24}
+                            {/* TOTAL RECORDS */}
+                            {/* <Col xs={24}
                             sm={12}
                             md={8}
                             lg={6}
@@ -423,32 +426,33 @@ const NetworksTab = ({
                                 {networkFilteredData.length}
                             </div>
                         </Col> */}
-                    </Row>
-                </Col>
+                        </Row>
+                    </Col>
 
-                {/* RIGHT SIDE */}
-                <Col xs={24} sm={24} md={8} lg={7} xl={6} style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-                    <div
-                        style={{
-                            marginLeft: "0px",
-                            color:
-                                theme === "dark"
-                                    ? "#fff"
-                                    : "#333",
-                            fontSize: 12
-                        }}
-                    >
-                        Total.no Of records{" "}
-                        {networkFilteredData.length}
-                    </div>
-                    <ReloadButton
-                        width={26}
-                        height={25}
-                        onClick={refreshNetworks}
-                    />
-                </Col>
+                    {/* RIGHT SIDE */}
+                    <Col xs={24} sm={24} md={8} lg={7} xl={6} style={{ display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+                        <div
+                            style={{
+                                marginLeft: "0px",
+                                color:
+                                    theme === "dark"
+                                        ? "#fff"
+                                        : "#333",
+                                fontSize: 12
+                            }}
+                        >
+                            Total.no Of records{" "}
+                            {networkFilteredData.length}
+                        </div>
+                        <ReloadButton
+                            width={26}
+                            height={25}
+                            onClick={refreshNetworks}
+                        />
+                    </Col>
 
-            </Row>
+                </Row>
+            </Card>
 
             <div style={{ padding: "10px", marginTop: "-10px" }}>
                 {/* LOADING */}
@@ -476,7 +480,7 @@ const NetworksTab = ({
                         rowClassName={() => "accounts-table-row"}
                         scroll={{
                             x: "max-content",
-                            y: "calc(87vh - 200px)",
+                            y: !screens.md ? "calc(75vh - 200px)" : "calc(87vh - 200px)",
                         }}
                         theme={theme}
                     />
