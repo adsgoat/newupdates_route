@@ -92,11 +92,32 @@ export default function useUrlBuilder() {
         }
     }, []);
 
+    const updateUrlBuilderAndItsLoadingState = (data) => {
+        if (data) {
+            const partners = [
+                "All",
+                ...new Set(
+                    data
+                        .map(
+                            (item) =>
+                                item.revenuePartner ||
+                                item.Network ||
+                                item.network
+                        )
+                        .filter(Boolean)
+                ),
+            ];
+            setUrlBuilderData(data);
+            setAvailableNetworks(partners);
+        }
+        setLoading4(false);
+    }
 
 
-    useEffect(() => {
-        fetchUrlBuilderData();
-    }, [fetchUrlBuilderData]);
+
+    // useEffect(() => {
+    //     fetchUrlBuilderData();
+    // }, []);
 
 
 
@@ -271,5 +292,6 @@ export default function useUrlBuilder() {
         editedUrlBuilder,
         handleEditUrlBuilder,
         handleCloseEditUrlBuilder,
+        updateUrlBuilderAndItsLoadingState
     };
 }

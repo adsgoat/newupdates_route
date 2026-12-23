@@ -154,6 +154,39 @@ const EditCampaignDrawer = ({
         return selectedCells;
     };
 
+    const convertSelectedCellsToAdSchedule = (cells = {}, timezoneType = "ADVERTISER") => {
+        const slots = new Map();
+
+        for (let uiDay = 0; uiDay < 7; uiDay++) {
+            const facebookDay = (uiDay + 1) % 7; // UI: 0 = Monday, Meta: 0 = Sunday
+            let start = null;
+
+            for (let hour = 0; hour <= 24; hour++) {
+                const selected = hour < 24 && Boolean(cells?.[`${uiDay}-${hour}`]);
+
+                if (selected && start === null) start = hour;
+
+                if (!selected && start !== null) {
+                    const key = `${start}-${hour}`;
+
+                    if (!slots.has(key)) {
+                        slots.set(key, {
+                            start_minute: start * 60,
+                            end_minute: hour * 60,
+                            days: [],
+                            timezone_type: timezoneType,
+                        });
+                    }
+
+                    slots.get(key).days.push(facebookDay);
+                    start = null;
+                }
+            }
+        }
+
+        return [...slots.values()];
+    };
+
     const normalizeList = value => {
         if (Array.isArray(value)) return value;
         if (value === undefined || value === null || value === "") return [];
@@ -1403,13 +1436,21 @@ const EditCampaignDrawer = ({
          * =========================================================
          */
 
-        if (
-            budgetType === "lifetime" &&
-            adSchedulingToShowCampaign
-        ) {
-            campaignLevel.is_day_parting_enabled_campign = true;
+        // if (
+        //     budgetType === "lifetime" &&
+        //     adSchedulingToShowCampaign
+        // ) {
+        //     campaignLevel.is_day_parting_enabled_campign = true;
 
+        //     campaignLevel.pacing_type = ["day_parting"];
+        // }
+
+        if (budgetType === "lifetime" && adSchedulingToShowCampaign) {
+            campaignLevel.is_day_parting_enabled_campign = true;
             campaignLevel.pacing_type = ["day_parting"];
+        } else if (oldCampaign.is_day_parting_enabled_campign) {
+            campaignLevel.is_day_parting_enabled_campign = false;
+            campaignLevel.pacing_type = ["standard"];
         }
 
         /*
@@ -1445,6 +1486,7 @@ const EditCampaignDrawer = ({
                 ...campaignLevel,
             },
         };
+
 
         /*
          * =========================================================
@@ -2069,8 +2111,37 @@ const EditCampaignDrawer = ({
              * =================================================
              */
 
-            if (isExistingAdset) {
+                        const oldSchedule = Array.isArray(oldAdset?.adschedule)
+                ? oldAdset.adschedule
+                : [];
 
+            // These come in through ...oldAdset, so clear them first
+            delete adsetData.adschedule;
+            delete adsetData.is_day_parting_enabled;
+            delete adsetData.pacing_type;
+
+            if (adSchedulingToShowCampaign) {
+                // Campaign holds the flag and pacing_type
+                adsetData.adschedule = formAdset?.ad_schedule || [];
+            } else if (formAdset?.adSchedulingEnabled) {
+                adsetData.is_day_parting_enabled = true;
+                adsetData.pacing_type = ["day_parting"];
+                adsetData.adschedule = formAdset?.ad_schedule || [];
+            } else if (oldSchedule.length) {
+                // Schedule was removed
+                adsetData.adschedule = [];
+            }
+
+            if (isExistingAdset) {
+                const scheduleKey = schedule =>
+                    JSON.stringify({
+                        cells: Object.keys(convertAdScheduleToSelectedCells(schedule)).sort(),
+                        timezone: schedule[0]?.timezone_type || "ADVERTISER",
+                    });
+
+                if (scheduleKey(oldSchedule) !== scheduleKey(adsetData.adschedule || [])) {
+                    adsetData.re_lunch_adschedule = true;
+                }
                 if (!isSame(oldAdset?.AdsetName, formAdset?.AdsetName)) {
                     adsetData.re_lunch_adset_name = true;
                 }

@@ -85,9 +85,18 @@ export default function useAccounts() {
         }
     };
 
-    useEffect(() => {
-        fetchAccounts();
-    }, []);
+    // useEffect(() => {
+    //     fetchAccounts();
+    // }, []);
+
+    const updateAccountsAndItsLoadingState = (data) => {
+        if (data) {
+            setAccountsData(
+                Array.isArray(data) ? data : []
+            );
+        }
+        setLoading2(false);
+    }
 
     const handleaccountSearchChange = (
         event
@@ -281,8 +290,7 @@ export default function useAccounts() {
         shownnewaccountdrawar,
         closeAddAccountDrawer,
         addAccountDrawerOpen,
-        refreshLoading
-
-
+        refreshLoading,
+        updateAccountsAndItsLoadingState
     };
 }

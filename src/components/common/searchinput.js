@@ -1,6 +1,7 @@
 "use client";
 
 import { Input } from "antd";
+import { CloseCircleFilled } from "@ant-design/icons";
 import "../../styles/newuser.css"
 
 export default function SearchInput({
@@ -26,7 +27,13 @@ export default function SearchInput({
       onClick={onClick}
       onKeyDown={onKeyDown}
       placeholder={placeholder}
-      allowClear={allowClear}
+      allowClear={
+        allowClear && {
+          clearIcon: (
+            <CloseCircleFilled style={{ color: isDark ? "#bfbfbf" : "#8c8c8c" }} />
+          ),
+        }
+      }
       disabled={disabled}
       variant="outlined"
       className={isDark ? "search-input-dark" : "search-input-light"}

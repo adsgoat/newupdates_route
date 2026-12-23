@@ -1,7 +1,7 @@
 "use client";
 import { useSelector } from "react-redux";
 import { Tabs } from "antd";
-
+import UsersTab from "./userstab/userstab";
 import AccountsTab from "./accountstab/accounttab";
 import NetworksTab from "./networkstab/networkstab";
 import UrlBuilderTab from "./urlbuilder/urlbuildertab";
@@ -10,7 +10,8 @@ import useNetworks from "./networkstab/usernetworks";
 import useAccounts from "./accountstab/useaccounts";
 import useUrlBuilder from "./urlbuilder/urlbuilder";
 import "../../styles/newuser.css";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import axios from "axios";
 
 
 export default function NewuserPage({
@@ -23,6 +24,8 @@ export default function NewuserPage({
     paginationSize,
 
 }) {
+    const [loading, setLoading] = useState(true);
+    const [data, setData] = useState([]);
     const theme = useSelector((state) => state.theme.mode);
     const uploadRef = useRef();
     const {
@@ -48,8 +51,8 @@ export default function NewuserPage({
         handleCloseEditAccount,
         shownnewaccountdrawar,
         addAccountDrawerOpen,
-        closeAddAccountDrawer
-
+        closeAddAccountDrawer,
+        updateAccountsAndItsLoadingState
     } = useAccounts();
     const {
         networksData,
@@ -77,6 +80,7 @@ export default function NewuserPage({
         networkAccessDrawerOpen,
         networkAccessData,
         closeNetworkDrawer,
+        updateNetworksAndItsLoadingState
     } = useNetworks();
     const {
         urlBuilderData,
@@ -108,13 +112,54 @@ export default function NewuserPage({
         isEditUrlBuilderVisible,
         editedUrlBuilder,
         handleCloseEditUrlBuilder,
-
+        updateUrlBuilderAndItsLoadingState
     } = useUrlBuilder();
+
+    const getUsersData = async () => {
+        setLoading(true);
+        try {
+            const apiCall = await axios.get("/api/newuser/users");
+            const response = apiCall.data;
+            setData(response);
+        } catch (err) {
+
+        }
+        finally {
+            setLoading(false);
+        }
+    }
+
+    const fetchAllTabsDataAtOnce = async () => {
+        try {
+            const allTabsData = await axios.get("/api/newuser/alltabsdata");
+            const { users, accounts, networks, urlBuilders } = allTabsData.data;
+            // console.log({ users, accounts, networks, urlBuilders });
+            setData(users);
+            updateAccountsAndItsLoadingState(accounts);
+            updateNetworksAndItsLoadingState(networks);
+            updateUrlBuilderAndItsLoadingState(urlBuilders)
+
+        }
+        catch (err) {
+            setLoading(false)
+        }
+        finally {
+            setLoading(false)
+        }
+    }
+
+    useEffect(() => {
+        fetchAllTabsDataAtOnce()
+    }, [])
 
     const tabItems = [
         {
             key: "1",
-
+            label: "Users",
+            children: (<UsersTab theme={theme} loading={loading} UsersData={data} getUsersData={getUsersData} AccountsData={AccountsData} />),
+        },
+        {
+            key: "2",
             label: "Accounts",
 
             children: (
@@ -149,7 +194,7 @@ export default function NewuserPage({
         },
 
         {
-            key: "2",
+            key: "3",
             label: "Networks",
             children: (
                 <NetworksTab
@@ -180,7 +225,7 @@ export default function NewuserPage({
         },
 
         {
-            key: "3",
+            key: "4",
             label: "URL Builder",
             children: (
                 <UrlBuilderTab
@@ -213,7 +258,7 @@ export default function NewuserPage({
         },
 
         {
-            key: "4",
+            key: "5",
             label: "Updates",
             children: <UpdatesTab
                 theme={theme}

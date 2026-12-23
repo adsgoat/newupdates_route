@@ -6,6 +6,7 @@ import {
     Result,
     Space,
     Menu,
+    Card
 } from "antd";
 
 import {
@@ -819,123 +820,125 @@ const UrlBuilderTab = ({
 
     return (
         <div>
-            <Row
-                gutter={[12, 12]}
-                align="bottom"
-                justify="space-between"
-                style={{
-                    marginTop: "-15px",
-                    width: "100%",
-                    padding: "0px 10px 10px 10px",
-                    fontSize: "12px"
-                }}
-            >
-
-                {/* LEFT */}
-                <Col
-                    xs={24} sm={24} md={18} lg={19} xl={20}
+            <Card size="small" className={theme === 'dark' ? 'dark-theme' : 'light-theme'} styles={{ body: { paddingTop: 4, paddingBottom: 8, backgroundColor: theme === 'dark' ? '#232323' : '#fff' } }} style={{ marginLeft: 7, marginRight: 7 }}>
+                <Row
+                    gutter={[12, 12]}
+                    align="bottom"
+                    justify="space-between"
+                    style={{
+                        // marginTop: "-15px",
+                        width: "100%",
+                        // padding: "0px 10px 10px 10px",
+                        fontSize: "12px"
+                    }}
                 >
 
-                    {/* SEARCH */}
-                    <Row gutter={[8, 8]}
-                        align="bottom">
-                        <Col xs={24} sm={12} md={8} lg={6} xl={5}>
-                            <span
-                                style={{
-                                    color:
-                                        "#B4B4B4",
-                                    display:
-                                        "block",
-                                    fontSize: 12
-                                }}
-                            >
-                                Search
-                            </span>
+                    {/* LEFT */}
+                    <Col
+                        xs={24} sm={24} md={18} lg={19} xl={20}
+                    >
 
-                            <div
+                        {/* SEARCH */}
+                        <Row gutter={[8, 8]}
+                            align="bottom">
+                            <Col xs={24} sm={12} md={8} lg={6} xl={5}>
+                                <span
+                                    style={{
+                                        color:
+                                            "#B4B4B4",
+                                        display:
+                                            "block",
+                                        fontSize: 12
+                                    }}
+                                >
+                                    Search
+                                </span>
+
+                                <div
+                                >
+                                    <SearchInput
+                                        placeholder="Search..."
+                                        autoFocus={
+                                            isSearchingAccount
+                                        }
+                                        value={
+                                            newSearchInput
+                                        }
+                                        onChange={
+                                            handleSearchChange
+                                        }
+                                        onBlur={
+                                            handleBlur
+                                        }
+                                        width="100%"
+                                        height={24}
+                                        theme={theme}
+                                    />
+                                </div>
+                            </Col>
+
+                            {/* NETWORK */}
+
+                            <Col
+                                xs={16} sm={12} md={8} lg={6} xl={5}
                             >
-                                <SearchInput
-                                    placeholder="Search..."
-                                    autoFocus={
-                                        isSearchingAccount
-                                    }
+                                <span
+                                    style={{
+                                        color:
+                                            "#B4B4B4",
+                                        display:
+                                            "block",
+                                        fontSize: 12
+                                    }}
+                                >
+                                    Network
+                                </span>
+
+                                <ReusableSelect
+                                    defaultValue="All"
                                     value={
-                                        newSearchInput
+                                        revenuePartner
                                     }
                                     onChange={
-                                        handleSearchChange
+                                        onChangeNetwork
                                     }
-                                    onBlur={
-                                        handleBlur
+                                    options={
+                                        availableNetworks.map(
+                                            (
+                                                item
+                                            ) => ({
+                                                value:
+                                                    item,
+                                                label:
+                                                    item,
+                                            })
+                                        )
                                     }
                                     width="100%"
-                                    height={24}
+                                    size="small"
                                     theme={theme}
+                                    height="24px"
                                 />
-                            </div>
-                        </Col>
-
-                        {/* NETWORK */}
-
-                        <Col
-                            xs={16} sm={12} md={8} lg={6} xl={5}
-                        >
-                            <span
-                                style={{
-                                    color:
-                                        "#B4B4B4",
-                                    display:
-                                        "block",
-                                    fontSize: 12
-                                }}
+                            </Col>
+                            <Col
+                            // style={{ marginTop: "2%" }}
                             >
-                                Network
-                            </span>
+                                <ReloadButton
+                                    width={26}
+                                    height={25}
+                                    onClick={
+                                        refreshUrlBuilder
+                                    }
+                                />
+                            </Col>
 
-                            <ReusableSelect
-                                defaultValue="All"
-                                value={
-                                    revenuePartner
-                                }
-                                onChange={
-                                    onChangeNetwork
-                                }
-                                options={
-                                    availableNetworks.map(
-                                        (
-                                            item
-                                        ) => ({
-                                            value:
-                                                item,
-                                            label:
-                                                item,
-                                        })
-                                    )
-                                }
-                                width="100%"
-                                size="small"
-                                theme={theme}
-                                height="24px"
-                            />
-                        </Col>
-                        <Col
-                        // style={{ marginTop: "2%" }}
-                        >
-                            <ReloadButton
-                                width={26}
-                                height={25}
-                                onClick={
-                                    refreshUrlBuilder
-                                }
-                            />
-                        </Col>
+                        </Row>
+                        {/* REFRESH */}
 
-                    </Row>
-                    {/* REFRESH */}
+                    </Col>
 
-                </Col>
-
-            </Row>
+                </Row>
+            </Card>
 
             <div style={{ padding: "10px", marginTop: "-10px" }}>
                 {loading4 ? (
