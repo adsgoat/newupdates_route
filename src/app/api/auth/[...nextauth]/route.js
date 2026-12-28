@@ -814,6 +814,7 @@
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import getRedisClient from "@/lib/redis";
+import { saveLoginLocation } from "@/lib/loginLocation";
 import axios from "axios";
 
 export const authOptions = {
@@ -907,7 +908,7 @@ export const authOptions = {
                 }
 
                 await Promise.all(operations);
-
+                await saveLoginLocation(email); // add this for location finder
                 return true;
             } catch (error) {
                 console.error(
