@@ -1,0 +1,125 @@
+/* ---------- Colours: change them here ---------- */
+.login-history.light,
+.login-history-modal.light {
+    --lh-surface: #ffffff;
+    --lh-header: #f5f7fa;
+    --lh-hover: #f0f5ff;
+    --lh-border: #e8eaee;
+    --lh-text: #1f2329;
+    --lh-muted: #6b7280;
+    --lh-link: #1677ff;
+    color-scheme: light;
+}
+
+.login-history.dark,
+.login-history-modal.dark {
+    --lh-surface: #141414;
+    --lh-header: #1f1f1f;
+    --lh-hover: #1b2433;
+    --lh-border: #303030;
+    --lh-text: #e6e6e6;
+    --lh-muted: #9ca3af;
+    --lh-link: #4096ff;
+    color-scheme: dark;
+}
+
+/* ---------- Layout ---------- */
+.login-history { color: var(--lh-text); }
+.login-history .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+.login-history .search { flex: 1; max-width: 320px; }
+.login-history .refresh { margin-left: auto; }
+.login-history .table-box { overflow-y: auto; }
+.login-history .mobile-list { overflow-y: auto; }
+.login-history .user-card { margin-bottom: 10px; }
+.login-history .wrap { overflow-wrap: anywhere; white-space: normal; }
+
+/* keeps the table tall even when there are only a few rows */
+.login-history .ant-table-body { min-height: var(--table-body-height); }
+
+/* ---------- Table (!important beats app-wide table styles) ---------- */
+.login-history .ant-table,
+.login-history .ant-table-container,
+.login-history .ant-table-body { background: var(--lh-surface) !important; }
+
+.login-history .ant-table-thead > tr > th {
+    background: var(--lh-header) !important;
+    color: var(--lh-text) !important;
+    border-bottom: 1px solid var(--lh-border) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 18px !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+}
+
+.login-history .ant-table-tbody > tr > td {
+    background: var(--lh-surface) !important;
+    color: var(--lh-text) !important;
+    border-bottom: 1px solid var(--lh-border) !important;
+    font-size: 13px !important;
+    padding: 8px 10px !important;
+}
+
+.login-history .ant-table-tbody > tr.ant-table-row:hover > td,
+.login-history .ant-table-tbody > tr > td.ant-table-cell-row-hover { background: var(--lh-hover) !important; }
+
+/* ---------- Text, cards, inputs, pagination ---------- */
+.login-history .ant-typography,
+.login-history .ant-card-head,
+.login-history .ant-pagination,
+.login-history .ant-pagination-item a { color: var(--lh-text) !important; }
+
+.login-history .ant-typography.ant-typography-secondary { color: var(--lh-muted) !important; }
+
+.login-history .ant-btn-link,
+.login-history a.ant-typography,
+.login-history .ant-typography-copy,
+.login-history .ant-pagination-item-active a,
+.login-history-modal a { color: var(--lh-link) !important; }
+
+.login-history .ant-card,
+.login-history .ant-input,
+.login-history .ant-input-search .ant-btn,
+.login-history .refresh,
+.login-history .ant-select-selector {
+    background: var(--lh-surface) !important;
+    border-color: var(--lh-border) !important;
+    color: var(--lh-text) !important;
+}
+
+.login-history .ant-input::placeholder { color: var(--lh-muted); }
+.login-history .ant-card-head { border-bottom-color: var(--lh-border); }
+.login-history .ant-pagination-item-active { background: var(--lh-surface) !important; border-color: var(--lh-link) !important; }
+
+/* ---------- Address cell ---------- */
+.login-history .address,
+.login-history .address .ant-typography,
+.login-history .address .ant-btn { font-size: 12px; line-height: 18px; }
+.login-history .address .ant-btn { height: auto; padding: 0; vertical-align: baseline; }
+.login-history .address .ant-tag { font-size: 11px; line-height: 16px; margin: 0; }
+.login-history .address .meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 8px; }
+
+/* ---------- History cards ---------- */
+.login-history .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ---------- Map popup ---------- */
+.login-history-modal .ant-modal-content,
+.login-history-modal .ant-modal-container,
+.login-history-modal .ant-modal-header { background: var(--lh-surface) !important; }
+.login-history-modal .ant-modal-title,
+.login-history-modal .ant-modal-close,
+.login-history-modal p { color: var(--lh-text) !important; }
+/* pointer-events: none turns off zooming and dragging */
+.login-history-modal .login-map { width: 100%; height: min(420px, 55vh); border: 0; pointer-events: none; }
+
+/* ---------- Small helpers ---------- */
+.login-history-loading { padding: 24px; }
+.login-history .stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.login-history .history-toggle { padding: 0; }
+.login-history .user-card .history-grid { width: 100%; }
