@@ -44,8 +44,7 @@ function getItem(label, key, icon, text) {
     };
 }
 
-export default function Sidebar({ role, userPermissions, theme, mobileMenuOpen,
-    setMobileMenuOpen }) {
+export default function Sidebar({ role, userPermissions, theme, mobileMenuOpen, setMobileMenuOpen }) {
     const router = useRouter();
     const [collapsed, setCollapsed] = useState(true);
 
@@ -106,7 +105,7 @@ export default function Sidebar({ role, userPermissions, theme, mobileMenuOpen,
         userPermissions?.permissions?.find(item => Object.hasOwn(item, "campaigns"))?.campaigns?.allowed && getItem('Campaigns', '/campaigns', <LineChartOutlined className={pathname === '/campaigns' && 'black-icon'} style={{ fontSize: "12px" }} />, 'campaigns'),
         // getItem('Users', '/Users', <ContainerOutlined />),
         userPermissions?.permissions?.find(item => Object.hasOwn(item, "userrole"))?.userrole?.allowed && getItem('User Role', '/newuser', <UserOutlined className={pathname === '/newuser' && 'black-icon'} style={{ fontSize: "12px" }} />, 'newuser'),
-        userPermissions?.permissions?.find(item => Object.hasOwn(item, "activities"))?.activities?.allowed && role === 'Admin' && getItem('User History', '/Activities', <LaptopOutlined className={pathname === '/activities' && 'black-icon'} style={{ fontSize: "12px" }} />, 'activities'),
+        userPermissions?.permissions?.find(item => Object.hasOwn(item, "activities"))?.activities?.allowed && getItem('User History', '/activities', <LaptopOutlined className={pathname === '/activities' && 'black-icon'} style={{ fontSize: "12px" }} />, 'activities'),
     ].filter(Boolean);
 
 
