@@ -373,5 +373,7 @@ export const config = {
         "/campaigns/:path*",
         "/api/campaigns/:path*",
         "/api/reports/:path*",
+        "/activities/:path*",
+        "/api/activities/:path*"
     ],
 };

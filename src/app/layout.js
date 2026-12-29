@@ -7,6 +7,7 @@ import "../styles/campaigns.css";
 import "../styles/creatives.css";
 import "../styles/topbar.css";
 import "../styles/newuser.css";
+import "../styles/activities.css";
 // import "@/lib/agGridSetup";
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 
